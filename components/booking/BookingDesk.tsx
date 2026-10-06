@@ -1055,7 +1055,7 @@ export default function BookingDesk({
                                 <span>Festive Discount (15% OFF):</span>
                               </span>
                               <span className="font-semibold font-mono">
-                                -₹{(selectedPass.originalPrice - selectedPass.price).toLocaleString('en-IN')}
+                                -₹{(selectedPass.originalPrice - selectedPass.price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </span>
                             </div>
                           )}
@@ -1326,7 +1326,7 @@ export default function BookingDesk({
                                 <span>Festive Discount (15% OFF):</span>
                               </span>
                               <span className="font-semibold font-mono">
-                                -₹{(selectedPass.originalPrice - selectedPass.price).toLocaleString('en-IN')}
+                                -₹{(selectedPass.originalPrice - selectedPass.price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </span>
                             </div>
                           )}
