@@ -144,7 +144,7 @@ export default function VenueFeature() {
       ref={sectionRef}
       id="venue-feature"
       className="relative z-20 w-full bg-deep-plum text-warm-cream py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-t border-antique-gold/25 overflow-hidden"
-      aria-label="Official Venue Feature - Chanakya BNR Hotel, Ranchi"
+      aria-label="Event Point Ranchi — Wedding Venues & Decor"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
@@ -152,19 +152,19 @@ export default function VenueFeature() {
           <div>
             <div className="inline-flex items-center gap-2 mb-3 text-bright-gold text-xs sm:text-sm font-body tracking-[0.15em] uppercase font-bold">
               <span className="text-vermilion">♦</span>
-              <span>06 / THE FESTIVAL SETTING</span>
+              <span>06 / EVENT POINT RANCHI</span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-black tracking-tight uppercase leading-[1.02]">
               ROYAL SETTING. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">
-                RANCHI&apos;S NIGHT.
+                RANCHI&apos;S FINEST.
               </span>
             </h2>
           </div>
 
           <div className="max-w-lg space-y-2 font-body text-sm sm:text-base text-warm-cream/80 leading-relaxed font-light">
             <p>
-              Upwan Lawn at Chanakya BNR Hotel provides the expansive open-air backdrop for Raas Utsav 2026, combining natural greenery with illuminated festival grandeur.
+              Event Point Ranchi transforms premier lawns, banquet halls, and heritage venues across Ranchi &amp; Jharkhand into unforgettable wedding spaces.
             </p>
           </div>
         </div>
@@ -174,11 +174,11 @@ export default function VenueFeature() {
           ref={frameRef}
           className="relative w-full h-[460px] sm:h-[560px] md:h-[660px] lg:h-[720px] rounded-3xl overflow-hidden border-2 border-antique-gold/50 shadow-[0_24px_70px_rgba(0,0,0,0.85)] group"
         >
-          {/* Authentic Client-Supplied Venue Photograph with Vertical Parallax */}
+          {/* Venue Showcase */}
           <div ref={imgWrapRef} className="relative w-full h-[116%] -top-[8%]">
             <Image
-              src="/images/client/venue-bnr-chanakya.jpg"
-              alt="Upwan Lawn at Chanakya BNR Hotel, Ranchi - Official Venue for Raas Utsav 2026"
+              src="/images/mandap/banner-hero.webp"
+              alt="Event Point Ranchi — Wedding Mandaps, Stage Designs & Event Equipment"
               fill
               sizes="(max-width: 1400px) 100vw, 1400px"
               className="object-cover object-center filter brightness-[0.88] contrast-[1.06]"
@@ -202,13 +202,13 @@ export default function VenueFeature() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-deep-plum border border-antique-gold/50 text-bright-gold text-xs font-body font-bold uppercase tracking-wider">
                 <MapPin className="w-3.5 h-3.5 text-vermilion" />
-                <span>OFFICIAL FESTIVAL GROUNDS</span>
+                <span>RANCHI &amp; JHARKHAND VENUES</span>
               </div>
               <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-warm-cream tracking-tight uppercase leading-tight font-black drop-shadow-md">
-                UPWAN LAWN · CHANAKYA BNR HOTEL
+                BESPOKE WEDDING VENUES &amp; DECOR
               </h3>
               <p className="font-body text-xs sm:text-sm text-warm-cream/80 max-w-xl">
-                Historic hotel gardens hosting Jharkhand&apos;s grandest Dandiya night on 16 October 2026.
+                Full mandap, stage, lighting, furniture, and catering setups tailored to your chosen wedding venue.
               </p>
             </div>
 

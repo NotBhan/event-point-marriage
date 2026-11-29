@@ -83,7 +83,7 @@ export default function Navbar() {
     >
       <nav
         className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] lg:h-20 flex items-center justify-between"
-        aria-label="Festival Navigation Masthead"
+        aria-label="Primary Navigation"
       >
         {/* ============================================================== */}
         {/* Zone A (Left): Authoritative Event Point Brand Mark            */}
@@ -152,14 +152,14 @@ export default function Navbar() {
             id="navbar-find-pass-cta"
             onClick={() => handleNavClick('/find-pass')}
             className="group inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-1.5 lg:px-4 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md border border-antique-gold/70 bg-royal-maroon/40 text-bright-gold font-display text-xs lg:text-sm tracking-wider uppercase transition-colors duration-300 hover:border-bright-gold hover:bg-royal-maroon/70 hover:text-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold cursor-pointer"
-            aria-label="Find your existing Raas Utsav 2026 pass"
+            aria-label="Find your existing booking"
           >
             <Search
               className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 transition-colors group-hover:text-warm-cream"
               aria-hidden="true"
             />
-            <span className="font-bold whitespace-nowrap hidden lg:inline">Find Your Pass</span>
-            <span className="font-bold whitespace-nowrap lg:hidden">Find Pass</span>
+            <span className="font-bold whitespace-nowrap hidden lg:inline">Find Booking</span>
+            <span className="font-bold whitespace-nowrap lg:hidden">Find Booking</span>
           </Link>
 
           <Link
@@ -167,7 +167,7 @@ export default function Navbar() {
             id="navbar-booking-cta"
             onClick={() => handleNavClick('/booking')}
             className="group relative inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-1.5 lg:px-5 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] text-warm-cream font-display text-xs lg:text-base tracking-wider uppercase border border-antique-gold/80 shadow-[0_2px_14px_rgba(217,37,36,0.4)] transition-[border-color,box-shadow,background-position,color] duration-300 hover:border-bright-gold hover:shadow-[0_4px_20px_rgba(255,148,41,0.55)] hover:bg-right focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold cursor-pointer"
-            aria-label="Book festival pass for Raas Utsav 2026"
+            aria-label="Plan your wedding event with Event Point Ranchi"
           >
             <Ticket className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-bright-gold transition-colors group-hover:text-warm-cream shrink-0" aria-hidden="true" />
             <span className="font-bold whitespace-nowrap">{eventData.ctas.primary}</span>
@@ -241,10 +241,10 @@ export default function Navbar() {
               handleNavClick('/find-pass');
             }}
             className="mt-3 w-full py-3.5 min-h-[48px] rounded-md border border-antique-gold/70 bg-royal-maroon/40 text-bright-gold font-display text-base tracking-wider uppercase flex items-center justify-center gap-2 font-bold cursor-pointer hover:bg-royal-maroon/70 hover:text-warm-cream transition-colors"
-            aria-label="Find your existing Raas Utsav 2026 pass"
+            aria-label="Find your existing booking"
           >
             <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Find Your Pass</span>
+            <span>Find Booking</span>
           </Link>
 
           <Link

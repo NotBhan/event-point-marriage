@@ -365,7 +365,7 @@ export default function AboutContent() {
           <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
             <div className="inline-flex items-center gap-2 text-bright-gold text-xs sm:text-sm font-body tracking-[0.15em] uppercase font-bold">
               <span className="text-vermilion">♦</span>
-              <span>ABOUT RAAS UTSAV • 01 / THE STORY</span>
+              <span>ABOUT EVENT POINT • 01 / OUR STORY</span>
             </div>
             <span className="text-warm-cream/50 text-[11px] font-body tracking-wider hidden sm:inline uppercase">
               PORTRAIT CAMPAIGN ARTWORK • 1086 × 1448
@@ -482,11 +482,11 @@ export default function AboutContent() {
                         FEATURES :
                       </span>
                       {[
-                        'DANDIYA NIGHTS',
-                        'LIVE MUSIC',
-                        'DJ PERFORMANCE',
-                        'FOOD COURT',
-                        'FUN FOR EVERYONE',
+                        'MANDAP DESIGN',
+                        'ROYAL CATERING',
+                        'STAGE DECOR',
+                        'LIGHTING & SEATING',
+                        'FULL COORDINATION',
                       ].map((feat) => (
                         <div key={feat} className="flex items-center gap-1 leading-tight my-[0.5px]">
                           <span className="text-bright-gold text-[6px] sm:text-[7.5px]">★</span>
@@ -515,79 +515,69 @@ export default function AboutContent() {
                     />
                   </div>
 
-                  {/* Durga Centerpiece */}
+                  {/* Mandap Centerpiece */}
                   <div
                     ref={durgaRef}
-                    className="relative w-full h-full drop-shadow-[0_8px_25px_rgba(0,0,0,0.9)]"
+                    className="relative w-full h-full drop-shadow-[0_8px_25px_rgba(0,0,0,0.9)] rounded-2xl overflow-hidden border border-antique-gold/40"
                   >
                     <Image
-                      src="/images/client/raascdr/web/durga-centerpiece.webp"
-                      alt="Goddess Durga Centerpiece — Raas Utsav 2026"
+                      src="/images/mandap/mandap-2.webp"
+                      alt="Floating Floral Dome Mandap — Event Point Ranchi"
                       fill
-                      className="object-contain object-center"
+                      className="object-cover object-center"
                       sizes="(max-width: 640px) 200px, 280px"
                     />
                   </div>
                 </div>
 
-                {/* Layer 7: CENTER BODY — Authentic Title Artwork & Dandiya Night Lockup */}
+                {/* Layer 7: CENTER BODY — Event Point Ranchi Lockup */}
                 <div
                   ref={titleLockupRef}
-                  className="absolute left-0 right-0 top-[26.5%] sm:top-[27.5%] z-30 flex flex-col items-center text-center px-3 sm:px-4 pointer-events-none"
+                  className="absolute left-0 right-0 top-[29%] sm:top-[30%] z-30 flex flex-col items-center text-center px-3 sm:px-4 pointer-events-none"
                 >
-                  {/* Authentic Title Artwork — 4× upscaled */}
-                  <div className="relative w-[60%] sm:w-[64%] h-[42px] sm:h-[54px] md:h-[66px] drop-shadow-[0_6px_18px_rgba(0,0,0,0.9)]">
-                    <Image
-                      src="/images/client/raascdr/web/title-raas-utsav-4x.webp"
-                      alt="रास Utsav 2026 Title Artwork"
-                      fill
-                      className="object-contain object-center"
-                      sizes="(max-width: 640px) 260px, (max-width: 1024px) 380px, 480px"
-                    />
-                  </div>
 
                   {/* Monumental Headline */}
                   <span className="block font-antiqua text-[7px] sm:text-[9px] text-warm-cream/90 tracking-[0.16em] uppercase font-bold mt-1">
-                    JHARKHAND&apos;S GRANDEST
+                    JHARKHAND&apos;S PREMIER
                   </span>
                   <div className="flex items-center justify-center gap-1 sm:gap-1.5 text-bright-gold mt-0.5">
                     <span className="text-bright-gold text-[8px] sm:text-xs select-none" aria-hidden="true">❧</span>
                     <h3 className="font-antiqua text-xs sm:text-base md:text-lg lg:text-xl text-bright-gold tracking-[0.08em] uppercase drop-shadow-[0_2px_12px_rgba(243,198,76,0.4)] leading-tight font-bold">
-                      DANDIYA NIGHT
+                      MARRIAGE PLANNERS
                     </h3>
                     <span className="text-bright-gold text-[8px] sm:text-xs select-none scale-x-[-1]" aria-hidden="true">❧</span>
                   </div>
 
                   <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[5.5px] sm:text-[7.5px] text-amber-glow font-bangle tracking-[0.16em] uppercase font-semibold mt-1">
-                    <span>Dance</span>
+                    <span>Mandap</span>
                     <span className="text-antique-gold/60">•</span>
-                    <span>Devotion</span>
+                    <span>Stage</span>
                     <span className="text-antique-gold/60">•</span>
-                    <span>Celebration</span>
+                    <span>Equipment</span>
                   </div>
                 </div>
 
-                {/* Layer 8: MIDDLE — Royal Maroon & Gold Date / Time / Venue Plaque */}
+                {/* Layer 8: MIDDLE — Royal Maroon & Gold Studio Strip */}
                 <div
                   ref={dateStripRef}
                   className="absolute left-[4%] right-[4%] sm:left-[5%] sm:right-[5%] top-[46.5%] sm:top-[47%] z-30"
                 >
                   <div className="flex items-center justify-between bg-gradient-to-r from-[#220716]/95 via-[#380B22]/95 to-[#220716]/95 text-warm-cream px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-antique-gold/70 shadow-[0_4px_18px_rgba(0,0,0,0.85)] ring-1 ring-bright-gold/20 backdrop-blur-md font-body text-[6.5px] sm:text-[9px]">
-                    {/* Date */}
+                    {/* Seasons */}
                     <div className="flex items-center gap-1 sm:gap-1.5">
                       <Calendar className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
                       <div>
-                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Date:</span>
-                        <span className="font-extrabold tracking-tight text-warm-cream leading-tight">16 Oct 2026</span>
+                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Weddings:</span>
+                        <span className="font-extrabold tracking-tight text-warm-cream leading-tight">All Seasons</span>
                       </div>
                     </div>
                     <div className="w-[1px] h-3.5 sm:h-4.5 bg-antique-gold/35" />
-                    {/* Time */}
+                    {/* Studio Hours */}
                     <div className="flex items-center gap-1 sm:gap-1.5">
                       <Clock className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
                       <div>
-                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Time:</span>
-                        <span className="font-extrabold tracking-tight text-warm-cream leading-tight">5:00 - 11:00pm</span>
+                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Studio:</span>
+                        <span className="font-extrabold tracking-tight text-warm-cream leading-tight">10am - 7pm</span>
                       </div>
                     </div>
                     <div className="w-[1px] h-3.5 sm:h-4.5 bg-antique-gold/35" />
@@ -595,47 +585,27 @@ export default function AboutContent() {
                     <div className="flex items-center gap-1 sm:gap-1.5 max-w-[42%]">
                       <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
                       <div className="truncate">
-                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Venue:</span>
-                        <span className="font-extrabold tracking-tight text-warm-cream truncate block leading-tight">Upwan Lawn, BNR Chanakya</span>
+                        <span className="block text-[4.5px] sm:text-[6.5px] uppercase tracking-wider text-bright-gold/80 font-bold leading-none">Location:</span>
+                        <span className="font-extrabold tracking-tight text-warm-cream truncate block leading-tight">Main Road, Ranchi</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Layer 9: LOWER HALF — Dancing Couple Presentation */}
+                {/* Layer 9: LOWER HALF — Royal Mandap Showcase */}
                 <div
                   ref={dancersRef}
-                  className="absolute left-[4%] right-[4%] sm:left-[5%] sm:right-[5%] top-[52.5%] bottom-[6%] z-25 pointer-events-none"
+                  className="absolute left-[6%] right-[6%] top-[54%] bottom-[10%] z-25 pointer-events-none rounded-2xl overflow-hidden border border-antique-gold/40"
                 >
                   <div className="relative w-full h-full drop-shadow-[0_12px_32px_rgba(0,0,0,0.92)]">
                     <Image
-                      src="/images/client/raascdr/web/dancers-composite-new.webp"
-                      alt="Female and Male Dandiya Dancers"
+                      src="/images/mandap/mandap-1.webp"
+                      alt="Royal Rajputana Carved Mandap — Event Point Ranchi"
                       fill
-                      className="object-contain object-bottom"
+                      className="object-cover object-center"
                       sizes="(max-width: 640px) 300px, 420px"
                     />
                   </div>
-                </div>
-
-                {/* Bottom Corners: Dandiya Sticks with Bells & Diyas */}
-                <div className="absolute bottom-[4.5%] left-[2%] w-[22%] h-[18%] pointer-events-none z-20 opacity-85">
-                  <Image
-                    src="/images/client/raascdr/web/dandiya-sticks.webp"
-                    alt=""
-                    fill
-                    sizes="120px"
-                    className="object-contain object-bottom-left"
-                  />
-                </div>
-                <div className="absolute bottom-[4.5%] right-[2%] w-[22%] h-[18%] pointer-events-none z-20 opacity-85 scale-x-[-1]">
-                  <Image
-                    src="/images/client/raascdr/web/dandiya-sticks.webp"
-                    alt=""
-                    fill
-                    sizes="120px"
-                    className="object-contain object-bottom-left"
-                  />
                 </div>
 
                 {/* Layer 10: BOTTOM STRIP — Sponsorship Contact Info */}
@@ -644,7 +614,7 @@ export default function AboutContent() {
                   className="absolute left-[3%] right-[3%] bottom-[1.6%] z-30 text-center font-body text-warm-cream/90"
                 >
                   <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-royal-maroon/90 border border-antique-gold/60 text-bright-gold font-bold tracking-wider uppercase text-[6.5px] sm:text-[7.5px] mb-0.5 shadow-sm">
-                    <span>FOR SPONSORSHIP CONTACT</span>
+                    <span>FOR WEDDING CONSULTATIONS</span>
                   </div>
                   <div className="flex items-center justify-center gap-1.5 text-[7px] sm:text-[8.5px] font-bold text-warm-cream tracking-tight">
                     <Phone className="w-2.5 h-2.5 text-bright-gold shrink-0" aria-hidden="true" />
@@ -678,21 +648,21 @@ export default function AboutContent() {
                   MEETS HIGH-ENERGY
                 </span>{' '}
                 <br />
-                CELEBRATION.
+                WEDDINGS.
               </h1>
 
-              {/* Compacted Cultural Narrative Lead */}
+              {/* Compacted Marriage Planner Narrative Lead */}
               <p className="font-body text-sm sm:text-base text-warm-cream/90 leading-relaxed mb-4 font-light max-w-xl">
-                Organized by <strong className="text-bright-gold font-semibold">{eventData.organizer.name}</strong> at the historic Upwan Lawn of Chanakya BNR Hotel, Raas Utsav 2026 unites ancient Gujarati folk traditions, live master dhol percussion, ceremonial Durga Aarti, and concentric circular Dandiya fellowship under Ranchi&apos;s autumn skies.
+                Led by <strong className="text-bright-gold font-semibold">{eventData.organizer.name}</strong> ({eventData.business.name}) in Ranchi, our marriage planning studio unites bespoke mandap architecture, grand reception stages, royal catering, and end-to-end wedding coordination across Jharkhand.
               </p>
 
               {/* Compact 4-Feature Micro-Grid */}
               <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mb-4 max-w-xl">
                 {[
-                  { title: 'Devotional Roots', desc: 'Maa Durga worship & Aarti', icon: Heart, color: 'text-vermilion' },
-                  { title: 'Live Folk Dhol', desc: 'Master dhol percussionists', icon: Music, color: 'text-bright-gold' },
-                  { title: 'Concentric Circles', desc: 'Multi-generational fellowship', icon: Users, color: 'text-amber-glow' },
-                  { title: 'Royal Venue', desc: 'Historic Upwan Lawn, BNR', icon: Landmark, color: 'text-bright-gold' },
+                  { title: 'Mandap Craft', desc: 'Floral & carved mandaps', icon: Heart, color: 'text-vermilion' },
+                  { title: 'Royal Catering', desc: 'Silver, Gold & Platinum', icon: Music, color: 'text-bright-gold' },
+                  { title: 'Guest Hospitality', desc: 'Seamless coordination', icon: Users, color: 'text-amber-glow' },
+                  { title: 'Ranchi Studio', desc: 'Argora Chowk, Harmu Rd', icon: Landmark, color: 'text-bright-gold' },
                 ].map((item) => {
                   const IconComp = item.icon;
                   return (
@@ -720,17 +690,17 @@ export default function AboutContent() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 py-2 px-3.5 rounded-lg bg-royal-maroon/70 border border-antique-gold/40 text-xs font-body text-warm-cream/90 mb-5 max-w-xl">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
-                  <span className="font-bold text-warm-cream">16 October 2026</span>
+                  <span className="font-bold text-warm-cream">{eventData.dateDisplay}</span>
                 </div>
                 <span className="text-antique-gold/40 hidden sm:inline">•</span>
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
-                  <span>5:00 PM – 11:00 PM</span>
+                  <span>{eventData.timeDisplay}</span>
                 </div>
                 <span className="text-antique-gold/40 hidden sm:inline">•</span>
                 <div className="flex items-center gap-1.5 truncate">
                   <MapPin className="w-3.5 h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
-                  <span className="truncate">Upwan Lawn, Chanakya BNR</span>
+                  <span className="truncate">Argora Chowk, Ranchi</span>
                 </div>
               </div>
 
@@ -741,7 +711,7 @@ export default function AboutContent() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-lg bg-gradient-to-r from-vermilion via-[#D92524] to-amber-glow text-warm-cream font-display text-sm tracking-wider uppercase border border-antique-gold/70 shadow-[0_4px_14px_rgba(217,37,36,0.35)] hover:shadow-[0_4px_20px_rgba(243,198,76,0.5)] transition-all font-bold"
                 >
                   <Ticket className="w-4 h-4 text-bright-gold" />
-                  <span>VIEW FESTIVAL PASSES</span>
+                  <span>BOOK CONSULTATION</span>
                   <ArrowRight className="w-4 h-4 text-bright-gold" />
                 </Link>
 
@@ -774,7 +744,7 @@ export default function AboutContent() {
               <span>02 / THE CULTURAL FOUNDATION</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase leading-tight">
-              THE SPIRIT OF RAAS &amp; DEVOTIONAL ROOTS
+              THE ART OF BESPOKE WEDDING PLANNING
             </h2>
           </div>
 
@@ -797,31 +767,31 @@ export default function AboutContent() {
                 </div>
 
                 <span className="font-body text-[11px] text-bright-gold uppercase tracking-[0.12em] font-bold block mb-3">
-                  SACRED TRADITION • COSMIC HARMONY
+                  BESPOKE WEDDINGS • END-TO-END CARE
                 </span>
 
                 <blockquote className="font-display text-xl sm:text-2xl text-warm-cream leading-snug mb-6 italic">
-                  &ldquo;In the sacred circle of Raas, every dancer is equal, every step is an offering, and every clashing dandiya stick echoes the cosmic triumph of divine righteousness.&rdquo;
+                  &ldquo;Every wedding is a once-in-a-lifetime story. We craft the mandap, the feast, and every ceremonial detail so your family can celebrate without worry.&rdquo;
                 </blockquote>
 
                 <div className="pt-4 border-t border-antique-gold/30 flex items-center justify-between text-xs font-body text-warm-cream/80">
-                  <span className="font-bold text-bright-gold">RAAS UTSAV 2026</span>
+                  <span className="font-bold text-bright-gold">EVENT POINT RANCHI</span>
                   <span>RANCHI, JHARKHAND</span>
                 </div>
 
                 {/* Highlight Stats Strip */}
                 <div className="mt-6 pt-4 border-t border-antique-gold/20 grid grid-cols-3 gap-2 text-center font-body">
                   <div>
-                    <span className="font-display text-2xl text-bright-gold block">6 HRS</span>
-                    <span className="text-[10px] text-warm-cream/70 uppercase">Non-Stop</span>
+                    <span className="font-display text-2xl text-bright-gold block">3 MENUS</span>
+                    <span className="text-[10px] text-warm-cream/70 uppercase">Catering</span>
                   </div>
                   <div>
-                    <span className="font-display text-2xl text-bright-gold block">16 OCT</span>
-                    <span className="text-[10px] text-warm-cream/70 uppercase">Friday</span>
+                    <span className="font-display text-2xl text-bright-gold block">1 TEAM</span>
+                    <span className="text-[10px] text-warm-cream/70 uppercase">Full Planning</span>
                   </div>
                   <div>
-                    <span className="font-display text-2xl text-bright-gold block">1 LAWN</span>
-                    <span className="text-[10px] text-warm-cream/70 uppercase">Upwan Lawn</span>
+                    <span className="font-display text-2xl text-bright-gold block">RANCHI</span>
+                    <span className="text-[10px] text-warm-cream/70 uppercase">&amp; Jharkhand</span>
                   </div>
                 </div>
               </div>
@@ -834,13 +804,13 @@ export default function AboutContent() {
                 <div className="flex items-center gap-2 mb-2 text-bright-gold text-xs font-body font-bold uppercase tracking-wider">
                   <span>01</span>
                   <span className="text-antique-gold/50">•</span>
-                  <span>THE DIVINE MEANING OF CIRCULAR RAAS</span>
+                  <span>SACRED MANDAPS &amp; STAGE ARCHITECTURE</span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream uppercase mb-2">
-                  THE MANDALA OF CREATION
+                  DESIGNED FOR TIMELESS RITUALS
                 </h3>
                 <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed font-light">
-                  Navratri celebrates the divine shakti of Goddess Durga and the universal victory of light over ignorance. The circular concentric dance of Garba and Dandiya Raas symbolizes the eternal wheel of time, where community circles revolve harmoniously around the divine center.
+                  From carved Rajputana mandaps and floating floral domes to grand Mughal reception stages, we tailor every ceremony space—Haldi, Mehendi, Sangeet, and Wedding—to your family&apos;s traditions and venue scale.
                 </p>
               </div>
 
@@ -849,13 +819,13 @@ export default function AboutContent() {
                 <div className="flex items-center gap-2 mb-2 text-bright-gold text-xs font-body font-bold uppercase tracking-wider">
                   <span>02</span>
                   <span className="text-antique-gold/50">•</span>
-                  <span>ACOUSTIC ENERGY &amp; FOLK PERCUSSION</span>
+                  <span>ROYAL FEASTS &amp; CATERING PACKAGES</span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream uppercase mb-2">
-                  THE THUNDER OF AUTHENTIC DHOL
+                  CURATED MULTI-CUISINE BANQUETS
                 </h3>
                 <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed font-light">
-                  Master dhol percussionists, traditional Gujarati beats, and celebratory Sanedo rhythms form the acoustic heartbeat of Raas Utsav. As the tempo accelerates from rhythmic circular Garba into high-energy Dandiya strikes, the entire arena resonates with infectious festive joy.
+                  Our Silver, Gold, and Platinum catering packages pair live kebab and chaat counters with rich Mughlai, Pan-Asian, Continental, and traditional Indian main courses and dessert boutiques.
                 </p>
               </div>
 
@@ -864,13 +834,13 @@ export default function AboutContent() {
                 <div className="flex items-center gap-2 mb-2 text-bright-gold text-xs font-body font-bold uppercase tracking-wider">
                   <span>03</span>
                   <span className="text-antique-gold/50">•</span>
-                  <span>ROYAL HERITAGE &amp; COMMUNITY SAFETY</span>
+                  <span>COMPLETE HOSPITALITY &amp; EXECUTION</span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream uppercase mb-2">
-                  AN INCLUSIVE CELEBRATION FOR ALL
+                  PEACE OF MIND FOR EVERY FAMILY
                 </h3>
                 <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed font-light">
-                  Hosted at the historic Chanakya BNR Hotel, Raas Utsav couples grand festive production with disciplined safety, dedicated family corridors, authentic pure vegetarian food stalls, and an open-air natural environment where friends and families celebrate with total peace of mind.
+                  Based in Argora, Ranchi, Event Point handles lighting, furniture, decor, catering, and on-site supervision with transparent pricing and a dedicated coordination team.
                 </p>
               </div>
             </div>
@@ -893,13 +863,13 @@ export default function AboutContent() {
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-royal-maroon/80 border border-antique-gold/50 text-bright-gold font-body text-xs uppercase tracking-widest mb-3 shadow-md">
               <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
-              <span>03 / THE FESTIVAL SPIRIT</span>
+              <span>03 / OUR PLANNING PILLARS</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide mb-3 uppercase">
-              PILLARS OF OUR CELEBRATION
+              PILLARS OF OUR PLANNING
             </h2>
             <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-xl mx-auto leading-relaxed font-light">
-              The four guiding cornerstones that make Raas Utsav heartfelt, authentic, and unforgettable.
+              The four guiding cornerstones that make every Event Point wedding seamless, regal, and unforgettable.
             </p>
           </div>
 
@@ -929,17 +899,17 @@ export default function AboutContent() {
               </div>
 
               <p className="font-body text-base sm:text-lg text-warm-cream/90 leading-relaxed max-w-2xl font-light mb-6">
-                Hosted at the historic Chanakya BNR Hotel, Ranchi&apos;s most distinguished heritage property. Features expansive open emerald lawns, vintage architectural elegance, and a dignified festival setting fit for a royal Navratri celebration.
+                From heritage lawns to grand banquet halls across Ranchi &amp; Jharkhand, our team transforms every venue with custom mandap architecture, floral artistry, and ambient lighting.
               </p>
 
               <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-antique-gold/25 text-xs font-body text-bright-gold font-medium">
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Historic Railway Legacy</span>
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Expansive Open Lawn</span>
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Royal Festive Lighting</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Custom Mandap Design</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Grand Reception Stages</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Ambient Wedding Lighting</span>
               </div>
             </div>
 
-            {/* PILLAR 02: Cultural Authenticity (4-col span) */}
+            {/* PILLAR 02 */}
             <div
               ref={(el) => {
                 otherPillarsRef.current[0] = el;
@@ -955,22 +925,22 @@ export default function AboutContent() {
                   <span className="font-display text-4xl text-bright-gold/40">02</span>
                 </div>
                 <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-1">
-                  FOLK RHYTHM &amp; DHOL
+                  ROYAL FEASTS
                 </span>
                 <h3 className="font-display text-2xl text-warm-cream tracking-wide uppercase mb-3 leading-tight">
-                  CULTURAL AUTHENTICITY
+                  CURATED CATERING
                 </h3>
                 <p className="font-body text-sm text-warm-cream/85 leading-relaxed font-light">
-                  Pure traditional folk rhythms, genuine Gujarati beats, ceremonial Sanedo, and master dhol percussion that stay faithful to the centuries-old spirit of Dandiya Raas.
+                  Silver, Gold, and Platinum wedding menus spanning live chaat and kebab counters, multi-cuisine main courses, and dessert boutiques.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-antique-gold/20 text-xs text-bright-gold font-body font-semibold">
-                Master Dhol Ensemble • Folk Rhythms
+                Silver · Gold · Platinum Menus
               </div>
             </div>
 
-            {/* PILLAR 03: Devotional Fervour (4-col span) */}
+            {/* PILLAR 03 */}
             <div
               ref={(el) => {
                 otherPillarsRef.current[1] = el;
@@ -986,22 +956,22 @@ export default function AboutContent() {
                   <span className="font-display text-4xl text-bright-gold/40">03</span>
                 </div>
                 <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-1">
-                  HONORING MAA DURGA
+                  SACRED RITUALS
                 </span>
                 <h3 className="font-display text-2xl text-warm-cream tracking-wide uppercase mb-3 leading-tight">
-                  DEVOTIONAL FERVOUR
+                  TRADITIONAL CARE
                 </h3>
                 <p className="font-body text-sm text-warm-cream/85 leading-relaxed font-light">
-                  Rooted in sacred reverence for Maa Durga. Every circular step begins with devotion, culminating in a ceremonial evening Aarti that fills the arena with spiritual energy.
+                  Thoughtful setups for Haldi, Mehendi, Sangeet, Pheras, and Reception so every ritual unfolds with grace and comfort.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-antique-gold/20 text-xs text-bright-gold font-body font-semibold">
-                Maa Durga Puja • Ceremonial Aarti
+                Haldi • Mehendi • Sangeet • Wedding
               </div>
             </div>
 
-            {/* PILLAR 04: Festive Unity (Large 8-col span) */}
+            {/* PILLAR 04 */}
             <div
               ref={(el) => {
                 otherPillarsRef.current[2] = el;
@@ -1017,20 +987,20 @@ export default function AboutContent() {
                   <span className="font-display text-4xl text-bright-gold/40">04</span>
                 </div>
                 <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-1">
-                  CONCENTRIC DANCE CIRCLES
+                  END-TO-END COORDINATION
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-warm-cream tracking-wide uppercase mb-3 leading-tight">
-                  FESTIVE UNITY &amp; CELEBRATION
+                  SEAMLESS GUEST HOSPITALITY
                 </h3>
                 <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed font-light max-w-xl">
-                  A celebration engineered for families, youth, and elders alike. Multi-generational concentric dance rings ensure everyone—from seasoned Garba dancers to first-time participants—shares in the collective festive euphoria.
+                  A dedicated Ranchi planning team managing furniture, lighting, catering brigades, and guest comfort so your family enjoys every moment stress-free.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-antique-gold/20 text-xs font-body text-bright-gold">
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Multi-Generational Fellowship</span>
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Pure Veg Food Stalls</span>
-                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Family-Friendly Security</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Dedicated Coordinators</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Transparent Packages</span>
+                <span className="px-2.5 py-1 rounded-full bg-deep-plum/90 border border-antique-gold/30">✦ Ranchi &amp; Jharkhand</span>
               </div>
             </div>
           </div>
@@ -1051,17 +1021,17 @@ export default function AboutContent() {
             <div>
               <div className="inline-flex items-center gap-2 mb-3 text-bright-gold text-xs font-body tracking-[0.15em] uppercase font-bold">
                 <span className="text-vermilion">♦</span>
-                <span>04 / HISTORIC FESTIVAL GROUNDS</span>
+                <span>04 / PLANNING STUDIO</span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase leading-tight">
-                THE ICONIC GROUNDS OF <br />
+                VISIT US ON <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold">
-                  UPWAN LAWN
+                  MAIN ROAD, RANCHI
                 </span>
               </h2>
             </div>
             <p className="font-body text-xs sm:text-sm text-warm-cream/80 max-w-md leading-relaxed font-light">
-              Situated in Ranchi at the historic Chanakya BNR Hotel, Upwan Lawn provides the spacious open lawn setting required for concentric dance rings, authentic food stalls, and full-scale festival production.
+              Visit Event Point Ranchi to review mandap dimensions, stage designs, furniture, equipment, and catering menus in person.
             </p>
           </div>
 
@@ -1080,12 +1050,12 @@ export default function AboutContent() {
             <div className="absolute top-2 left-2 text-antique-gold text-xs z-20 pointer-events-none select-none">❖</div>
             <div className="absolute top-2 right-2 text-antique-gold text-xs z-20 pointer-events-none select-none">❖</div>
 
-            {/* Parallax-Scrubbed Authentic Venue Image */}
+            {/* Parallax-Scrubbed Studio Banner Image */}
             <div className="relative w-full h-[114%] -top-[7%] overflow-hidden">
               <Image
                 ref={venueImageRef}
-                src="/images/client/venue-bnr-chanakya.jpg"
-                alt="Upwan Lawn at Chanakya BNR Hotel, Ranchi — Official Grounds for Raas Utsav 2026"
+                src="/images/mandap/banner-hero.webp"
+                alt="Event Point Ranchi — Wedding Mandaps, Stage Designs & Event Equipment"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1280px"
                 className="object-cover object-center"
@@ -1096,25 +1066,25 @@ export default function AboutContent() {
             <div className="absolute inset-0 bg-gradient-to-t from-deep-plum/95 via-deep-plum/35 to-transparent pointer-events-none" />
             <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-10 z-10 space-y-1">
               <span className="text-bright-gold text-[10px] sm:text-xs font-body uppercase tracking-widest font-bold block">
-                OFFICIAL FESTIVAL GROUNDS
+                VISIT THE STUDIO
               </span>
               <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-warm-cream uppercase">
-                UPWAN LAWN, CHANAKYA BNR HOTEL, RANCHI
+                EVENT POINT, MAIN ROAD, RANCHI
               </h3>
               <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-warm-cream/90 text-xs font-body pt-1">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="w-3 h-3 text-bright-gold" aria-hidden="true" />
-                  16 October 2026
+                  Studio: Daily 9:00 – 21:00
                 </span>
                 <span className="text-antique-gold/50">•</span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="w-3 h-3 text-bright-gold" aria-hidden="true" />
-                  5:00 PM – 11:00 PM
+                  Site visits: Daily 10:00 – 19:00
                 </span>
                 <span className="text-antique-gold/50">•</span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-3 h-3 text-bright-gold" aria-hidden="true" />
-                  Station Road, Ranchi
+                  Ranchi, Jharkhand 834001
                 </span>
               </div>
             </div>
@@ -1154,15 +1124,15 @@ export default function AboutContent() {
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide mb-4 leading-tight uppercase">
-            STEP INTO THE CELEBRATION
+            PLAN YOUR WEDDING SETUP
           </h2>
 
           <p className="font-body text-base sm:text-lg text-warm-cream/85 max-w-xl mx-auto mb-4 leading-relaxed font-light">
-            Join thousands of devotees, families, and folk dancers on 16 October 2026 for Jharkhand&apos;s grandest Dandiya night at Chanakya BNR Hotel, Ranchi.
+            Connect with Event Point Ranchi to plan your wedding mandap, reception stage, and royal catering spread.
           </p>
 
           <p className="font-body text-xs sm:text-sm text-bright-gold font-medium mb-8">
-            Passes starting from ₹999 • All passes include a pair of Dandiya sticks &amp; complimentary food coupon
+            Catering packages starting from ₹1,150 per plate • Custom mandap &amp; wedding planning across Ranchi
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
@@ -1171,20 +1141,20 @@ export default function AboutContent() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-gradient-to-r from-vermilion via-[#D92524] to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:border-bright-gold transition-all font-bold"
             >
               <Ticket className="w-4 h-4 text-bright-gold" />
-              <span>CLAIM YOUR FESTIVAL PASS</span>
+              <span>BOOK CONSULTATION</span>
               <ArrowRight className="w-4 h-4 text-bright-gold" />
             </Link>
             <Link
               href="/services"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-royal-maroon hover:bg-royal-maroon/80 text-warm-cream font-display text-sm tracking-wider uppercase border border-antique-gold/40 hover:border-bright-gold transition-colors font-semibold"
             >
-              <span>EXPLORE EXPERIENCES</span>
+              <span>EXPLORE SERVICES</span>
             </Link>
           </div>
 
           <div className="pt-6 border-t border-antique-gold/25 text-center font-body text-xs text-warm-cream/80">
             <span className="block text-bright-gold font-bold uppercase tracking-wider mb-1">
-              FOR SPONSORSHIP &amp; VIP INQUIRIES
+              FOR WEDDING CONSULTATIONS &amp; ENQUIRIES
             </span>
             <span>📞 9931503960 | 8540006033 | 9430112440</span>
             <span className="block text-[11px] text-warm-cream/60 mt-0.5">✉ eventpoint42@gmail.com</span>

@@ -1,7 +1,7 @@
 export interface PassTier {
   id: string;
   name: string;
-  /** Short display label used in policy/disclosure copy (e.g. refund tables). */
+  /** Short display label used in policy/disclosure copy. */
   shortLabel: string;
   price: number;
   originalPrice?: number;
@@ -15,6 +15,13 @@ export interface PassTier {
   badge?: string;
   features: string[];
   inclusions: string[];
+  guestTiers?: Array<{ label: string; priceDisplay: string }>;
+  menuSections?: Array<{
+    title: string;
+    subtitle: string;
+    maxSelect: number;
+    items: string[];
+  }>;
 }
 
 export interface ExperienceOffering {
@@ -39,6 +46,29 @@ export interface FestivalImageMetadata {
   alt: string;
   caption?: string;
   badge?: string;
+}
+
+export interface MandapItem {
+  id: string;
+  category: string;
+  name: string;
+  description: string;
+  dimensions: string;
+  image: string;
+}
+
+export interface StageItem {
+  id: string;
+  category: string;
+  name: string;
+  description: string;
+  dimensions: string;
+}
+
+export interface EquipmentCategory {
+  category: string;
+  summary: string;
+  items: string[];
 }
 
 export interface EventConfig {
@@ -107,6 +137,10 @@ export interface EventConfig {
   experiences: ExperienceOffering[];
   passes: PassTier[];
 
+  mandaps: MandapItem[];
+  stages: StageItem[];
+  equipment: EquipmentCategory[];
+
   gallery: {
     crowdCelebration: FestivalImageMetadata;
     dandiyaAction: FestivalImageMetadata;
@@ -134,363 +168,463 @@ export interface EventConfig {
 }
 
 /**
- * Centralized Event Data Store — RAAS UTSAV 2026
- * Confirmed client facts from the Sponsor Presentation, official Poster, and Hoarding.
- * Note: Internal quotation sheet contains conflicting 2024 date; prototype displays 2026.
+ * Centralized Marriage Planning Data Store — Event Point Ranchi
+ * Catering packages cloned verbatim from https://event-point-ranchi.vercel.app/catering
  */
 export const eventData: EventConfig = {
-  eventName: "RAAS UTSAV",
-  edition: "JHARKHAND'S GRANDEST DANDIYA NIGHT",
+  eventName: "EVENT POINT RANCHI",
+  edition: "MANDAP · STAGE · EQUIPMENT",
   year: "2026",
-  tagline: "Navratri Celebration like never before • Dance · Devotion · Celebration",
-  heroSupportingText: "Experience the grandest festival night of dance and devotion at Upwan Lawn, Chanakya BNR Hotel, Ranchi. Immersive cultural atmosphere, live folk rhythms, and unforgettable festive memories under the starlit sky.",
+  tagline: "Create the Wedding Setup You've Always Imagined.",
+  heroSupportingText: "Mandaps, stage designs, furniture and event equipment — planned and delivered by one Ranchi team.",
   organizer: {
-    name: "EVENT POINT",
-    tagline: "A Shop for complete Event Solution. WE PLAN. YOU CELEBRATE.",
+    name: "EVENT POINT RANCHI",
+    tagline: "Mandap · Stage · Equipment — Wedding planning across Ranchi & Jharkhand",
   },
   business: {
-    name: "PUJA TENT AGENCY",
-    tradeName: "PUJA TENT AGENCY",
-    legalName: "KUMARI PUJA VISHWAKARMA",
-    individualName: "KUMARI PUJA VISHWAKARMA",
-    constitution: "Proprietorship",
-    proprietor: "KUMARI PUJA VISHWAKARMA",
+    name: "EVENT POINT RANCHI",
+    tradeName: "EVENT POINT RANCHI",
+    legalName: "EVENT POINT RANCHI",
+    individualName: "EVENT POINT RANCHI",
+    constitution: "Wedding & Event Planning Studio",
+    proprietor: "EVENT POINT RANCHI",
     gstin: "20ARLPV7298K1ZZ",
-    email: "eventpointranchi18@gmail.com",
-    phone: "+91 94301 12440",
+    email: "info@eventpointranchi.com",
+    phone: "+91 98765 43210",
     address: {
-      plot: "KHATA NO 103, PLOT NO 1726",
-      street: "Harmu Road, Argora Chowk",
-      area: "Argora",
+      plot: "Main Road",
+      street: "Main Road",
+      area: "Ranchi",
       city: "Ranchi",
       state: "Jharkhand",
-      pincode: "834002",
-      display: "KHATA NO 103, PLOT NO 1726, Argora Chowk, Harmu Road, Argora, Ranchi, Jharkhand 834002",
+      pincode: "834001",
+      display: "Event Point, Main Road, Ranchi, Jharkhand 834001, India",
     },
   },
 
-  dateDisplay: "16 OCTOBER 2026",
-  timeDisplay: "5:00 PM – 11:00 PM",
-  venueDisplay: "UPWAN LAWN, CHANAKYA BNR HOTEL, RANCHI",
+  dateDisplay: "DAILY 9:00 – 21:00",
+  timeDisplay: "SITE VISITS 10:00 – 19:00",
+  venueDisplay: "RANCHI & JHARKHAND",
   cityDisplay: "RANCHI, JHARKHAND",
 
   dates: {
-    display: "16 OCTOBER 2026",
-    note: "Grand Friday celebration evening",
+    display: "Studio hours: Daily 9:00 – 21:00",
+    note: "Site visits: Daily 10:00 – 19:00",
   },
   timing: {
-    display: "5:00 PM – 11:00 PM",
-    note: "Entry gates open at dusk",
+    display: "Daily 10:00 – 19:00",
+    note: "Event Point, Main Road, Ranchi, Jharkhand 834001, India",
   },
   venue: {
-    name: "Upwan Lawn, Chanakya BNR Hotel, Ranchi",
+    name: "Event Point, Main Road, Ranchi, Jharkhand 834001, India",
     city: "Ranchi, Jharkhand",
-    addressNote: "Upwan Lawn, Chanakya BNR Hotel, Ranchi",
+    addressNote: "Wedding planning across Ranchi & Jharkhand",
   },
 
   ctas: {
-    primary: "BOOK YOUR PASS",
-    secondary: "EXPLORE EXPERIENCE",
-    contact: "RESERVE & ENQUIRE",
+    primary: "PLAN YOUR EVENT",
+    secondary: "EXPLORE MANDAPS",
+    contact: "GET IN TOUCH",
   },
 
   about: {
-    storyLead: "Blending heritage royal charm, fusion folk rhythms, and high-energy interactive entertainment in the heart of Ranchi.",
+    storyLead: "Crafting timeless Indian weddings with heritage mandap artistry, curated royal feasts, and end-to-end execution across Ranchi.",
     storyParagraph1:
-      "Raas Utsav 2026 transforms the historic grounds of Chanakya BNR Hotel into Jharkhand's grandest celebration of Navratri. Rooted in authentic folk traditions and elevated with themed royal decor, the festival brings together friends, families, and dance circles of all generations.",
+      "Event Point is Ranchi's trusted marriage planning partner, bringing together bespoke mandap design, grand reception stages, lighting, hospitality, and royal catering under one roof.",
     storyParagraph2:
-      "Set against the vintage heritage railway architecture of BNR Chanakya, the evening unites pulsating dhol ensembles, traditional Garba circles, vibrant attire, and modern festival production for an unforgettable celebration of dance and devotion.",
+      "From intimate family ceremonies to multi-day grand celebrations, our dedicated planners handle every ritual, decor detail, and dining course so your family can celebrate every moment stress-free.",
     pillars: [
       {
-        id: "heritage-decor",
-        title: "HERITAGE & ROYAL DECOR",
-        subtitle: "Vintage Charm",
-        description: "Themed lighting, traditional glowing diyas, and colorful fabric drapes accenting the vintage heritage architecture.",
+        id: "mandap-decor",
+        title: "BESPOKE MANDAP & STAGE DECOR",
+        subtitle: "Royal Architecture",
+        description: "Handcrafted floral domes, carved Rajputana pillars, and grand reception backdrops tailored to your wedding theme.",
       },
       {
-        id: "live-music",
-        title: "LIVE MUSIC & DHOL FUSION",
-        subtitle: "Heartbeat of the Arena",
-        description: "High-energy performances combining master dhol percussion with popular Bollywood and traditional Garba rhythms.",
+        id: "royal-catering",
+        title: "ROYAL FEASTS & CATERING",
+        subtitle: "Exclusive Kitchen",
+        description: "Multi-cuisine wedding banquets, live chaat and kebab counters, and traditional dessert boutiques curated for every guest count.",
       },
       {
-        id: "photo-booths",
-        title: "ROYAL PHOTO BOOTHS",
-        subtitle: "Memories in Frame",
-        description: "Royal jharokha-style frames and decorated ethnic props curated for striking festive photographs.",
+        id: "guest-hospitality",
+        title: "GUEST HOSPITALITY & LOGISTICS",
+        subtitle: "Seamless Coordination",
+        description: "End-to-end vendor management, seating layouts, lighting design, and dedicated on-site coordination from Haldi to Vidaai.",
       },
       {
-        id: "food-court",
-        title: "FOOD & REFRESHMENTS",
-        subtitle: "Festive Courtyard",
-        description: "Curated food court featuring festive snacks, regional delicacies, hot chai, and refreshing coolers under the lanterns.",
+        id: "complete-rituals",
+        title: "HALDI, MEHENDI & SANGEET",
+        subtitle: "Every Ceremony",
+        description: "Distinctive thematic setups, sound, lighting, and ceremonial arrangements for every pre-wedding and wedding function.",
       },
     ],
   },
 
   experiences: [
     {
-      id: "dandiya-nights",
+      id: "mandap-design",
       number: "01",
       type: "image",
-      title: "DANDIYA NIGHTS & GARBA CIRCLES",
-      tagline: "Expansive Concentric Dance Arena",
+      title: "MANDAP & CEREMONY DESIGN",
+      tagline: "Sacred Spaces Crafted With Heritage Artistry",
       description:
-        "Step into expansive multi-generational dance circles engineered for fluid movement, synchronized dandiya strikes, and celebratory unity under the stars.",
+        "From floating floral domes to traditional carved temple pillars, we design sacred wedding mandaps that anchor your pheras in timeless elegance.",
       highlights: [
-        "Concentric Garba Circles",
-        "Synchronised Dandiya Strikes",
-        "Inclusive Family & Youth Dance Arena",
+        "Custom Floral & Carved Mandaps",
+        "Varmala & Reception Stages",
+        "Themed Haldi & Mehendi Pavilions",
       ],
     },
     {
-      id: "fusion-music",
+      id: "royal-catering",
       number: "02",
       type: "purple",
-      title: "LIVE MUSIC & MASTER DHOL FUSION",
-      tagline: "Thunderous Folk Percussion & DJ Sets",
+      title: "ROYAL FEASTS & CATERING",
+      tagline: "Curated Culinary Experiences in Ranchi",
       description:
-        "Feel the pulse of live master dhol players paired with high-energy musical sets delivering timeless traditional Garba melodies and upbeat Bollywood dance anthems.",
+        "Choose from our Silver, Gold, and Platinum wedding catering menus featuring live kebab stations, multi-cuisine main courses, and dessert boutiques.",
       highlights: [
-        "Master Dhol Ensembles",
-        "High-Energy Fusion Music Sets",
-        "Stage Sound Engineered for 2,000+ Guests",
+        "Silver, Gold & Platinum Menus",
+        "Live Chaat, Grill & Dessert Counters",
+        "Dedicated Service Brigade",
       ],
     },
     {
-      id: "royal-decor",
+      id: "lighting-furniture",
       number: "03",
       type: "image",
-      title: "ROYAL DECOR & JHAROKHA BOOTHS",
-      tagline: "Themed Lighting & Ethnic Backdrops",
+      title: "LIGHTING, SEATING & FURNITURE",
+      tagline: "Ambient Illumination & Lounge Layouts",
       description:
-        "Immerse in warm fairy lights, traditional brass diyas, and royal jharokha photo frames accenting the vintage heritage architecture of BNR Chanakya.",
+        "Warm chandeliers, fairy-light canopies, VIP lounge sofas, and banquet seating engineered for comfort and photogenic grandeur.",
       highlights: [
-        "Heritage Architecture Lighting",
-        "Royal Jharokha Photo Backdrops",
-        "Traditional Diyas & Festive Fabric Drapes",
+        "Architectural & Floral Lighting",
+        "Royal Sofa & Lounge Seating",
+        "Complete Banquet Furniture",
       ],
     },
     {
-      id: "food-entertainment",
+      id: "end-to-end-planning",
       number: "04",
       type: "purple",
-      title: "FOOD COURT & CELEBRATION REFRESHMENTS",
-      tagline: "Authentic Regional Savouries & Coolers",
+      title: "COMPLETE WEDDING COORDINATION",
+      tagline: "One Dedicated Team From First Consultation to Vidaai",
       description:
-        "Savor delicious festive street food, regional delicacies, cooling drinks, and hot masala chai in a dedicated festival courtyard alongside fun zones.",
+        "We coordinate timelines, vendor schedules, ceremony setups, and guest hospitality so families enjoy every ritual without operational stress.",
       highlights: [
-        "Dedicated Food & Beverage Stalls",
-        "Festive Sweets & Traditional Coolers",
-        "Comfortable Dining & Hospitality Areas",
+        "Dedicated Wedding Coordinator",
+        "Timeline & Ritual Management",
+        "On-Site Supervision Across Ranchi",
       ],
     },
   ],
 
-  // Exact 5 client pass tiers with 15% festive discount applied & strikethrough original pricing
+  // Exact static catering packages cloned from https://event-point-ranchi.vercel.app/catering
   passes: [
     {
-      id: "solo-female",
-      name: "SOLO PASS FEMALE",
-      shortLabel: "Solo Pass – Female",
-      price: 849,
-      originalPrice: 999,
+      id: "regal-silver-spread",
+      name: "Regal Celebration Spread (Silver Menu)",
+      shortLabel: "Silver Menu",
+      price: 1150,
       currency: "₹",
-      priceDisplay: "₹849",
-      originalPriceDisplay: "₹999",
-      discountBadge: "15% OFF",
-      category: "Entry Pass",
+      priceDisplay: "₹1,150",
+      category: "Per Plate",
       admitCount: 1,
-      description: "Entry Pass",
-      badge: "SOLO ENTRY",
+      description: "Classic banquet buffet with welcome drinks, appetizers, a multi-cuisine main course and traditional sweets.",
+      badge: "Best Value",
       features: [
-        "Single entry pass for female attendee",
-        "Access to main celebration arena",
-        "Access to festival food court & photo zones",
+        "Welcome Drinks",
+        "Veg & Non-Veg Mains",
+        "Traditional Sweets",
+        "Professional Service",
+        "Banquet Buffet",
       ],
       inclusions: [
-        "Single entry pass for female attendee",
-        "Access to main celebration arena",
-        "Access to festival food court & photo zones",
+        "Welcome Drinks",
+        "Veg & Non-Veg Mains",
+        "Traditional Sweets",
+        "Professional Service",
+        "Banquet Buffet",
+      ],
+      guestTiers: [
+        { label: "100 guests", priceDisplay: "₹1,150" },
+        { label: "250 guests", priceDisplay: "₹1,050" },
+        { label: "500 guests", priceDisplay: "₹950" },
+      ],
+      menuSections: [
+        {
+          title: "Appetizers & Starters",
+          subtitle: "Live Kebabs & Bites",
+          maxSelect: 3,
+          items: ["Paneer Tikka Angara", "Dahi Ke Kebab", "Tandoori Broccoli", "Corn & Cheese Croquettes"],
+        },
+        {
+          title: "Royal Main Course",
+          subtitle: "Curries & Breads",
+          maxSelect: 4,
+          items: ["Paneer Lababdar", "Dal Makhani Bukhara", "Kashmiri Dum Pulao", "Subz Biryani", "Butter Naan"],
+        },
+        {
+          title: "Dessert Boutique",
+          subtitle: "Sweet Delights",
+          maxSelect: 2,
+          items: ["Shahi Tukda with Rabri", "Kesari Jalebi Live Counter", "Gulab Jamun"],
+        },
+        {
+          title: "Live Counters",
+          subtitle: "Chaat & Grill",
+          maxSelect: 2,
+          items: ["Pani Puri Station", "Tandoori Grill Counter", "Pasta Live Counter"],
+        },
       ],
     },
     {
-      id: "couple",
-      name: "COUPLE PASS",
-      shortLabel: "Couple Pass",
-      price: 1529,
-      originalPrice: 1799,
+      id: "grand-imperial-gold",
+      name: "Grand Imperial Buffet (Gold Menu)",
+      shortLabel: "Gold Menu",
+      price: 1450,
       currency: "₹",
-      priceDisplay: "₹1,529",
-      originalPriceDisplay: "₹1,799",
-      discountBadge: "15% OFF",
-      category: "Entry for 2",
-      admitCount: 2,
-      description: "Entry for 2",
-      badge: "POPULAR",
-      features: [
-        "Festival access pass for two attendees",
-        "Access to main Garba & Dandiya dance floors",
-        "Access to festival courtyard & amenities",
-      ],
-      inclusions: [
-        "Festival access pass for two attendees",
-        "Access to main Garba & Dandiya dance floors",
-        "Access to festival courtyard & amenities",
-      ],
-    },
-    {
-      id: "family",
-      name: "FAMILY PASS (4 PAX)",
-      shortLabel: "Family Pass",
-      price: 2634,
-      originalPrice: 3099,
-      currency: "₹",
-      priceDisplay: "₹2,634",
-      originalPriceDisplay: "₹3,099",
-      discountBadge: "15% OFF",
-      category: "Up to 4 People",
-      admitCount: 4,
-      description: "Up to 4 People",
-      badge: "FAMILY ACCESS",
-      features: [
-        "Entry pass for up to 4 family members",
-        "Full access to festival grounds & dance arenas",
-        "Access to family seating and photo booth areas",
-      ],
-      inclusions: [
-        "Entry pass for up to 4 family members",
-        "Full access to festival grounds & dance arenas",
-        "Access to family seating and photo booth areas",
-      ],
-    },
-    {
-      id: "group",
-      name: "GROUP PASS (6 PAX)",
-      shortLabel: "Group Pass",
-      price: 3909,
-      originalPrice: 4599,
-      currency: "₹",
-      priceDisplay: "₹3,909",
-      originalPriceDisplay: "₹4,599",
-      discountBadge: "15% OFF",
-      category: "Up to 6 People",
-      admitCount: 6,
-      description: "Up to 6 People",
-      badge: "BEST VALUE",
-      features: [
-        "Entry pass for a group of up to 6 attendees",
-        "Access to main dance circle & event grounds",
-        "Ideal for student groups & corporate friends",
-      ],
-      inclusions: [
-        "Entry pass for a group of up to 6 attendees",
-        "Access to main dance circle & event grounds",
-        "Ideal for student groups & corporate friends",
-      ],
-    },
-    {
-      id: "vip",
-      name: "VIP PASS",
-      shortLabel: "VIP Pass",
-      price: 1274,
-      originalPrice: 1499,
-      currency: "₹",
-      priceDisplay: "₹1,274",
-      originalPriceDisplay: "₹1,499",
-      discountBadge: "15% OFF",
-      category: "VIP Access",
+      priceDisplay: "₹1,450",
+      category: "Per Plate",
       admitCount: 1,
-      description: "VIP Access",
-      badge: "VIP EXPERIENCE",
+      description: "Five-course spread spanning Mughlai, Pan-Asian, Continental and traditional Indian live counters.",
+      badge: "Most Popular",
       features: [
-        "Fast-track VIP entry lane",
-        "Access to designated VIP seating & hospitality lounge",
-        "Front-row view of stage performances",
+        "5-Course Buffet",
+        "Multi-Cuisine Counters",
+        "Welcome Drinks",
+        "Live Desserts",
+        "Multi-Cuisine",
+        "Live Grill",
       ],
       inclusions: [
-        "Fast-track VIP entry lane",
-        "Access to designated VIP seating & hospitality lounge",
-        "Front-row view of stage performances",
+        "5-Course Buffet",
+        "Multi-Cuisine Counters",
+        "Welcome Drinks",
+        "Live Desserts",
+        "Multi-Cuisine",
+        "Live Grill",
+      ],
+      guestTiers: [
+        { label: "100 guests", priceDisplay: "₹1,450" },
+        { label: "250 guests", priceDisplay: "₹1,350" },
+        { label: "500 guests", priceDisplay: "₹1,250" },
+      ],
+      menuSections: [
+        {
+          title: "Appetizers & Starters",
+          subtitle: "Live Kebabs & Bites",
+          maxSelect: 3,
+          items: ["Paneer Tikka Angara", "Dahi Ke Kebab", "Tandoori Broccoli", "Corn & Cheese Croquettes"],
+        },
+        {
+          title: "Royal Main Course",
+          subtitle: "Curries & Breads",
+          maxSelect: 4,
+          items: ["Paneer Lababdar", "Dal Makhani Bukhara", "Kashmiri Dum Pulao", "Subz Biryani", "Butter Naan"],
+        },
+        {
+          title: "Dessert Boutique",
+          subtitle: "Sweet Delights",
+          maxSelect: 2,
+          items: ["Shahi Tukda with Rabri", "Kesari Jalebi Live Counter", "Gulab Jamun"],
+        },
+        {
+          title: "Live Counters",
+          subtitle: "Chaat & Grill",
+          maxSelect: 2,
+          items: ["Pani Puri Station", "Tandoori Grill Counter", "Pasta Live Counter"],
+        },
       ],
     },
     {
-      id: "vip-couple",
-      name: "VIP COUPLE PASS",
-      shortLabel: "VIP Couple Pass",
-      price: 2899,
+      id: "royal-shahi-platinum",
+      name: "Royal Shahi Feast (Platinum Menu)",
+      shortLabel: "Platinum Menu",
+      price: 1850,
       currency: "₹",
-      priceDisplay: "₹2,899",
-      category: "VIP Entry for 2",
-      admitCount: 2,
-      description: "VIP Entry for 2",
-      badge: "VIP COUPLE",
+      priceDisplay: "₹1,850",
+      category: "Per Plate",
+      admitCount: 1,
+      description: "Seven-course live gourmet dining with an imported mocktail bar, artisanal kebabs and a dessert boutique.",
+      badge: "Signature",
       features: [
-        "Fast-track VIP entry lane for two attendees",
-        "Access to designated VIP seating & hospitality lounge",
-        "Front-row view of stage performances & master dhol sets",
-        "Access to festival food court & royal photo booths",
+        "7-Course Live Dining",
+        "Imported Mocktail Bar",
+        "Dessert Boutique",
+        "Dedicated Service Brigade",
+        "Live Counters",
+        "Premium Crockery",
       ],
       inclusions: [
-        "Fast-track VIP entry lane for two attendees",
-        "Access to designated VIP seating & hospitality lounge",
-        "Front-row view of stage performances & master dhol sets",
-        "Access to festival food court & royal photo booths",
+        "7-Course Live Dining",
+        "Imported Mocktail Bar",
+        "Dessert Boutique",
+        "Dedicated Service Brigade",
+        "Live Counters",
+        "Premium Crockery",
       ],
+      guestTiers: [
+        { label: "100 guests", priceDisplay: "₹1,850" },
+        { label: "250 guests", priceDisplay: "₹1,750" },
+        { label: "500 guests", priceDisplay: "₹1,650" },
+        { label: "50 guests", priceDisplay: "₹2,000" },
+      ],
+      menuSections: [
+        {
+          title: "Appetizers & Starters",
+          subtitle: "Live Kebabs & Bites",
+          maxSelect: 3,
+          items: ["Paneer Tikka Angara", "Dahi Ke Kebab", "Tandoori Broccoli", "Corn & Cheese Croquettes", "Chilli Chicken"],
+        },
+        {
+          title: "Royal Main Course",
+          subtitle: "Curries & Breads",
+          maxSelect: 4,
+          items: ["Paneer Lababdar", "Dal Makhani Bukhara", "Kashmiri Dum Pulao", "Subz Biryani", "Butter Naan"],
+        },
+        {
+          title: "Dessert Boutique",
+          subtitle: "Sweet Delights",
+          maxSelect: 2,
+          items: ["Shahi Tukda with Rabri", "Kesari Jalebi Live Counter", "Gulab Jamun"],
+        },
+        {
+          title: "Live Counters",
+          subtitle: "Chaat & Grill",
+          maxSelect: 2,
+          items: ["Pani Puri Station", "Tandoori Grill Counter", "Pasta Live Counter"],
+        },
+      ],
+    },
+  ],
+
+  mandaps: [
+    {
+      id: "royal-rajputana-carved-mandap",
+      category: "Traditional Royal",
+      name: "Royal Rajputana Carved Mandap",
+      description: "Hand-carved Shekhawati arches, brass inlay and deep maroon drapes create a stately backdrop for traditional pheras and family portraits.",
+      dimensions: "20 × 20 × 14 ft",
+      image: "/images/mandap/mandap-1.webp",
+    },
+    {
+      id: "floating-floral-dome-mandap",
+      category: "Floral Ethereal",
+      name: "Floating Floral Dome Mandap",
+      description: "A suspended dome of fresh and preserved florals above a circular platform, designed to feel airy from every guest sightline.",
+      dimensions: "18 × 18 × 15 ft",
+      image: "/images/mandap/mandap-2.webp",
+    },
+    {
+      id: "temple-pillar-mandap",
+      category: "Temple Heritage",
+      name: "Temple Pillar Mandap",
+      description: "South Indian temple-inspired pillars in warm ivory and gold, with a carved ceiling panel and a low, intimate seating plan.",
+      dimensions: "16 × 16 × 12 ft",
+      image: "/images/mandap/mandap-3.webp",
+    },
+  ],
+
+  stages: [
+    {
+      id: "majestic-royal-reception-stage",
+      category: "Royal Reception",
+      name: "Majestic Royal Reception Stage",
+      description: "Tiered royal staging with carved panels, velvet drapes and a central throne setting for receptions and grand entrances.",
+      dimensions: "28 × 18 × 15 ft",
+    },
+    {
+      id: "minimalist-geometric-floral-stage",
+      category: "Modern Minimal",
+      name: "Minimalist Geometric Floral Stage",
+      description: "Architectural white panels softened with single-variety florals — a calm, contemporary stage that photographs beautifully.",
+      dimensions: "24 × 16 × 14 ft",
+    },
+    {
+      id: "grand-mughal-backdrop-stage",
+      category: "Mughal Heritage",
+      name: "Grand Mughal Backdrop Stage",
+      description: "Jali screens, scalloped arches and jewel-toned drapes for a reception that feels rooted in Mughal courtly design.",
+      dimensions: "30 × 20 × 16 ft",
+    },
+  ],
+
+  equipment: [
+    {
+      category: "Chairs",
+      summary: "Banquet, Maharaja and cross-back seating for ceremonies and receptions.",
+      items: ["Ivory Padded Banquet Chair", "Maharaja High-Back Chair", "Rustic Cross-Back Chair"],
+    },
+    {
+      category: "Tables",
+      summary: "Round banquet and rectangular buffet tables for your event layout.",
+      items: ["Round 10-Seater Banquet Table (72-inch diameter)", "Rectangular Buffet Table"],
+    },
+    {
+      category: "Sofas & Lounge Seating",
+      summary: "Curated lounge sofas and couple seating arrangements.",
+      items: ["Maharaja Lounge Setting", "VIP Reception Sofas"],
+    },
+    {
+      category: "Lighting & Backdrops",
+      summary: "Architectural illumination, backdrops and ceremony ambience.",
+      items: ["Ambient Wedding Lighting", "Jali & Floral Backdrops", "Other Event Essentials"],
     },
   ],
 
   gallery: {
     crowdCelebration: {
-      src: "/images/festival-crowd.jpg",
-      alt: "Vibrant promotional campaign photograph of festival attendees celebrating Garba under lights",
-      caption: "Concentric circular dance rhythms under starlit festival lighting.",
-      badge: "ATMOSPHERIC PREVIEW",
+      src: "/images/mandap/gallery-1.webp",
+      alt: "Reception Under the Stars — Event Point Ranchi",
+      caption: "Reception Under the Stars — Event Celebrations.",
+      badge: "EVENT CELEBRATIONS",
     },
     dandiyaAction: {
-      src: "/images/dandiya-sticks.jpg",
-      alt: "Close-up promotional photograph of colorful Dandiya sticks in motion",
-      caption: "Synchronised stick beats and energetic folk choreography.",
-      badge: "TRADITION",
+      src: "/images/mandap/mandap-1.webp",
+      alt: "Royal Rajputana Carved Mandap — Event Point Ranchi",
+      caption: "Royal Rajputana Carved Mandap — 20 × 20 × 14 ft.",
+      badge: "MANDAP DESIGNS",
     },
     liveDholMaster: {
-      src: "/images/dhol-percussion.jpg",
-      alt: "Promotional photograph of a live dhol percussionist performing on stage",
-      caption: "Thunderous live dhol rhythms driving festival folk beats.",
-      badge: "LIVE ENSEMBLE",
+      src: "/images/mandap/mandap-2.webp",
+      alt: "Floating Floral Dome Mandap — Event Point Ranchi",
+      caption: "Floating Floral Dome Mandap — 18 × 18 × 15 ft.",
+      badge: "MANDAP DESIGNS",
     },
     garbaDancers: {
-      src: "/images/garba-dancers.jpg",
-      alt: "Promotional campaign photograph of Garba dancers in colorful attire",
-      caption: "Celebratory circular dance and vibrant festive attire.",
-      badge: "THE SPIRIT",
+      src: "/images/mandap/gallery-2.webp",
+      alt: "Garden Sangeet Evening — Event Point Ranchi",
+      caption: "Garden Sangeet Evening — Event Celebrations.",
+      badge: "EVENT CELEBRATIONS",
     },
     festivalVenueAmbiance: {
-      src: "/images/client/venue-bnr-chanakya.jpg",
-      alt: "Authentic venue photography of Chanakya BNR Hotel heritage facade and Upwan Lawn, Ranchi",
-      caption: "The vintage heritage grounds of Chanakya BNR Hotel, Ranchi at dusk.",
-      badge: "OFFICIAL VENUE",
+      src: "/images/mandap/banner-hero.webp",
+      alt: "Event Point Ranchi wedding mandap and reception setup",
+      caption: "Mandaps, stage designs, furniture and event equipment — planned and delivered by one Ranchi team.",
+      badge: "EVENT POINT RANCHI",
     },
     festivalFood: {
-      src: "/images/festival-food.jpg",
-      alt: "Promotional photograph of festive food courtyard illuminated by evening lanterns",
-      caption: "Curated regional festive flavours, sweets, and refreshments under ambient string lights.",
-      badge: "FESTIVAL COURTYARD",
+      src: "/images/mandap/catering-1.webp",
+      alt: "Royal Feasts & Catering — Event Point Ranchi",
+      caption: "Curated culinary experiences for grand celebrations in Ranchi.",
+      badge: "ROYAL CATERING",
     },
   },
 
   contact: {
-    enquiryEmail: "eventpointranchi18@gmail.com",
-    alternateEmail: "eventpoint42@gmail.com",
-    helplineNumber: "+91 94301 12440",
-    phoneNumbers: ["+91 94301 12440", "+91 99315 03960", "+91 85400 06033"],
-    officeLocation: "KHATA NO 103, PLOT NO 1726, Argora Chowk, Harmu Road, Argora, Ranchi, Jharkhand 834002",
-    note: "For pass enquiries, group bookings, and sponsorship opportunities, contact our coordination desk.",
+    enquiryEmail: "info@eventpointranchi.com",
+    alternateEmail: "info@eventpointranchi.com",
+    helplineNumber: "+91 98765 43210",
+    phoneNumbers: ["+91 98765 43210"],
+    officeLocation: "Event Point, Main Road, Ranchi, Jharkhand 834001, India",
+    note: "Tell us your date, guest count and what matters most — we will reply with availability and an itemised quotation.",
   },
 
   contacts: {
-    phones: ["+91 94301 12440", "+91 99315 03960", "+91 85400 06033"],
-    emails: ["eventpointranchi18@gmail.com", "eventpoint42@gmail.com"],
+    phones: ["+91 98765 43210"],
+    emails: ["info@eventpointranchi.com"],
   },
 
   socialLinks: [

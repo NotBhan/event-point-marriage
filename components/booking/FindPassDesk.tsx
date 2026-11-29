@@ -12,7 +12,7 @@ const BookingReceipt = dynamic(() => import('./BookingReceipt'), {
   loading: () => (
     <div className="p-8 text-center text-bright-gold font-body">
       <div className="w-8 h-8 mx-auto mb-3 border-2 border-antique-gold border-t-bright-gold rounded-full animate-spin" />
-      <span>Loading Admission Pass Receipt...</span>
+      <span>Loading Booking Receipt...</span>
     </div>
   ),
   ssr: false,
@@ -74,8 +74,6 @@ export default function FindPassDesk() {
         {/* Dedicated print root (portals to <body>): without it, printing a recovered
             pass would hide the whole app and print nothing. */}
         <BookingReceiptPrint record={receiptRecord} />
-
-        <PassOwnershipDisclaimer />
       </div>
     );
   }
@@ -88,7 +86,6 @@ export default function FindPassDesk() {
           onExitLookup={() => router.push('/booking')}
         />
       </div>
-      <PassOwnershipDisclaimer />
     </div>
   );
 }

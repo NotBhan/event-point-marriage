@@ -7,9 +7,9 @@ export default function JsonLd() {
   // 1. Festival Event Schema
   const eventSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Festival',
+    '@type': 'LocalBusiness',
     name: `${eventData.eventName} ${eventData.year} — ${eventData.edition}`,
-    alternateName: 'Dandiya Raas Utsav Ranchi 2026',
+    alternateName: 'Event Point Ranchi — Mandap, Stage & Equipment',
     description: eventData.heroSupportingText,
     startDate: '2026-10-16T17:00:00+05:30',
     endDate: '2026-10-16T23:00:00+05:30',
@@ -17,7 +17,7 @@ export default function JsonLd() {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url: baseUrl,
     image: [
-      `${baseUrl}/images/gallery/celebration.webp`,
+      `${baseUrl}/images/mandap/banner-hero.webp`,
       `${baseUrl}/images/gallery/ambiance.webp`,
     ],
     location: {

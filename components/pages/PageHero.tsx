@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import Mandala from '../decorations/Mandala';
-import DandiyaSticks from '../decorations/DandiyaSticks';
+import { Sparkles } from 'lucide-react';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -115,7 +115,7 @@ export default function PageHero({
             aria-hidden="true"
           />
           <div ref={sticksIconRef} className="shrink-0">
-            <DandiyaSticks size={28} className="text-bright-gold" />
+            <Sparkles className="w-5 h-5 text-bright-gold" aria-hidden="true" />
           </div>
           <span
             ref={lineRightRef}

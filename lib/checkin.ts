@@ -17,13 +17,22 @@ export type EntryFailureReason =
 export interface EntryBookingView {
   bookingId: string;
   attendeeName: string;
+  phone: string;
+  email: string | null;
+  city: string | null;
   passType: string;
   quantity: number;
+  unitPrice: number;
+  totalAmount: number;
   bookingStatus: BookingStatus;
   paymentStatus: PaymentStatus;
   entryStatus: CheckInStatus;
   checkedInAt: string | null;
   scannedBy: string | null;
+  contacted: boolean;
+  contactedAt: string | null;
+  contactedBy: string | null;
+  createdAt: string;
 }
 
 export type EntryVerification =
@@ -40,19 +49,28 @@ function toView(booking: BookingWithPass): EntryBookingView {
   return {
     bookingId: booking.publicId,
     attendeeName: booking.fullName,
+    phone: booking.phone,
+    email: booking.email,
+    city: booking.city,
     passType: booking.pass.name,
     quantity: booking.quantity,
+    unitPrice: booking.unitPrice,
+    totalAmount: booking.totalAmount,
     bookingStatus: booking.status,
     paymentStatus: booking.paymentStatus,
     entryStatus: booking.checkInStatus,
     checkedInAt: booking.checkedInAt ? booking.checkedInAt.toISOString() : null,
     scannedBy: booking.checkedInBy ?? null,
+    contacted: booking.contacted,
+    contactedAt: booking.contactedAt ? booking.contactedAt.toISOString() : null,
+    contactedBy: booking.contactedBy ?? null,
+    createdAt: booking.createdAt.toISOString(),
   };
 }
 
 /**
- * Authoritative classification of whether a booking may be admitted.
- * Only CONFIRMED + PAID + NOT_CHECKED_IN is admissible.
+ * Authoritative classification for QR lookup in marriage planning mode.
+ * Displays any active/confirmed booking without requiring payment or checking entry state.
  */
 export function classifyEntryState(booking: BookingWithPass): {
   valid: boolean;
@@ -60,10 +78,9 @@ export function classifyEntryState(booking: BookingWithPass): {
 } {
   if (booking.status === 'EXPIRED') return { valid: false, reason: 'BOOKING_EXPIRED' };
   if (booking.status === 'CANCELLED') return { valid: false, reason: 'BOOKING_CANCELLED' };
-  if (booking.status === 'PENDING') return { valid: false, reason: 'BOOKING_NOT_CONFIRMED' };
-  if (booking.status !== 'CONFIRMED') return { valid: false, reason: 'UNKNOWN' };
-  if (booking.paymentStatus !== 'PAID') return { valid: false, reason: 'PAYMENT_NOT_CONFIRMED' };
-  if (booking.checkInStatus === 'CHECKED_IN') return { valid: false, reason: 'ALREADY_CHECKED_IN' };
+  if (booking.status !== 'CONFIRMED' && booking.status !== 'PENDING') {
+    return { valid: false, reason: 'UNKNOWN' };
+  }
   return { valid: true, reason: null };
 }
 

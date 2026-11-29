@@ -5,7 +5,7 @@ import OrganiserShell from '@/components/organiser/OrganiserShell';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Organiser Entry Control | RAAS UTSAV 2026',
+  title: 'Admin & Scanner | Event Point Ranchi',
   robots: { index: false, follow: false },
 };
 

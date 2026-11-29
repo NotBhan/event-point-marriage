@@ -231,9 +231,9 @@ export default function EditorialStatement() {
           {/* Track 1 */}
           <div className="flex items-center gap-6 sm:gap-8 shrink-0 font-display text-xs sm:text-sm tracking-[0.1em] uppercase text-bright-gold pr-6 sm:pr-8">
             <span className="text-vermilion animate-pulse">✦</span>
-            <span className="text-bright-gold font-bold">{eventData.eventName} 2026</span>
+            <span className="text-bright-gold font-bold">{eventData.eventName} RANCHI</span>
             <span className="text-antique-gold/50">♦</span>
-            <span className="text-warm-cream">JHARKHAND&apos;S GRANDEST DANDIYA NIGHT</span>
+            <span className="text-warm-cream">{eventData.edition}</span>
             <span className="text-antique-gold/50">♦</span>
             <span className="text-bright-gold font-semibold">{eventData.dateDisplay}</span>
             <span className="text-antique-gold/50">♦</span>
@@ -241,19 +241,15 @@ export default function EditorialStatement() {
             <span className="text-antique-gold/50">♦</span>
             <span className="text-warm-cream">{eventData.venueDisplay}</span>
             <span className="text-antique-gold/50">♦</span>
-            <span className="text-bright-gold">{eventData.organizer.name} PRESENTS</span>
-            <span className="text-antique-gold/50">♦</span>
-            <span className="text-warm-cream/90">DANCE · DEVOTION · CELEBRATION</span>
-            <span className="text-antique-gold/50">♦</span>
-            <span className="text-bright-gold">AUTHENTIC GUJARATI GARBA &amp; DANDIYA</span>
+            <span className="text-warm-cream/90">MANDAP · STAGE · EQUIPMENT</span>
           </div>
 
           {/* Track 2 (Identical duplicate for seamless 0-gap infinite loop) */}
           <div className="flex items-center gap-6 sm:gap-8 shrink-0 font-display text-xs sm:text-sm tracking-[0.1em] uppercase text-bright-gold pr-6 sm:pr-8" aria-hidden="true">
             <span className="text-vermilion animate-pulse">✦</span>
-            <span className="text-bright-gold font-bold">{eventData.eventName} 2026</span>
+            <span className="text-bright-gold font-bold">{eventData.eventName} RANCHI</span>
             <span className="text-antique-gold/50">♦</span>
-            <span className="text-warm-cream">JHARKHAND&apos;S GRANDEST DANDIYA NIGHT</span>
+            <span className="text-warm-cream">{eventData.edition}</span>
             <span className="text-antique-gold/50">♦</span>
             <span className="text-bright-gold font-semibold">{eventData.dateDisplay}</span>
             <span className="text-antique-gold/50">♦</span>
@@ -261,11 +257,7 @@ export default function EditorialStatement() {
             <span className="text-antique-gold/50">♦</span>
             <span className="text-warm-cream">{eventData.venueDisplay}</span>
             <span className="text-antique-gold/50">♦</span>
-            <span className="text-bright-gold">{eventData.organizer.name} PRESENTS</span>
-            <span className="text-antique-gold/50">♦</span>
-            <span className="text-warm-cream/90">DANCE · DEVOTION · CELEBRATION</span>
-            <span className="text-antique-gold/50">♦</span>
-            <span className="text-bright-gold">AUTHENTIC GUJARATI GARBA &amp; DANDIYA</span>
+            <span className="text-warm-cream/90">MANDAP · STAGE · EQUIPMENT</span>
           </div>
         </div>
       </div>
@@ -280,10 +272,10 @@ export default function EditorialStatement() {
               className="inline-flex items-center gap-2 mb-5 text-bright-gold text-xs sm:text-sm font-body tracking-[0.15em] uppercase font-bold"
             >
               <span className="text-vermilion">♦</span>
-              <span>01 / THE FESTIVAL STATEMENT</span>
+              <span>01 / MARRIAGE PLANNING</span>
               <span className="hidden sm:inline text-antique-gold/40">|</span>
               <span className="hidden sm:inline text-warm-cream/70 tracking-widest text-xs font-normal">
-                RAAS UTSAV 2026
+                EVENT POINT RANCHI
               </span>
             </div>
 
@@ -301,7 +293,7 @@ export default function EditorialStatement() {
               <span className="headline-line block text-transparent bg-clip-text bg-gradient-to-r from-vermilion via-amber-glow to-vermilion drop-shadow-[0_2px_20px_rgba(217,37,36,0.45)]">
                 HIGH-ENERGY
               </span>
-              <span className="headline-line block text-white">CELEBRATION</span>
+              <span className="headline-line block text-white">WEDDINGS</span>
             </h2>
 
             {/* Substantial Gold Filigree Dividing Rule */}
@@ -309,30 +301,30 @@ export default function EditorialStatement() {
               <div className="h-[2px] flex-1 bg-gradient-to-r from-antique-gold via-bright-gold to-transparent" />
               <span className="text-bright-gold text-sm animate-pulse">✦</span>
               <span className="font-body text-xs uppercase tracking-[0.15em] text-bright-gold font-bold">
-                RANCHI · 16 OCTOBER 2026
+                RANCHI · JHARKHAND
               </span>
               <div className="h-[1px] w-12 bg-gradient-to-l from-antique-gold to-transparent hidden sm:block" />
             </div>
 
             {/* Editorial Standfirst Paragraph */}
             <p className="font-body text-lg sm:text-xl md:text-2xl text-warm-cream/90 font-light leading-relaxed max-w-2xl">
-              On 16 October 2026, the historic open-air grounds of Chanakya BNR Hotel transform into Jharkhand&apos;s grandest celebration of Navratri.
+              {eventData.about.storyLead}
             </p>
           </div>
 
-          {/* Right Column: Narrative Column & Authoritative Event Metadata Card */}
+          {/* Right Column: Narrative Column & Authoritative Planner Metadata Card */}
           <div className="lg:col-span-5 xl:col-span-4 flex flex-col justify-between pt-2 lg:pt-8 space-y-8">
             <div ref={narrativeRef} className="space-y-5">
               <p className="font-body text-sm sm:text-base text-warm-cream/80 leading-relaxed">
-                Organized by Event Point, Raas Utsav unites authentic devotional Gujarati Garba rhythms, thunderous live folk percussion, and vibrant Dandiya circles beneath illuminated festival lanterns.
+                {eventData.about.storyParagraph1}
               </p>
               <div className="inline-flex items-center gap-2 text-xs font-body uppercase tracking-wider text-bright-gold/90 font-medium">
                 <span className="text-vermilion text-xs">✦</span>
-                <span>5:00 PM TILL 11:00 PM · UPWAN LAWN, RANCHI</span>
+                <span>{eventData.timeDisplay} · ARGORA CHOWK, RANCHI</span>
               </div>
             </div>
 
-            {/* Authoritative Event Metadata Card with Richer Presence */}
+            {/* Authoritative Planner Metadata Card */}
             <div
               ref={metadataCardRef}
               className="p-7 sm:p-8 rounded-2xl bg-gradient-to-br from-card-surface via-royal-maroon/25 to-card-surface border-2 border-antique-gold/40 shadow-[0_16px_48px_rgba(0,0,0,0.6)] space-y-5"
@@ -343,13 +335,13 @@ export default function EditorialStatement() {
                 </div>
                 <div>
                   <span className="block font-body text-[11px] text-bright-gold uppercase tracking-widest font-bold">
-                    OFFICIAL FESTIVAL DATE
+                    WEDDING SEASONS
                   </span>
                   <span className="font-display text-lg font-bold text-warm-cream">
                     {eventData.dateDisplay}
                   </span>
                   <span className="block font-body text-xs text-warm-cream/60">
-                    Friday Evening · Navratri Utsav
+                    Haldi · Mehendi · Sangeet · Wedding · Reception
                   </span>
                 </div>
               </div>

@@ -1,39 +1,41 @@
 import React from 'react';
+import Image from 'next/image';
 import HeroTitle from './HeroTitle';
 import HeroCTA from './HeroCTA';
-import HeroDancer from './HeroDancer';
-import DurgaAura from '../decorations/DurgaAura';
 import HangingDiya from '../decorations/HangingDiya';
 import ToranGarland from '../decorations/ToranGarland';
 import OrnamentalPillar from '../decorations/OrnamentalPillar';
 import CornerMedallion from '../decorations/CornerMedallion';
 import InnerPosterCard from '../decorations/InnerPosterCard';
-import DandiyaSticks from '../decorations/DandiyaSticks';
 import BackgroundPattern from '../decorations/BackgroundPattern';
 import HeroScrollAnimation from './HeroScrollAnimation';
 
 /**
  * Hero - Pure React Server Component (RSC)
- *
- * Implements zero-client-overhead server rendering for the entire above-the-fold hero.
- * All static visual structures (backgrounds, Durga artwork, framing keylines,
- * typography, and critical LCP dancers) are paintable immediately from SSR HTML
- * with zero hydration blocking.
- *
- * Interactive GSAP scroll orchestration is isolated into the HeroScrollAnimation leaf island.
+ * Renders the Event Point Ranchi wedding planning & mandap setup hero.
  */
 export default function Hero() {
   return (
     <section
       id="hero"
       className="relative w-full hero-wrapper-sticky bg-deep-plum text-warm-cream"
-      aria-label="Hero Section - Raas Utsav 2026"
+      aria-label="Hero Section - Event Point Ranchi"
     >
       {/* 100svh CSS-Sticky Stage (Zero pin-spacer, zero layout jumps) */}
       <div
         id="hero-stage"
         className="hero-stage-sticky flex flex-col justify-between pt-16 md:pt-[72px] lg:pt-20 pb-4 sm:pb-6 px-3 sm:px-6"
       >
+        {/* Source Mandap Hero Banner Backdrop */}
+        <Image
+          src="/images/mandap/banner-hero.webp"
+          alt="Wedding mandap and stage setup by Event Point Ranchi"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-25 pointer-events-none"
+        />
+
         {/* ============================================================== */}
         {/* Layer 1: Subtle Background Lattice Pattern                     */}
         {/* ============================================================== */}
@@ -56,20 +58,7 @@ export default function Hero() {
         {/* ============================================================== */}
         <InnerPosterCard />
 
-        {/* ============================================================== */}
-        {/* Layer 4: Grand Durga Devotional Centerpiece & Rotating Halo    */}
-        {/* Scaled to ~410-430px on desktop (45-50% usable canvas), framing above title */}
-        {/* ============================================================== */}
-        <div
-          id="hero-durga-aura"
-          className="absolute top-[28%] sm:top-[29%] md:top-[30%] lg:top-[31%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10"
-          aria-hidden="true"
-        >
-          <DurgaAura
-            size={420}
-            className="w-[70vw] max-w-[260px] sm:max-w-[320px] md:max-w-[370px] lg:max-w-[410px] xl:max-w-[430px] h-[70vw] max-h-[260px] sm:max-h-[320px] md:max-h-[370px] lg:max-h-[410px] xl:max-h-[430px]"
-          />
-        </div>
+        {/* Layer 4: Atmospheric Radial Framing */}
 
         {/* ============================================================== */}
         {/* Layer 5: Corner Medallions (Top-Left & Top-Right Brackets)     */}
@@ -141,51 +130,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* Layer 10: Dandiya Performers in Client Attire (Left & Right)   */}
-        {/* Visual relationship matches client poster: Female Left, Male Right */}
-        {/* Positioned at z-25 to sit above stage floor and frame title    */}
-        {/* Left Dancer: Male Dandiya Performer (Holding sticks, dancing inward) */}
-        <div
-          id="hero-left-dancer"
-          className="absolute left-4 sm:left-10 md:left-16 lg:left-24 xl:left-32 bottom-0 z-25 pointer-events-none w-[100px] sm:w-[135px] md:w-[180px] lg:w-[230px] xl:w-[275px]"
-        >
-          <HeroDancer
-            src="/images/client/raascdr/web/dancer-male-new.webp"
-            placement="left"
-            alt="Male Dandiya Performer with Dandiya Sticks"
-          />
-        </div>
-
-        {/* Right Dancer: Female Garba Performer (Swirling lehenga, dancing inward) */}
-        <div
-          id="hero-right-dancer"
-          className="absolute right-4 sm:right-10 md:right-16 lg:right-24 xl:right-32 bottom-0 z-25 pointer-events-none w-[130px] sm:w-[175px] md:w-[230px] lg:w-[295px] xl:w-[350px]"
-        >
-          <HeroDancer
-            src="/images/client/raascdr/web/dancer-female-new.webp"
-            placement="right"
-            alt="Female Garba Performer in Festive Lehenga"
-          />
-        </div>
-
-        {/* ============================================================== */}
-        {/* Layer 11: Foreground Dandiya Sticks Accents                    */}
-        {/* ============================================================== */}
-        <div
-          id="hero-foreground-stick-left"
-          className="absolute -bottom-8 -left-8 z-20 hidden xl:block pointer-events-none opacity-60"
-        >
-          <DandiyaSticks size={200} className="rotate-12" />
-        </div>
-        <div
-          id="hero-foreground-stick-right"
-          className="absolute -bottom-8 -right-8 z-20 hidden xl:block pointer-events-none opacity-60"
-        >
-          <DandiyaSticks size={200} className="-rotate-12 scale-x-[-1]" />
-        </div>
-
-        {/* Bottom Stage Depth Shadow / Transition Vignette (behind dancers at z-15) */}
+        {/* Bottom Stage Depth Shadow / Transition Vignette */}
         <div
           className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-deep-plum via-deep-plum/80 to-transparent z-15 pointer-events-none"
           aria-hidden="true"

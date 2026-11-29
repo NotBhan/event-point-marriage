@@ -5,7 +5,7 @@ import OrganiserLoginForm from '@/components/organiser/OrganiserLoginForm';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Organiser Sign In | RAAS UTSAV 2026',
+  title: 'Admin Sign In | Event Point Ranchi',
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +18,7 @@ export default async function OrganiserLoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <div className="font-display text-3xl tracking-wider text-bright-gold uppercase">
-            RAAS UTSAV 2026
+            EVENT POINT RANCHI
           </div>
           <div className="text-xs uppercase tracking-widest text-warm-cream/60 font-body mt-1">
             Organiser Entry Control

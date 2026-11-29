@@ -128,11 +128,14 @@ export default function BookingReceipt({
 
   const primaryPhone = eventData.contacts.phones[0].replace(/\D/g, '');
   const whatsappMessage = status === 'CANCELLED'
-    ? `*RAAS UTSAV 2026 — CANCELLED BOOKING / REFUND ASSISTANCE*\nRequest ID: ${bookingId}\nStatus: CANCELLED\nPass: ${passType} (Qty: ${quantity})\nOriginal Paid: ₹${total.toLocaleString('en-IN')}\nExpected Refund: ₹${refundCalc ? refundCalc.refundFormatted : 'N/A'}\n\nMy booking has been cancelled on the website. Please assist with my refund processing.`
-    : `*RAAS UTSAV 2026 — BOOKING REQUEST RECEIPT*\nRequest ID: ${bookingId}\nStatus: ${status === 'CONFIRMED' ? 'Confirmed & Paid' : 'Request Submitted'}\nOrganizer: Event Point\nVenue: Upwan Lawn, Chanakya BNR Hotel, Ranchi\nDate: 16 October 2026 (5:00 PM – 11:00 PM)\n\n*REQUEST DETAILS:*\n• Pass: ${passType}\n• Quantity: ${quantity}\n• Unit Price: ₹${unitPrice.toLocaleString('en-IN')}\n• Total: ₹${total.toLocaleString('en-IN')}\n\n*ATTENDEE:*\n• Name: ${fullName}\n• Phone: ${phone}\n• Email: ${email || 'N/A'}\n• City: ${city || 'Ranchi'}\n\nPlease review my booking request and provide pass allocation instructions.`;
+    ? `*EVENT POINT RANCHI — CANCELLED MARRIAGE PLANNING BOOKING*\nBooking ID: ${bookingId}\nStatus: CANCELLED\nPackage: ${passType}\n\nMy booking has been cancelled on the website. Please assist.`
+    : `*EVENT POINT RANCHI — MARRIAGE PLANNING BOOKING*\nBooking ID: ${bookingId}\nStatus: Booking Saved\nPlanner: Event Point Ranchi\nStudio: ${eventData.business.address.display}\n\n*BOOKING DETAILS:*\n• Package: ${passType}\n• Per-Plate Rate: ₹${unitPrice.toLocaleString('en-IN')}\n\n*CUSTOMER:*\n• Name: ${fullName}\n• Phone: ${phone}\n• Email: ${email || 'N/A'}\n• City: ${city || 'Ranchi'}\n\nPlease connect with me to discuss my marriage planning requirements.`;
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${primaryPhone}&text=${encodeURIComponent(
     whatsappMessage
   )}`;
+  const emailUrl = `mailto:${eventData.contacts.emails[0]}?subject=${encodeURIComponent(
+    `Marriage Planning Booking — ${bookingId}`
+  )}&body=${encodeURIComponent(whatsappMessage)}`;
 
   const formattedDate = timestamp
     ? new Date(timestamp).toLocaleString('en-IN', {
@@ -187,16 +190,16 @@ export default function BookingReceipt({
               </div>
               <div>
                 <span className="font-body text-[10px] text-bright-gold uppercase tracking-[0.14em] font-bold block">
-                  {status === 'CONFIRMED' ? 'OFFICIAL PASS ADMISSION STUB' : 'OFFICIAL COORDINATION RECEIPT'}
+                  MARRIAGE PLANNING BOOKING RECEIPT
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-warm-cream tracking-wider uppercase leading-none">
-                  RAAS UTSAV 2026
+                  EVENT POINT RANCHI
                 </h3>
                 <span className="font-body text-[11px] text-warm-cream/70 uppercase tracking-widest block mt-0.5">
                   {status === 'CONFIRMED'
-                    ? 'CONFIRMED PASS RECEIPT'
+                    ? 'BOOKING SAVED'
                     : status === 'EXPIRED'
-                    ? 'EXPIRED RESERVATION STUB'
+                    ? 'EXPIRED BOOKING'
                     : 'BOOKING REQUEST RECEIPT'}
                 </span>
               </div>
@@ -215,7 +218,7 @@ export default function BookingReceipt({
                 {status === 'CONFIRMED' ? (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>CONFIRMED &amp; PAID</span>
+                    <span>BOOKING SAVED</span>
                   </>
                 ) : status === 'CANCELLED' ? (
                   <>
@@ -273,10 +276,10 @@ export default function BookingReceipt({
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-display text-xs sm:text-sm text-emerald-300 uppercase tracking-wider font-bold block">
-                  CONFIRMED PASS RECEIPT — PROOF OF ADMISSION
+                  MARRIAGE PLANNING BOOKING SAVED
                 </span>
                 <p className="font-body text-[11px] sm:text-xs text-warm-cream/90 leading-relaxed mt-0.5">
-                  Your festival pass reservation is officially confirmed and paid. Keep this verified digital booking receipt for event entry on 16 October 2026.
+                  Your marriage planning booking details are saved with Event Point Ranchi. Contact our planners through WhatsApp or Email below to coordinate your wedding.
                 </p>
               </div>
             </div>
@@ -347,12 +350,12 @@ export default function BookingReceipt({
           <div className="space-y-3 font-body text-xs flex flex-col justify-between">
             <div>
               <span className="text-bright-gold font-bold uppercase tracking-wider text-[11px] block border-b border-antique-gold/20 pb-1 mb-3">
-                PASS SPECIFICATION
+                BOOKING SPECIFICATION
               </span>
 
               <div>
                 <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
-                  PASS CATEGORY
+                  CATERING PACKAGE
                 </span>
                 <span className="font-display text-xl sm:text-2xl text-warm-cream uppercase tracking-wide">
                   {passType}
@@ -412,9 +415,9 @@ export default function BookingReceipt({
         </div>
 
         {/* ------------------------------------------------------------------
-            ENTRY QR — mirrors the printed pass: full-width gate admission band
+            BOOKING QR — unique QR code for marriage planning booking lookup
             ------------------------------------------------------------------ */}
-        {status === 'CONFIRMED' && paymentStatus === 'PAID' && entryToken && (
+        {status === 'CONFIRMED' && entryToken && (
           <div
             id="receipt-entry-qr"
             className="mb-4 p-4 rounded-2xl bg-warm-cream border-2 border-antique-gold/50 flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
@@ -431,14 +434,14 @@ export default function BookingReceipt({
             </div>
             <div className="text-center sm:text-left">
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-glow block">
-                ✦ Official Gate Admission Pass ✦
+                ✦ Marriage Planning Booking QR ✦
               </span>
               <span className="font-display text-lg sm:text-xl text-deep-plum uppercase tracking-wide block mt-0.5">
-                Present this QR code at the event entrance.
+                Unique Booking Reference Code
               </span>
               <span className="font-mono text-sm font-bold text-deep-plum block mt-1">{bookingId}</span>
               <span className="text-[10px] font-body text-deep-plum/70 block mt-1">
-                Entry is verified online at the gate by event staff. One scan admits this pass once.
+                Share this receipt or QR code with our marriage planning team to pull up your booking details.
               </span>
             </div>
           </div>
@@ -496,28 +499,14 @@ export default function BookingReceipt({
             </span>
             <div className="space-y-2 font-body text-[11px] leading-relaxed text-warm-cream/85">
               <p>
-                <strong className="text-warm-cream">Retrieve Your Receipt:</strong> Use &ldquo;Find / Recover
-                Reservation&rdquo; on the website&apos;s Find Pass page with your Booking Reference ID (
-                <span className="font-mono text-bright-gold">{bookingId}</span>) together with the email address
-                and mobile number you booked with.
+                <strong className="text-warm-cream">Retrieve Your Receipt:</strong> Use the website&apos;s Find
+                Booking page with your Booking Reference ID (
+                <span className="font-mono text-bright-gold">{bookingId}</span>) or the email address you booked
+                with.
               </p>
               <p>
-                <strong className="text-warm-cream">Cancellation:</strong> Cancel through the website&apos;s
-                booking recovery flow — open your confirmed booking on the Find Pass page and select
-                &ldquo;Cancel Booking&rdquo;. Cancellation requests close on{' '}
-                <strong className="text-warm-cream">{CANCELLATION_DEADLINE_DISPLAY}</strong>, and a pass already
-                used for entry cannot be cancelled or refunded.
-              </p>
-              <p>
-                <strong className="text-warm-cream">Refund Request:</strong> Cancellation and refund are handled
-                separately. After cancelling on the website, request your refund via our support channels.
-                Approved refunds return to your original payment method, less the 18% GST included in the amount
-                paid.
-              </p>
-              <p>
-                <strong className="text-warm-cream">Entry Protocol:</strong> Entry is digital only — present the
-                entry QR from this receipt, on your phone or as a printed copy. Gates open at{' '}
-                {eventData.timeDisplay} on {eventData.dateDisplay}.
+                <strong className="text-warm-cream">Planner Follow-Up:</strong> Our Ranchi team will reach out
+                using your saved contact details, or you can message us directly via WhatsApp or Email below.
               </p>
             </div>
           </section>
@@ -533,7 +522,7 @@ export default function BookingReceipt({
             </p>
           ) : status === 'CONFIRMED' ? (
             <p className="font-body text-[10px] sm:text-[11px] text-emerald-300 font-medium leading-relaxed max-w-xl mx-auto">
-              ✓ Verified Confirmed Pass Receipt. Pass validity is determined by the pass type, capacity, and validity of the booking/payment. The attendee name entered during booking does not by itself restrict who may use a valid pass. Retain this digital receipt for festival entry.
+              ✓ Marriage Planning Booking Saved. Retain this receipt and QR code for your consultation and coordination with Event Point Ranchi.
             </p>
           ) : status === 'EXPIRED' ? (
             <p className="font-body text-[10px] sm:text-[11px] text-vermilion leading-relaxed max-w-xl mx-auto">
@@ -579,23 +568,23 @@ export default function BookingReceipt({
                 : status === 'EXPIRED'
                 ? 'RESERVATION EXPIRED'
                 : status === 'CONFIRMED'
-                ? 'PASS CONFIRMED & PAID'
-                : 'RESERVATION HELD'}
+                ? 'BOOKING SAVED'
+                : 'BOOKING REQUESTED'}
             </h3>
             <p className="font-body text-xs text-warm-cream/80 mt-1 leading-relaxed">
               {status === 'CANCELLED'
-                ? 'Your reservation has been cancelled. For refund questions, contact support.'
+                ? 'Your booking has been cancelled.'
                 : status === 'EXPIRED'
-                ? 'The 24-hour hold deadline has elapsed. Please start a new reservation.'
+                ? 'This booking has expired. Please submit a new request.'
                 : status === 'CONFIRMED'
-                ? 'Your admission is officially locked in Neon. Download or print your pass stub.'
-                : 'Your booking is held for 24 hours. Complete payment to secure your QR entry pass.'}
+                ? 'Your marriage planning booking is saved. Contact our planners via WhatsApp or Email below.'
+                : 'Your booking details are saved. Contact our planners via WhatsApp or Email below.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 items-stretch">
-            {/* Primary Action 1: Pay Online (If Pending) */}
-            {status === 'PENDING' && (
+            {/* Payment CTA temporarily hidden per brief — preserved in code */}
+            {false && status === 'PENDING' && (
               <div className="space-y-2 sm:col-span-2 xl:col-span-1">
               <button
                 id="receipt-pay-online-btn"
@@ -636,7 +625,7 @@ export default function BookingReceipt({
             <span>DOWNLOAD / PRINT RECEIPT PDF</span>
           </button>
 
-          {/* WhatsApp Support & Expedite Action */}
+          {/* WhatsApp Planner Contact */}
           {status !== 'EXPIRED' && (
             <a
               href={whatsappUrl}
@@ -645,17 +634,25 @@ export default function BookingReceipt({
               className="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-deep-plum font-display text-base tracking-wider uppercase shadow-md flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02] active:scale-[0.98] font-bold"
             >
               <MessageCircle className="w-5 h-5 fill-deep-plum" />
-              <span>{status === 'CANCELLED' ? 'REFUND ASSISTANCE VIA WHATSAPP' : 'EXPEDITE PASS VIA WHATSAPP'}</span>
+              <span>CONTACT PLANNERS ON WHATSAPP</span>
             </a>
           )}
 
-          {/* Call Box Office Action */}
+          {/* Email Planner Contact */}
+          <a
+            href={emailUrl}
+            className="w-full py-3 px-4 rounded-xl bg-royal-maroon/90 hover:bg-royal-maroon border border-antique-gold/40 text-warm-cream hover:text-bright-gold font-body text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>EMAIL PLANNERS ({eventData.contacts.emails[0]})</span>
+          </a>
+
+          {/* Call Planner Studio Action */}
           <a
             href={`tel:${eventData.contacts.phones[0].replace(/\s+/g, '')}`}
             className="w-full py-3 px-4 rounded-xl bg-royal-maroon/90 hover:bg-royal-maroon border border-antique-gold/40 text-warm-cream hover:text-bright-gold font-body text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
           >
             <PhoneCall className="w-4 h-4 text-bright-gold" />
-            <span>CALL BOX OFFICE ({eventData.contacts.phones[0]})</span>
+            <span>CALL STUDIO ({eventData.contacts.phones[0]})</span>
           </a>
 
           {/* Submit Another Request Action */}
@@ -666,7 +663,7 @@ export default function BookingReceipt({
               className="w-full py-3 px-4 rounded-xl bg-deep-plum/90 hover:bg-deep-plum border border-antique-gold/30 text-warm-cream hover:text-bright-gold font-body text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4 text-bright-gold" />
-              <span>BOOK ANOTHER FESTIVAL PASS</span>
+              <span>SUBMIT ANOTHER BOOKING</span>
             </button>
           )}
 
@@ -677,7 +674,7 @@ export default function BookingReceipt({
             <span className="block font-bold uppercase tracking-wider text-bright-gold text-[10px]">
               Official Policy Guarantee
             </span>
-            <p>100% verified entry passes issued directly by Event Point.</p>
+            <p>Marriage planning bookings coordinated directly by Event Point Ranchi.</p>
           </div>
         </div>
     </div>

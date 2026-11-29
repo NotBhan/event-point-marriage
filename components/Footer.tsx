@@ -44,7 +44,7 @@ export default function Footer() {
                 </span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl text-warm-cream tracking-wide">
-                Join the Celebration of Devotion &amp; Dance
+                Plan Your Dream Wedding With Event Point Ranchi
               </h2>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Footer() {
             <Link
               href="/"
               className="flex items-center gap-3.5 group mb-4 select-none"
-              aria-label="Raas Utsav 2026 — Home"
+              aria-label="Event Point Ranchi — Home"
             >
               <div className="relative w-12 h-12 shrink-0 rounded-lg p-1 bg-royal-maroon/60 border border-antique-gold/40">
                 <Image
@@ -111,7 +111,7 @@ export default function Footer() {
             </Link>
 
             <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed mb-5 max-w-sm">
-              {eventData.tagline}. Jharkhand’s grandest traditional Garba &amp; Dandiya festival under starlit skies at the historic Upwan Lawn, Chanakya BNR Hotel, Ranchi.
+              {eventData.tagline}. Bespoke wedding mandaps, stage designs, royal catering packages, and end-to-end marriage planning across Ranchi &amp; Jharkhand.
             </p>
 
             {/* Verified Organizer Provenance Card */}
@@ -176,7 +176,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>About Festival</span>
+                  <span>About Us</span>
                 </Link>
               </li>
               <li>
@@ -185,7 +185,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Offerings &amp; Stalls</span>
+                  <span>Planning Services</span>
                 </Link>
               </li>
               <li>
@@ -194,7 +194,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Pass Tiers &amp; Pricing</span>
+                  <span>Catering Packages</span>
                 </Link>
               </li>
               <li>
@@ -203,7 +203,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Helpdesk &amp; Venue</span>
+                  <span>Studio &amp; Contact</span>
                 </Link>
               </li>
               <li>
@@ -212,7 +212,7 @@ export default function Footer() {
                   className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 pt-1"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Book Passes Online</span>
+                  <span>Book Consultation</span>
                 </Link>
               </li>
               <li>
@@ -221,7 +221,7 @@ export default function Footer() {
                   className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 pt-1"
                 >
                   <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Find Your Pass</span>
+                  <span>Find Your Booking</span>
                 </Link>
               </li>
             </ul>
@@ -240,7 +240,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Pricing &amp; Pass Details</span>
+                  <span>Catering Package Rates</span>
                 </Link>
               </li>
               <li>
@@ -276,7 +276,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Pass Delivery &amp; Fulfillment</span>
+                  <span>Service Fulfillment</span>
                 </Link>
               </li>
               <li>
@@ -285,7 +285,7 @@ export default function Footer() {
                   className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
                 >
                   <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>FAQ — Payment, Refunds &amp; Entry</span>
+                  <span>Marriage Planning FAQ</span>
                 </Link>
               </li>
               <li>
@@ -302,7 +302,7 @@ export default function Footer() {
             <div className="mt-4 p-2.5 rounded-lg bg-royal-maroon/30 border border-antique-gold/20 flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-[10px] font-body text-warm-cream/70 leading-tight">
-                Secure 256-bit encrypted checkout with instant digital e-receipt issuance.
+                Instant digital booking receipt &amp; QR code issued on submission.
               </span>
             </div>
           </div>
@@ -335,7 +335,7 @@ export default function Footer() {
                     {eventData.venue.name}
                   </span>
                   <span className="text-[10px] text-warm-cream/70 mt-0.5">
-                    Station Road, Ranchi, Jharkhand
+                    Main Road, Ranchi, Jharkhand 834001
                   </span>
                 </div>
               </div>
@@ -394,7 +394,7 @@ export default function Footer() {
               {eventData.business.address.display} · GSTIN: {eventData.business.gstin}
             </p>
             <p className="text-[10px] text-warm-cream/50">
-              By using this website or booking a pass you agree to our{' '}
+              By using this website or submitting a booking you agree to our{' '}
               <Link href="/terms-and-conditions" className="hover:text-bright-gold transition-colors underline">
                 Terms
               </Link>
@@ -439,7 +439,7 @@ export default function Footer() {
               href="/fulfillment"
               className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
             >
-              Pass Fulfillment Policy
+              Service Fulfillment
             </Link>
             <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
             <Link

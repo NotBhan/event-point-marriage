@@ -11,6 +11,7 @@ interface SmoothScrollProps {
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
+  const scrollTriggerRef = useRef<{ refresh: () => void } | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         gsapModule = gsap;
 
         gsap.registerPlugin(ScrollTrigger);
+        scrollTriggerRef.current = ScrollTrigger;
 
         const lenis = new LenisClass({
           duration: 1.2,
@@ -141,7 +143,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         } else {
           target.scrollIntoView();
         }
-        ScrollTrigger.refresh();
+        scrollTriggerRef.current?.refresh();
         return;
       }
     }
@@ -156,7 +158,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
 
     // Refresh ScrollTrigger so triggers recalculate for the new page geometry
     const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
+      scrollTriggerRef.current?.refresh();
     }, 60);
 
     return () => clearTimeout(timer);

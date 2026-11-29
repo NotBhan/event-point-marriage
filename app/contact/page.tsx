@@ -7,7 +7,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: `Contact & Helpdesk | ${eventData.eventName} ${eventData.year}`,
-  description: `Official coordination desk for Raas Utsav 2026. Direct contacts for pass reservations, group bookings, sponsorship, and festival inquiries at Chanakya BNR Hotel, Ranchi.`,
+  description: `Get in touch with Event Point Ranchi. Main Road, Ranchi, Jharkhand 834001. Call or WhatsApp +91 98765 43210 or email info@eventpointranchi.com.`,
 };
 
 export default function ContactPage() {

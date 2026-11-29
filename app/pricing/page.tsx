@@ -7,8 +7,8 @@ import { eventData, passesByPrice } from '@/data/eventData';
 import { Ticket, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: `Official Pass Pricing & Tiers | ${eventData.eventName} ${eventData.year}`,
-  description: `Transparent pricing and pass categories for ${eventData.eventName} ${eventData.year} on ${eventData.dateDisplay} at ${eventData.venueDisplay}. Solo, Couple, VIP, Family, and Group passes.`,
+  title: `Catering Packages & Pricing | ${eventData.eventName}`,
+  description: `Static catering package rates and inclusions for ${eventData.eventName} marriage planning in Ranchi.`,
 };
 
 export default function PricingPage() {
@@ -21,31 +21,25 @@ export default function PricingPage() {
         <div className="text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-maroon/80 border border-antique-gold/40 text-bright-gold text-[11px] uppercase tracking-[0.14em] font-bold mb-4">
             <span>✦</span>
-            <span>TRANSPARENT TICKET CATALOG</span>
+            <span>ROYAL FEASTS &amp; CATERING</span>
             <span>✦</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl md:text-6xl text-warm-cream font-bold tracking-tight uppercase leading-tight">
-            OFFICIAL PASS PRICING
+            CATERING PACKAGES
           </h1>
 
           <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-bright-gold to-transparent my-4" />
 
           <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-2xl mx-auto leading-relaxed">
-            Direct, server-authoritative rates for {eventData.eventName} {eventData.year}. Held at {eventData.venueDisplay} on {eventData.dateDisplay}.
+            Curated culinary experiences for grand celebrations in Ranchi by {eventData.eventName}.
           </p>
-
-          <div className="mt-6 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-royal-maroon/80 border border-antique-gold/50 text-xs sm:text-sm font-body text-bright-gold font-semibold shadow-lg">
-            <span>✦</span>
-            <span>Festive Offer: 15% Instant Discount Applied • Inclusive of GST</span>
-            <span>✦</span>
-          </div>
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 items-stretch">
           {eventData.passes.map((tier) => {
-            const isVip = tier.id === 'vip';
+            const isVip = tier.id === 'grand-imperial-gold';
 
             return (
               <div
@@ -69,7 +63,7 @@ export default function PricingPage() {
                       {tier.category}
                     </span>
                     <span className="text-[11px] font-body text-warm-cream/60">
-                      Admit: {tier.admitCount} {tier.admitCount === 1 ? 'person' : 'people'}
+                      {tier.shortLabel}
                     </span>
                   </div>
 
@@ -150,7 +144,7 @@ export default function PricingPage() {
                 24-Hour Reservation Hold
               </h3>
               <p>
-                Submitting a pass reservation reserves your slot for up to 24 hours. If payment is not completed within this reservation window, the held allocation automatically expires and returns to the general festival pool.
+                All catering packages are static informational pricing from Event Point Ranchi. Submit a booking to receive your receipt and connect with our planning team.
               </p>
             </div>
 
@@ -178,7 +172,7 @@ export default function PricingPage() {
               Business: <strong className="text-warm-cream">{eventData.business.name}</strong> · Legal Name / Proprietor: <strong className="text-warm-cream">{eventData.business.legalName}</strong> ({eventData.business.constitution}) · GSTIN: <strong className="text-bright-gold">{eventData.business.gstin}</strong>
             </span>
             <span>Helpline: {eventData.business.phone}</span>
-            <span>Venue: Upwan Lawn, Chanakya BNR Hotel, Ranchi</span>
+            <span>Studio: Event Point, Main Road, Ranchi, Jharkhand 834001</span>
           </div>
         </section>
 

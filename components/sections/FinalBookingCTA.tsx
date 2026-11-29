@@ -194,7 +194,7 @@ export default function FinalBookingCTA() {
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-deep-plum border border-bright-gold/50 text-bright-gold text-xs font-body uppercase tracking-[0.12em] font-semibold mb-8 shadow-md"
             >
               <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
-              <span>JHARKHAND&apos;S GRANDEST DANDIYA NIGHT</span>
+              <span>{eventData.edition}</span>
             </div>
 
           {/* Monumental Concluding Typography */}
@@ -202,14 +202,14 @@ export default function FinalBookingCTA() {
             ref={headlineRef}
             className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight uppercase mb-6 leading-none break-words"
           >
-            LET&apos;S <span className="text-bright-gold drop-shadow-[0_2px_20px_rgba(243,198,76,0.4)]">CELEBRATE.</span>
+            PLAN YOUR <span className="text-bright-gold drop-shadow-[0_2px_20px_rgba(243,198,76,0.4)]">WEDDING.</span>
           </h2>
 
           <p
             ref={subtitleRef}
             className="font-body text-base sm:text-lg text-warm-cream/85 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Five confirmed pass categories starting at ₹999. Reserve your spot for 16 October 2026 at Upwan Lawn, Chanakya BNR Hotel, Ranchi.
+            Mandaps, stage designs, furniture, catering and event equipment — planned and delivered by one Ranchi team.
           </p>
 
           {/* Primary Action Button */}
@@ -222,7 +222,7 @@ export default function FinalBookingCTA() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] hover:bg-right text-warm-cream font-display text-xl tracking-wider uppercase shadow-[0_4px_30px_rgba(217,37,36,0.55)] border-2 border-antique-gold/80 hover:scale-[1.03] transition-[transform,box-shadow,background-position] duration-200 font-bold"
             >
               <Ticket className="w-5 h-5 text-bright-gold" />
-              <span>RESERVE YOUR PASS</span>
+              <span>BOOK CONSULTATION</span>
               <ArrowRight className="w-5 h-5 text-bright-gold" />
             </Link>
 

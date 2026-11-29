@@ -2,7 +2,8 @@ import 'server-only';
 import { prisma } from '@/lib/db';
 import { resolvePass } from '@/lib/passes';
 import { setLookupSessionCookie, getAuthorizedBookingIdsFromCookie } from '@/lib/session';
-import { getBookingWindowState } from '@/lib/booking-window';
+import { createEntryTokenForBooking } from '@/lib/entry-token';
+import { syncBookingToSheets } from '@/lib/sheets';
 import {
   withUniqueBookingId,
   BookingIdExhaustedError,
@@ -59,30 +60,7 @@ export async function POST(req: Request) {
     );
   }
 
-  // 1. Booking Window Enforcement (server-authoritative, new bookings only)
-  // Uses authoritative server time; the browser never provides "now".
-  const windowState = getBookingWindowState();
-  if (!windowState.isOpen) {
-    if (windowState.status === 'INVALID') {
-      console.error(
-        '[Booking Window] New booking creation blocked: invalid booking window configuration.',
-        { invalidVariables: windowState.invalidVariables }
-      );
-    }
-    return Response.json(
-      {
-        success: false,
-        code: windowState.reason,
-        error:
-          windowState.reason === 'BOOKING_NOT_OPEN'
-            ? 'Bookings are not open yet. Please check back when the booking window opens.'
-            : windowState.reason === 'BOOKING_CLOSED'
-              ? 'The booking window has closed. New reservations are no longer accepted.'
-              : 'Bookings are temporarily unavailable. Please try again later.',
-      },
-      { status: 403 }
-    );
-  }
+  // 1. Marriage planning bookings are open year-round (event-date window gate removed)
 
   // 2. Anti-Spam Honeypot Check
   if (
@@ -159,30 +137,14 @@ export async function POST(req: Request) {
           throw new PassNotFoundError();
         }
 
-        // B. Atomic conditional inventory reservation (exactly one pass per booking)
-        // Guarantees zero overselling; backed by PostgreSQL CHECK constraint
-        const updatedRows = await tx.$executeRaw`
-          UPDATE passes
-          SET reserved_quantity = reserved_quantity + ${quantity},
-              updated_at = NOW()
-          WHERE id = ${pass.id}
-            AND is_active = true
-            AND (total_quantity - reserved_quantity - sold_quantity) >= ${quantity}
-        `;
-
-        if (updatedRows === 0) {
-          throw new InventoryUnavailableError(
-            'Pass inventory is currently not available or sold out. Production inventory must be configured before bookings are enabled.'
-          );
-        }
-
-        // C. Snapshot authoritative pricing and server expiry
-        // One booking = one purchased pass; the pass tier alone determines admission capacity.
+        // B. Snapshot authoritative pricing and server expiry
+        // Marriage planning consultations/packages are confirmed on submission without online payment.
         const unitPrice = pass.price;
         const totalAmount = unitPrice;
-        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from server time
+        const now = new Date();
+        const expiresAt = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 
-        // D. Create Booking record
+        // C. Create Booking record
         const booking = await tx.booking.create({
           data: {
             publicId: publicBookingId,
@@ -194,8 +156,10 @@ export async function POST(req: Request) {
             quantity,
             unitPrice,
             totalAmount,
-            status: 'PENDING',
+            status: 'CONFIRMED',
+            confirmedAt: now,
             paymentStatus: 'NOT_STARTED',
+            sheetSyncStatus: 'PENDING',
             expiresAt,
             source: 'web-booking-desk',
           },
@@ -220,6 +184,15 @@ export async function POST(req: Request) {
       console.warn('[Booking API] Failed to issue lookup session cookie:', sessionErr);
     }
 
+    // Sync newly saved marriage-planning booking to Google Sheets mirror (non-blocking)
+    try {
+      await syncBookingToSheets(result.booking.id);
+    } catch (sheetErr) {
+      console.warn('[Booking API] Sheets sync failed (booking preserved in Neon):', sheetErr);
+    }
+
+    const entryToken = createEntryTokenForBooking(result.booking);
+
     // Return sanitized public booking information
     return Response.json(
       {
@@ -238,9 +211,10 @@ export async function POST(req: Request) {
         city: result.booking.city,
         status: result.booking.status,
         paymentStatus: result.booking.paymentStatus,
+        entryToken,
         createdAt: result.booking.createdAt.toISOString(),
         expiresAt: result.booking.expiresAt.toISOString(),
-        message: 'Booking request recorded successfully.',
+        message: 'Marriage planning booking saved successfully.',
       },
       { status: 201 }
     );

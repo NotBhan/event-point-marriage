@@ -218,90 +218,89 @@ export default function EventDateSchedule() {
                   <div className="h-[2px] w-24 bg-gradient-to-r from-antique-gold via-bright-gold to-transparent" />
                 </div>
                 <p className="font-body text-xs sm:text-sm text-bright-gold uppercase tracking-[0.12em] font-bold pt-2">
-                  FRIDAY CELEBRATION EVENING · NAVRATRI
+                  CUSTOM WEDDING TIMELINES · RANCHI
                 </p>
                 <p className="font-body text-xs sm:text-sm text-warm-cream/70 max-w-sm leading-relaxed pt-1">
-                  Jharkhand&apos;s grandest open-air Dandiya Raas festival gathers under the stars at BNR Chanakya.
+                  End-to-end marriage planning across Ranchi &amp; Jharkhand—from Haldi and Mehendi to the grand wedding reception.
                 </p>
               </div>
             </div>
 
-            {/* Orbiting Badges: Confirmed Timing & Confirmed Venue as architectural satellites */}
+            {/* Orbiting Badges */}
             <div ref={orbitingBadgesRef} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 relative z-10">
-              {/* Timing Satellite Badge */}
+              {/* Studio Timing Badge */}
               <div className="orbit-badge p-5 rounded-2xl bg-gradient-to-br from-card-surface via-royal-maroon/40 to-card-surface border-2 border-antique-gold/40 shadow-lg flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-deep-plum border border-amber-glow/60 flex items-center justify-center shrink-0 text-bright-gold shadow-sm">
                   <Clock className="w-6 h-6" />
                 </div>
                 <div>
                   <span className="font-body text-[10px] text-bright-gold uppercase tracking-wide sm:tracking-widest font-bold block mb-0.5">
-                    CONFIRMED TIMING
+                    STUDIO HOURS
                   </span>
                   <span className="font-display text-2xl text-warm-cream tracking-wide block font-bold">
-                    5:00 PM – 11:00 PM
+                    10:00 AM – 7:00 PM
                   </span>
                   <span className="font-body text-xs text-warm-cream/70 mt-0.5 block">
-                    Gates open 5:00 PM dusk · Concludes 11:00 PM
+                    Open daily for wedding consultations
                   </span>
                 </div>
               </div>
 
-              {/* Venue Satellite Badge */}
+              {/* Studio Location Badge */}
               <div className="orbit-badge p-5 rounded-2xl bg-gradient-to-br from-card-surface via-royal-maroon/40 to-card-surface border-2 border-antique-gold/40 shadow-lg flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-deep-plum border border-vermilion/60 flex items-center justify-center shrink-0 text-vermilion shadow-sm">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
                   <span className="font-body text-[10px] text-bright-gold uppercase tracking-wide sm:tracking-widest font-bold block mb-0.5">
-                    CONFIRMED VENUE
+                    PLANNING STUDIO
                   </span>
                   <span className="font-display text-xl sm:text-2xl text-warm-cream tracking-wide uppercase block font-bold">
-                    UPWAN LAWN
+                    ARGORA CHOWK
                   </span>
                   <span className="font-body text-xs text-warm-cream/80 font-semibold block truncate">
-                    Chanakya BNR Hotel, Ranchi
+                    Harmu Road, Ranchi, Jharkhand
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Planned Indicative Sequence & Direct Booking Gateway */}
+          {/* Right Column: Wedding Ceremony Flow */}
           <div ref={scheduleBlockRef} className="lg:col-span-5 space-y-6">
-            {/* Planned Evening Flow Card */}
             <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-royal-maroon/80 via-card-surface to-royal-maroon/50 border-2 border-antique-gold/45 shadow-2xl space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-deep-plum border border-bright-gold/50 text-bright-gold text-xs font-body font-bold uppercase tracking-wider shadow-sm">
                 <span className="text-vermilion text-xs">♦</span>
-                <span>PLANNED EVENING FLOW · INDICATIVE SEQUENCE</span>
+                <span>WEDDING PLANNING FLOW · COMPLETE CARE</span>
               </div>
 
               <ul className="space-y-4 text-xs sm:text-sm font-body text-warm-cream/90">
                 <li className="flow-item flex items-start gap-3 pb-3 border-b border-antique-gold/15">
                   <span className="text-bright-gold font-bold mt-0.5">✦</span>
                   <div>
-                    <strong className="text-bright-gold font-display text-sm uppercase">5:00 PM</strong>
-                    <p className="text-warm-cream/80 text-xs mt-0.5">Gates Open & Traditional Aarti Welcome</p>
+                    <strong className="text-bright-gold font-display text-sm uppercase">Step 1 · Consultation</strong>
+                    <p className="text-warm-cream/80 text-xs mt-0.5">Select your catering package &amp; submit booking</p>
                   </div>
                 </li>
                 <li className="flow-item flex items-start gap-3 pb-3 border-b border-antique-gold/15">
                   <span className="text-bright-gold font-bold mt-0.5">✦</span>
                   <div>
-                    <strong className="text-warm-cream font-display text-sm uppercase">Ceremonial Invocations</strong>
-                    <p className="text-warm-cream/80 text-xs mt-0.5">Maa Durga Devotional Aarti & Sacred Lighting</p>
+                    <strong className="text-warm-cream font-display text-sm uppercase">Step 2 · Mandap &amp; Stage</strong>
+                    <p className="text-warm-cream/80 text-xs mt-0.5">Custom floral, carved, or modern ceremony setups</p>
                   </div>
                 </li>
                 <li className="flow-item flex items-start gap-3 pb-3 border-b border-antique-gold/15">
                   <span className="text-bright-gold font-bold mt-0.5">✦</span>
                   <div>
-                    <strong className="text-warm-cream font-display text-sm uppercase">Concentric Circles</strong>
-                    <p className="text-warm-cream/80 text-xs mt-0.5">Synchronised Traditional Garba & Dandiya Raas</p>
+                    <strong className="text-warm-cream font-display text-sm uppercase">Step 3 · Royal Catering</strong>
+                    <p className="text-warm-cream/80 text-xs mt-0.5">Silver, Gold, or Platinum multi-cuisine wedding feasts</p>
                   </div>
                 </li>
                 <li className="flow-item flex items-start gap-3 pb-3 border-b border-antique-gold/15">
                   <span className="text-bright-gold font-bold mt-0.5">✦</span>
                   <div>
-                    <strong className="text-warm-cream font-display text-sm uppercase">Dhol Ensembles</strong>
-                    <p className="text-warm-cream/80 text-xs mt-0.5">High-Energy Folk Percussion & Celebration Rhythms</p>
+                    <strong className="text-warm-cream font-display text-sm uppercase">Step 4 · On-Site Execution</strong>
+                    <p className="text-warm-cream/80 text-xs mt-0.5">Dedicated coordination from Haldi to Vidaai</p>
                   </div>
                 </li>
                 <li className="flow-item flex items-start gap-3">

@@ -174,7 +174,7 @@ export default function ExperienceMosaic() {
       ref={sectionRef}
       id="mosaic"
       className="relative z-20 bg-deep-plum py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-t border-antique-gold/20"
-      aria-label="Planned Festival Attractions & Dimensions"
+      aria-label="Mandap, Stage & Equipment Collection"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
@@ -182,15 +182,15 @@ export default function ExperienceMosaic() {
           <div>
             <div className="inline-flex items-center gap-2 mb-3 text-bright-gold text-xs sm:text-sm font-body tracking-[0.12em] uppercase font-bold">
               <span className="text-vermilion">♦</span>
-              <span>02 / PLANNED ATTRACTIONS & EXPERIENCES</span>
+              <span>02 / MANDAP · STAGE · EQUIPMENT</span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-tight uppercase">
-              CURATED <span className="text-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">FESTIVAL</span>{' '}
-              DIMENSIONS
+              CEREMONY <span className="text-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">MANDAPS</span>{' '}
+              &amp; STAGES
             </h2>
           </div>
           <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-md">
-            Indicative highlights and planned attractions designed to create an immersive, devotional, and high-energy festival atmosphere.
+            Traditional, floral and contemporary mandaps, reception stages, and event equipment — planned and delivered by one Ranchi team.
           </p>
         </div>
 
@@ -226,7 +226,7 @@ export default function ExperienceMosaic() {
                 <div className="flex items-center justify-between mb-6">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-deep-plum/90 border border-antique-gold/60 text-bright-gold text-xs font-body font-bold uppercase tracking-wider shadow-sm">
                     <Flame className="w-3.5 h-3.5 text-vermilion" />
-                    <span>GRAND ANCHOR ATTRACTION</span>
+                    <span>MANDAP COLLECTION · 01</span>
                   </div>
                   <span className="font-display text-4xl sm:text-5xl text-bright-gold/90 font-bold">
                     01
@@ -234,17 +234,17 @@ export default function ExperienceMosaic() {
                 </div>
 
                 <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl text-warm-cream tracking-tight uppercase mb-4 leading-[1.05] font-black">
-                  HERITAGE ROYAL DÉCOR & AMBIENCE
+                  ROYAL RAJPUTANA CARVED MANDAP
                 </h3>
                 <p className="font-body text-base sm:text-lg text-warm-cream/90 leading-relaxed max-w-xl font-light">
-                  Open-air heritage lawns accented with traditional glowing brass diyas, authentic floral torans, and royal atmospheric lighting honoring the vintage elegance of BNR Chanakya.
+                  Hand-carved Shekhawati arches, brass inlay and deep maroon drapes create a stately backdrop for traditional pheras and family portraits.
                 </p>
               </div>
 
               <div className="relative z-10 pt-6 mt-6 border-t border-antique-gold/30 flex flex-wrap gap-2 text-xs font-body text-warm-cream/90 font-medium">
-                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Glowing Hanging Diyas</span>
-                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Royal Jharokha Accents</span>
-                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Starlit Festival Lawn</span>
+                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Standard size: 20 × 20 × 14 ft</span>
+                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Traditional Royal</span>
+                <span className="px-3 py-1.5 rounded-lg bg-deep-plum/90 border border-antique-gold/40">✦ Floating Floral &amp; Temple Pillars</span>
               </div>
             </article>
 
@@ -272,21 +272,21 @@ export default function ExperienceMosaic() {
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl text-warm-cream tracking-tight uppercase mb-3 leading-tight font-black">
-                  TRADITIONAL & FUSION BEATS
+                  ROYAL FEASTS &amp; CATERING
                 </h3>
                 <p className="font-body text-sm sm:text-base text-warm-cream/80 leading-relaxed font-light">
-                  Pulsating master folk percussion, energetic Dhol ensembles, and high-tempo festive rhythms powering nonstop Garba swirls across the lawns.
+                  Silver, Gold, and Platinum wedding banquets with live chaat, kebab, and dessert stations curated for every guest count.
                 </p>
               </div>
 
               <div className="relative z-10 pt-4 border-t border-antique-gold/25 flex flex-wrap gap-2 text-xs font-body text-warm-cream/85">
-                <span className="px-2.5 py-1 rounded-md bg-royal-maroon/70 border border-antique-gold/30">✦ Master Dhol Ensembles</span>
-                <span className="px-2.5 py-1 rounded-md bg-royal-maroon/70 border border-antique-gold/30">✦ High-Energy Folk Rhythms</span>
+                <span className="px-2.5 py-1 rounded-md bg-royal-maroon/70 border border-antique-gold/30">✦ Multi-Cuisine Live Counters</span>
+                <span className="px-2.5 py-1 rounded-md bg-royal-maroon/70 border border-antique-gold/30">✦ Dedicated Service Brigade</span>
               </div>
             </article>
 
             {/* ============================================================== */}
-            {/* PANEL 03: DANDIYA & RAAS EXPERIENCE (Col 4)                     */}
+            {/* PANEL 03: MANDAP & STAGE DESIGN (Col 4)                        */}
             {/* ============================================================== */}
             <article
               ref={card3Ref}
@@ -304,16 +304,16 @@ export default function ExperienceMosaic() {
                 </div>
 
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream tracking-wide uppercase mb-2 font-bold">
-                  DANDIYA / RAAS EXPERIENCE
+                  MANDAP &amp; STAGE DESIGN
                 </h3>
                 <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed font-light">
-                  Concentric Garba circles and synchronized Dandiya strikes welcoming families, beginners, and seasoned dancers in unity.
+                  Handcrafted floral domes, carved pillars, and regal reception stages tailored to your wedding ceremonies.
                 </p>
               </div>
 
               <div className="relative z-10 pt-4 border-t border-antique-gold/20 text-xs font-body text-bright-gold flex items-center gap-1.5">
                 <span className="text-vermilion text-xs">♦</span>
-                <span>Concentric Circular Arenas</span>
+                <span>Bespoke Ceremony Architecture</span>
               </div>
             </article>
 
@@ -336,21 +336,21 @@ export default function ExperienceMosaic() {
                 </div>
 
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream tracking-wide uppercase mb-2 font-bold">
-                  PLANNED ENTERTAINMENT
+                  STAGE DESIGN STUDIO
                 </h3>
                 <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed font-light">
-                  Theatrical stage lighting, celebratory community interactions, and festive energy planned to keep the celebration alive till late evening.
+                  Majestic Royal Reception Stage (28 × 18 × 15 ft), Minimalist Geometric Floral Stage, and Grand Mughal Backdrop Stage.
                 </p>
               </div>
 
               <div className="relative z-10 pt-4 border-t border-antique-gold/20 text-xs font-body text-bright-gold flex items-center gap-1.5">
                 <span className="text-vermilion text-xs">✦</span>
-                <span>Multi-Generational Celebration</span>
+                <span>Reception stages built for the photograph</span>
               </div>
             </article>
 
             {/* ============================================================== */}
-            {/* PANEL 05: FOOD & FESTIVE REFRESHMENTS (Col 4)                   */}
+            {/* PANEL 05: FURNITURE & EVENT EQUIPMENT (Col 4)                  */}
             {/* ============================================================== */}
             <article
               ref={card5Ref}
@@ -360,7 +360,7 @@ export default function ExperienceMosaic() {
                 <div className="flex items-center justify-between mb-5">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-deep-plum border border-amber-glow/60 text-amber-glow text-[11px] font-body uppercase tracking-wider font-semibold">
                     <Utensils className="w-3 h-3 text-amber-glow" />
-                    <span>PLANNED · 05</span>
+                    <span>EQUIPMENT · 05</span>
                   </div>
                   <span className="font-display text-2xl sm:text-3xl text-bright-gold/75 font-bold">
                     05
@@ -368,16 +368,16 @@ export default function ExperienceMosaic() {
                 </div>
 
                 <h3 className="font-display text-xl sm:text-2xl text-warm-cream tracking-wide uppercase mb-2 font-bold">
-                  FOOD & FESTIVE REFRESHMENTS
+                  FURNITURE &amp; EVENT EQUIPMENT
                 </h3>
                 <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed font-light">
-                  Curated festive food zone featuring traditional regional snacks, hot tea, and cooling beverages in comfortable lawn seating.
+                  Ivory Padded Banquet Chairs, Maharaja High-Back Chairs, Round 10-Seater Banquet Tables, sofas and lighting.
                 </p>
               </div>
 
               <div className="relative z-10 pt-4 border-t border-antique-gold/20 text-xs font-body text-bright-gold flex items-center gap-1.5">
                 <span className="text-bright-gold text-xs">♦</span>
-                <span>Festive Courtyard Flavours</span>
+                <span>24 Equipment Items</span>
               </div>
             </article>
           </div>

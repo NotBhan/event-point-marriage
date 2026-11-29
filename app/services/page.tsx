@@ -6,8 +6,8 @@ import { eventData } from '@/data/eventData';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: `The Festival Experience & Passes | ${eventData.eventName} ${eventData.year}`,
-  description: `Explore authentic folk rhythms, circular Garba arena, themed royal décor, and official pass categories for ${eventData.eventName} on ${eventData.dateDisplay} at ${eventData.venueDisplay}.`,
+  title: `Services & Packages | ${eventData.eventName}`,
+  description: `Explore bespoke mandap design, reception stages, royal catering packages, and complete marriage planning by ${eventData.eventName} Ranchi.`,
 };
 
 export default function ServicesPage() {

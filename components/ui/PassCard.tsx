@@ -78,7 +78,7 @@ export default function PassCard({ pass }: PassCardProps) {
         {/* Feature List */}
         <div className="mb-8">
           <span className="font-body text-[10px] text-bright-gold uppercase tracking-[0.12em] font-bold block mb-3">
-            PASS DETAILS
+            PACKAGE DETAILS
           </span>
           <ul className="space-y-3">
             {pass.inclusions.map((feature, idx) => (
@@ -97,7 +97,7 @@ export default function PassCard({ pass }: PassCardProps) {
           href={`/booking?pass=${pass.id}`}
           className="w-full py-3 px-5 rounded-lg bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] hover:bg-right text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow,background-position] duration-200 text-center flex items-center justify-center gap-2 font-bold"
         >
-          <span>BOOK THIS PASS</span>
+          <span>BOOK THIS PACKAGE</span>
           <span className="text-bright-gold">→</span>
         </Link>
         <span className="block text-center text-[10px] text-warm-cream/50 mt-2 italic font-body">

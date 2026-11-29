@@ -113,6 +113,10 @@ model Booking {
   checkedInBy       String?          @map("checked_in_by")
   checkedInById     String?          @map("checked_in_by_id")
 
+  contacted         Boolean          @default(false)
+  contactedAt       DateTime?        @map("contacted_at")
+  contactedBy       String?          @map("contacted_by")
+
   pass            Pass           @relation(fields: [passId], references: [id])
   paymentAttempts PaymentAttempt[]
 

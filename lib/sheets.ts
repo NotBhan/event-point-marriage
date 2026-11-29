@@ -61,9 +61,9 @@ export async function syncBookingToSheets(
     };
   }
 
-  // 2. Strict Invariant Guard: Only CONFIRMED + PAID bookings may ever sync to Google Sheets
-  if (booking.status !== 'CONFIRMED' || booking.paymentStatus !== 'PAID') {
-    const refusalReason = `Booking ${booking.publicId} is not confirmed and paid (status: ${booking.status}, paymentStatus: ${booking.paymentStatus}). Refusing Sheets sync.`;
+  // 2. Strict Invariant Guard: Only CONFIRMED bookings may sync to Google Sheets
+  if (booking.status !== 'CONFIRMED') {
+    const refusalReason = `Booking ${booking.publicId} is not confirmed (status: ${booking.status}). Refusing Sheets sync.`;
     console.warn(`[Sheets Sync Invariant Refusal] ${refusalReason}`);
     return {
       success: false,
@@ -88,9 +88,9 @@ export async function syncBookingToSheets(
   }
 
   // 4. Construct payload from authoritative Neon values
-  // Entry columns (L/M/N) mirror the authoritative check-in state: YES + timestamp +
-  // authenticated organiser identity only when CHECKED_IN; NO and blanks otherwise.
-  const isCheckedIn = booking.checkInStatus === 'CHECKED_IN';
+  // Contacted status mirrors booking.contacted (YES/NO). Also mirrors to entryTaken
+  // so existing Apps Script column L reflects Contacted: YES / NO without breaking.
+  const isContacted = Boolean(booking.contacted);
   const payload = {
     bookingId: booking.publicId,
     publicId: booking.publicId,
@@ -109,9 +109,12 @@ export async function syncBookingToSheets(
     timestamp: booking.confirmedAt
       ? booking.confirmedAt.toISOString()
       : booking.createdAt.toISOString(),
-    entryTaken: isCheckedIn ? 'YES' : 'NO',
-    entryTime: isCheckedIn && booking.checkedInAt ? booking.checkedInAt.toISOString() : '',
-    scannedBy: isCheckedIn ? booking.checkedInBy || '' : '',
+    contacted: isContacted ? 'YES' : 'NO',
+    contactedAt: isContacted && booking.contactedAt ? booking.contactedAt.toISOString() : '',
+    contactedBy: isContacted ? booking.contactedBy || '' : '',
+    entryTaken: isContacted ? 'YES' : 'NO',
+    entryTime: isContacted && booking.contactedAt ? booking.contactedAt.toISOString() : '',
+    scannedBy: isContacted ? booking.contactedBy || '' : '',
   };
 
   // 5. Post to Apps Script Web App
@@ -227,7 +230,6 @@ export async function syncAllUnsyncedBookings(
   const candidates = await prisma.booking.findMany({
     where: {
       status: 'CONFIRMED',
-      paymentStatus: 'PAID',
       OR: [
         { sheetSyncStatus: 'PENDING' },
         { sheetSyncStatus: 'FAILED' },

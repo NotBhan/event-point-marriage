@@ -543,15 +543,16 @@ export default function BookingDesk({
           bookingId: response.bookingId || bookingId,
           unitPrice: response.unitPrice ?? record.unitPrice,
           total: response.total ?? record.total,
-          status: response.status || 'PENDING',
+          status: response.status || 'CONFIRMED',
           paymentStatus: response.paymentStatus || 'NOT_STARTED',
           expiresAt: response.expiresAt,
+          entryToken: response.entryToken,
         };
         setSubmittedRecord(verifiedRecord);
         setSubmissionStatus('IDLE');
 
-        // Transition directly to dedicated PAYMENT stage
-        setDeskStage('PAYMENT');
+        // Payment is temporarily hidden — transition directly to Receipt stage
+        setDeskStage('SUCCESS');
 
         if (typeof window !== 'undefined') {
           window.history.replaceState(null, '', `?bookingId=${encodeURIComponent(verifiedRecord.bookingId)}`);
@@ -801,13 +802,13 @@ export default function BookingDesk({
   const activeBookingId =
     submittedRecord?.bookingId || sessionRequestId || 'RU26-REQ-PENDING';
   const primaryPhone = eventData.contacts.phones[0].replace(/\D/g, '');
-  const whatsappMessage = `*RAAS UTSAV 2026 — PASS RESERVATION*\nBooking Reference: ${activeBookingId}\nPass: ${
+  const whatsappMessage = `*EVENT POINT RANCHI — MARRIAGE PLANNING BOOKING*\nBooking Reference: ${activeBookingId}\nPackage: ${
     submittedRecord?.passType || selectedPass.name
-  }\nAmount: ₹${(
+  }\nPer-Plate Rate: ₹${(
     submittedRecord?.total || totalAmount
-  ).toLocaleString('en-IN')}\nAttendee: ${
+  ).toLocaleString('en-IN')}\nCustomer: ${
     submittedRecord?.fullName || fullName
-  }\nPhone: ${submittedRecord?.phone || phone}\n\nPlease assist me with payment confirmation for my reservation hold.`;
+  }\nPhone: ${submittedRecord?.phone || phone}\n\nPlease connect with me to discuss my marriage planning requirements.`;
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${primaryPhone}&text=${encodeURIComponent(
     whatsappMessage
   )}`;
@@ -838,48 +839,39 @@ export default function BookingDesk({
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-maroon/80 border border-antique-gold/40 text-bright-gold text-xs font-semibold tracking-widest uppercase mb-3 shadow-md">
           <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
-          <span>OFFICIAL FESTIVAL BOX OFFICE</span>
+          <span>MARRIAGE PLANNING BOOKING DESK</span>
         </div>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
           {deskStage === 'SUCCESS'
-            ? 'PASS BOOKING CONFIRMED'
-            : deskStage === 'CONFIRMING'
-            ? 'CONFIRMING PAYMENT'
-            : deskStage === 'PAYMENT' || deskStage === 'PAYMENT_PENDING' || deskStage === 'PAYMENT_FAILED'
-            ? 'COMPLETE PASS PAYMENT'
-            : 'RESERVE YOUR FESTIVAL PASS'}
+            ? 'MARRIAGE PLANNING BOOKING SAVED'
+            : 'BOOK YOUR MARRIAGE PLANNING'}
         </h2>
         <p className="font-body text-xs sm:text-sm text-warm-cream/75 max-w-lg mx-auto mt-2">
           {deskStage === 'SUCCESS'
-            ? `Your admission passes for ${eventData.eventName} are officially confirmed. Download or print your admission stub below.`
-            : deskStage === 'CONFIRMING'
-            ? 'Verifying transaction authorization with banking gateway. Please keep this window open.'
-            : deskStage === 'PAYMENT' || deskStage === 'PAYMENT_PENDING' || deskStage === 'PAYMENT_FAILED'
-            ? `Your passes are held on a 24-hour reservation hold. Complete online payment to receive your confirmed ticket receipt.`
-            : `Direct desk reservation for ${eventData.eventName} at ${eventData.venueDisplay}. Follow the simple steps below.`}
+            ? `Your marriage planning booking with ${eventData.organizer.name} is saved. Download or print your receipt with your unique QR code below.`
+            : `Select your catering & planning package, share your contact details, and receive your booking receipt with a unique QR code.`}
         </p>
 
-        {/* Find Pass lives on its own page; the desk keeps a quiet link to it. */}
+        {/* Find Booking lives on its own page; the desk keeps a quiet link to it. */}
         {deskStage === 'RESERVE' && (
           <div className="flex items-center justify-center mt-4">
             <Link
               href="/find-pass"
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-deep-plum/80 text-warm-cream/60 hover:text-bright-gold border border-antique-gold/20 text-xs font-body font-bold uppercase tracking-wider transition-colors"
             >
-              <span>Already booked? Find your pass</span>
+              <span>Already booked? Find your booking</span>
               <ArrowRight className="w-3.5 h-3.5 text-bright-gold" />
             </Link>
           </div>
         )}
 
         {/* Flow Stage Indicator */}
-        <div ref={stageIndicatorRef} className="grid grid-cols-5 items-stretch gap-1.5 sm:gap-2.5 md:gap-3 mt-6 max-w-xl mx-auto">
+        <div ref={stageIndicatorRef} className="grid grid-cols-4 items-stretch gap-1.5 sm:gap-2.5 md:gap-3 mt-6 max-w-xl mx-auto">
             {[
-              { id: '1', title: '1. Select Pass', active: deskStage === 'RESERVE' && currentStep === 1, done: deskStage !== 'RESERVE' || currentStep > 1 },
-              { id: '2', title: '2. Attendee', active: deskStage === 'RESERVE' && currentStep === 2, done: deskStage !== 'RESERVE' || currentStep > 2 },
+              { id: '1', title: '1. Package', active: deskStage === 'RESERVE' && currentStep === 1, done: deskStage !== 'RESERVE' || currentStep > 1 },
+              { id: '2', title: '2. Details', active: deskStage === 'RESERVE' && currentStep === 2, done: deskStage !== 'RESERVE' || currentStep > 2 },
               { id: '3', title: '3. Review', active: deskStage === 'RESERVE' && currentStep === 3, done: deskStage !== 'RESERVE' },
-              { id: '4', title: '4. Payment', active: deskStage === 'PAYMENT' || deskStage === 'CONFIRMING' || deskStage === 'PAYMENT_PENDING' || deskStage === 'PAYMENT_FAILED', done: deskStage === 'SUCCESS' },
-              { id: '5', title: '5. Receipt', active: deskStage === 'SUCCESS', done: deskStage === 'SUCCESS' },
+              { id: '4', title: '4. Receipt', active: deskStage === 'SUCCESS', done: deskStage === 'SUCCESS' },
             ].map((item) => (
               <div
                 key={item.id}
@@ -1013,23 +1005,23 @@ export default function BookingDesk({
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <Calendar className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Festival Date:</span>
+                              <span>Studio Hours:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream">16 October 2026</span>
+                            <span className="font-semibold text-warm-cream">Daily 9:00 – 21:00</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <Clock className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Time &amp; Entry:</span>
+                              <span>Site Visits:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream">5:00 PM Onwards</span>
+                            <span className="font-semibold text-warm-cream">Daily 10:00 – 19:00</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <MapPin className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Venue:</span>
+                              <span>Studio:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream text-right">Upwan Lawn, BNR Chanakya</span>
+                            <span className="font-semibold text-warm-cream text-right">Event Point, Main Road, Ranchi</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
@@ -1284,23 +1276,23 @@ export default function BookingDesk({
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <Calendar className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Festival Date:</span>
+                              <span>Studio Hours:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream">16 October 2026</span>
+                            <span className="font-semibold text-warm-cream">Daily 9:00 – 21:00</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <Clock className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Time &amp; Entry:</span>
+                              <span>Site Visits:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream">5:00 PM Onwards</span>
+                            <span className="font-semibold text-warm-cream">Daily 10:00 – 19:00</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
                               <MapPin className="w-3.5 h-3.5 text-amber-glow" />
-                              <span>Venue:</span>
+                              <span>Studio:</span>
                             </span>
-                            <span className="font-semibold text-warm-cream text-right">Upwan Lawn, BNR Chanakya</span>
+                            <span className="font-semibold text-warm-cream text-right">Event Point, Main Road, Ranchi</span>
                           </div>
                           <div className="flex items-center justify-between py-1 border-b border-dashed border-antique-gold/20">
                             <span className="text-warm-cream/60 flex items-center gap-1.5">
@@ -1412,7 +1404,7 @@ export default function BookingDesk({
                       <div className="border-b border-dashed border-antique-gold/30 pb-4 mb-4 flex items-center justify-between">
                         <div>
                           <span className="text-[10px] text-bright-gold uppercase tracking-widest font-bold block">
-                            FESTIVAL PASS
+                            BOOKING PACKAGE
                           </span>
                           <span className="font-display text-2xl text-warm-cream tracking-wide uppercase">
                             {selectedPass.name}
@@ -1430,7 +1422,7 @@ export default function BookingDesk({
 
                       <div className="grid grid-cols-2 gap-3 mb-4">
                         <div>
-                          <span className="text-warm-cream/50 block text-[10px] uppercase">PRIMARY ATTENDEE</span>
+                          <span className="text-warm-cream/50 block text-[10px] uppercase">CLIENT NAME</span>
                           <span className="text-warm-cream font-bold text-sm">{fullName}</span>
                         </div>
                         <div>
@@ -1438,12 +1430,12 @@ export default function BookingDesk({
                           <span className="text-warm-cream font-bold text-sm">{phone}</span>
                         </div>
                         <div>
-                          <span className="text-warm-cream/50 block text-[10px] uppercase">DATE &amp; TIME</span>
-                          <span className="text-warm-cream font-medium">16 Oct 2026 · 5:00 PM</span>
+                          <span className="text-warm-cream/50 block text-[10px] uppercase">STUDIO HOURS</span>
+                          <span className="text-warm-cream font-medium">Daily 9:00 – 21:00</span>
                         </div>
                         <div>
-                          <span className="text-warm-cream/50 block text-[10px] uppercase">VENUE</span>
-                          <span className="text-warm-cream font-medium">Upwan Lawn, BNR Chanakya</span>
+                          <span className="text-warm-cream/50 block text-[10px] uppercase">STUDIO</span>
+                          <span className="text-warm-cream font-medium">Event Point, Main Road, Ranchi</span>
                         </div>
                       </div>
 
@@ -1561,14 +1553,14 @@ export default function BookingDesk({
                             <Loader2 className="w-6 h-6 animate-spin text-bright-gold shrink-0" />
                             <span className="text-base sm:text-lg">
                               {submittingElapsedSec < 4
-                                ? 'HOLDING RESERVATION IN NEON...'
+                                ? 'SAVING MARRIAGE PLANNING BOOKING...'
                                 : 'CONNECTING ACROSS NETWORK... PLEASE WAIT'}
                             </span>
                           </>
                         ) : (
                           <>
                             <Lock className="w-5 h-5 text-bright-gold" />
-                            <span>RESERVE PASS &amp; PROCEED TO PAYMENT</span>
+                            <span>SUBMIT BOOKING &amp; GENERATE RECEIPT</span>
                           </>
                         )}
                       </button>
@@ -1599,9 +1591,9 @@ export default function BookingDesk({
             )}
 
             {/* ================================================================
-                DEDICATED PAYMENT STAGE (2-Column on large screens)
+                DEDICATED PAYMENT STAGE (Temporarily hidden — preserved in code)
                 ================================================================ */}
-            {(deskStage === 'PAYMENT' || deskStage === 'PAYMENT_PENDING' || deskStage === 'PAYMENT_FAILED') && submittedRecord && (
+            {((deskStage === 'PAYMENT' || deskStage === 'PAYMENT_PENDING' || deskStage === 'PAYMENT_FAILED') && submittedRecord && process.env.NEXT_PUBLIC_ENABLE_PAYMENTS === 'true') && (
               <div id="payment-stage-card" ref={paymentStageRef} className="relative z-10 animate-fade-in">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                   {/* Left Column: Expiry & Hold Status Placard & Breakdown */}

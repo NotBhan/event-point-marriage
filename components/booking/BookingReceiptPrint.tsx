@@ -99,7 +99,7 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
         <div className="print-watermark-dancers" aria-hidden="true">
           <Image
             src="/images/dancers/dancers-5-group.webp"
-            alt="Garba & Dandiya Dancers Watermark"
+            alt="Event Point Ranchi Watermark"
             width={780}
             height={390}
             className="print-watermark-img"
@@ -127,11 +127,11 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
               </div>
               <div className="print-brand-text">
                 <span className="print-eyebrow">
-                  ✦ {record.status === 'CONFIRMED' ? 'OFFICIAL FESTIVAL ADMISSION PASS' : 'OFFICIAL COORDINATION RECEIPT'} ✦
+                  ✦ MARRIAGE PLANNING BOOKING RECEIPT ✦
                 </span>
-                <h1 className="print-title">RAAS UTSAV 2026</h1>
+                <h1 className="print-title">EVENT POINT RANCHI</h1>
                 <span className="print-subtitle">
-                  DANDIYA &amp; GARBA NIGHT · EVENT POINT AUTHORIZED ADMISSION
+                  MANDAP · STAGE · EQUIPMENT · CATERING
                 </span>
               </div>
             </div>
@@ -151,7 +151,7 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
                 {record.status === 'CANCELLED'
                   ? 'CANCELLED'
                   : record.status === 'CONFIRMED'
-                  ? '✓ CONFIRMED PASS'
+                  ? '✓ BOOKING SAVED'
                   : record.status === 'EXPIRED'
                   ? 'EXPIRED'
                   : 'REQUEST SUBMITTED'}
@@ -183,10 +183,10 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
             ) : record.status === 'CONFIRMED' ? (
               <>
                 <div className="print-disclaimer-title print-title-confirmed">
-                  ✓ OFFICIAL CONFIRMED PASS ADMISSION STUB
+                  ✓ MARRIAGE PLANNING BOOKING SAVED
                 </div>
                 <div className="print-disclaimer-body">
-                  This receipt confirms verified payment and confirmed festival pass admission with Event Point. Present this receipt or your Request ID at the venue gate for admission.
+                  This receipt confirms your marriage planning booking with Event Point Ranchi. Contact our planners via WhatsApp or Email to coordinate your wedding setup.
                 </div>
               </>
             ) : (
@@ -234,24 +234,13 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
           {/* Column B: Pass Specification */}
           <div className="print-col print-card-box print-pass-box">
             <div className="print-box-header print-header-pass">
-              <span>✦ PASS SPECIFICATION</span>
+              <span>✦ BOOKING SPECIFICATION</span>
             </div>
             <div className="print-box-content">
               <div className="print-field print-pass-name-row">
                 <div>
-                  <span className="print-label">PASS CATEGORY</span>
+                  <span className="print-label">CATERING PACKAGE</span>
                   <span className="print-val-bold print-pass-name">{record.passType}</span>
-                </div>
-                <div className="print-dandiya-badge">
-                  <Image
-                    src="/images/client/raascdr/web/dandiya-sticks.webp"
-                    alt="Dandiya Sticks"
-                    width={44}
-                    height={44}
-                    className="print-dandiya-img"
-                    priority
-                    unoptimized
-                  />
                 </div>
               </div>
               <div className="print-field-row">
@@ -290,7 +279,7 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
         {/* ============================================================== */}
         {/* 2B. ENTRY QR — CONFIRMED + PAID BOOKINGS ONLY                  */}
         {/* ============================================================== */}
-        {record.status === 'CONFIRMED' && record.paymentStatus === 'PAID' && record.entryToken && (
+        {record.status === 'CONFIRMED' && record.entryToken && (
           <div className="print-qr-block" id="print-entry-qr">
             <div className="print-qr-decor-left" aria-hidden="true" />
             <div className="print-qr-decor-right" aria-hidden="true" />
@@ -305,11 +294,11 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
               />
             </div>
             <div className="print-qr-text">
-              <div className="print-qr-tag">✦ OFFICIAL GATE ADMISSION PASS ✦</div>
-              <div className="print-qr-heading">PRESENT THIS QR CODE AT THE EVENT ENTRANCE.</div>
+              <div className="print-qr-tag">✦ MARRIAGE PLANNING BOOKING QR ✦</div>
+              <div className="print-qr-heading">UNIQUE BOOKING REFERENCE CODE</div>
               <div className="print-qr-id">{record.bookingId}</div>
               <div className="print-qr-note">
-                Entry is verified online at the gate by event staff. One scan admits this pass once.
+                Share this receipt or QR code with our marriage planning team to pull up your booking details.
               </div>
             </div>
           </div>
@@ -324,13 +313,13 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
               <span className="print-section-bullet">✦</span> EVENT LOGISTICS
             </div>
             <div className="print-meta-item">
-              <strong>DATE:</strong> 16 OCTOBER 2026
+              <strong>STUDIO HOURS:</strong> DAILY 9:00 – 21:00
             </div>
             <div className="print-meta-item">
-              <strong>TIME:</strong> 5:00 PM – 11:00 PM
+              <strong>SITE VISITS:</strong> DAILY 10:00 – 19:00
             </div>
             <div className="print-meta-item">
-              <strong>VENUE:</strong> UPWAN LAWN, CHANAKYA BNR HOTEL, RANCHI
+              <strong>STUDIO:</strong> EVENT POINT, MAIN ROAD, RANCHI, JHARKHAND 834001
             </div>
           </div>
 
@@ -359,20 +348,12 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
               <span className="print-section-bullet">✦</span> IMPORTANT INFORMATION
             </div>
             <div className="print-instruction">
-              <strong>Retrieve Your Receipt:</strong> Use &ldquo;Find / Recover Reservation&rdquo; on the
-              website&apos;s Find Pass page. Provide your Booking Reference ID ({record.bookingId}) with
-              the email and mobile number you booked with.
+              <strong>Retrieve Your Receipt:</strong> Use the website&apos;s Find Booking page with your
+              Booking Reference ID ({record.bookingId}) or the email address you booked with.
             </div>
             <div className="print-instruction">
-              <strong>Cancellation:</strong> Cancel through the website&apos;s booking recovery flow —
-              open your confirmed booking and select &ldquo;Cancel Booking&rdquo;. Cancellation requests
-              close on {CANCELLATION_DEADLINE_DISPLAY}.
-            </div>
-            <div className="print-instruction">
-              <strong>Refund Request:</strong> Cancellation and refund are handled separately. After
-              cancelling on the website, request your refund via the WhatsApp/email support contacts
-              above. Approved refunds are returned to your original payment method, less the 18% GST
-              included in the amount paid.
+              <strong>Planner Contact:</strong> Reach out via WhatsApp or Email using the studio contacts
+              above to discuss your mandap, stage, catering, and equipment requirements.
             </div>
           </div>
         )}
@@ -383,7 +364,7 @@ export default function BookingReceiptPrint({ record }: BookingReceiptPrintProps
         <footer className="print-footer">
           <div className="print-footer-divider" />
           <p className="print-footer-text">
-            Important Protocol: Pass validity is determined by the pass type, capacity, and validity of the booking/payment. The attendee name entered during booking does not by itself restrict who may use a valid pass. Cancellation is performed directly on the website; refund requests and disbursements are handled separately via official support channels.
+            Event Point Ranchi — Wedding Mandaps, Stage Designs, Equipment &amp; Catering. Retain this receipt for your planning consultation.
           </p>
         </footer>
       </div>

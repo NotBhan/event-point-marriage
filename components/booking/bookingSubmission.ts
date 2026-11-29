@@ -27,6 +27,7 @@ export interface BookingSubmissionResponse {
   total: number;
   status?: 'PENDING' | 'CONFIRMED' | 'EXPIRED' | 'CANCELLED';
   paymentStatus?: 'NOT_STARTED' | 'PENDING' | 'FAILED' | 'PAID';
+  entryToken?: string;
   createdAt?: string;
   expiresAt?: string;
   message?: string;
@@ -109,6 +110,7 @@ export async function submitBookingRequest(
       total: data.total ?? data.totalAmount ?? payload.total,
       status: data.status,
       paymentStatus: data.paymentStatus,
+      entryToken: data.entryToken,
       createdAt: data.createdAt,
       expiresAt: data.expiresAt,
       message: data.message || 'Booking request recorded successfully',

@@ -52,41 +52,35 @@ export default function HeroTitle() {
         />
 
         <div
-          className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-4 leading-[0.9] tracking-[0.04em] sm:tracking-[0.06em] uppercase font-display select-none opacity-100"
+          className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-4 leading-[0.94] tracking-[0.03em] sm:tracking-[0.05em] uppercase font-display select-none opacity-100"
           style={{
             filter: 'drop-shadow(0 3px 12px rgba(0,0,0,0.95))',
           }}
         >
-          <span className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] xl:text-[6.2rem] 2xl:text-[6.8rem] font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#FFF6CC] via-[#FADB5F] to-[#E5A823]">
-            RAAS
-          </span>
-          <span className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] xl:text-[6.2rem] 2xl:text-[6.8rem] font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#FFF6CC] via-[#FADB5F] to-[#E5A823]">
-            UTSAV
-          </span>
-          <span className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] xl:text-[6.2rem] 2xl:text-[6.8rem] font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#FFF8D6] via-[#F3C64C] to-[#E5A823]">
-            2026
+          <span className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] xl:text-[5.2rem] font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#FFF6CC] via-[#FADB5F] to-[#E5A823]">
+            Create the Wedding Setup You&apos;ve Always Imagined.
           </span>
         </div>
       </div>
 
-      {/* 4. Subtitle: JHARKHAND'S GRANDEST DANDIYA NIGHT (secondary level, directly beneath title) */}
+      {/* 4. Subtitle */}
       <div className="flex flex-col items-center mt-2 sm:mt-2.5 mb-1.5 sm:mb-2">
         <div className="flex items-center gap-2 sm:gap-2.5">
           <span className="text-bright-gold text-[10px] sm:text-xs">✦</span>
-          <h2 className="font-antiqua text-lg sm:text-2xl md:text-3xl text-bright-gold tracking-[0.08em] uppercase leading-tight font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-            JHARKHAND&apos;S GRANDEST DANDIYA NIGHT
+          <h2 className="font-antiqua text-sm sm:text-lg md:text-xl text-bright-gold tracking-[0.04em] leading-snug font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] max-w-2xl">
+            {eventData.heroSupportingText}
           </h2>
           <span className="text-bright-gold text-[10px] sm:text-xs">✦</span>
         </div>
       </div>
 
-      {/* 5. Campaign Motto: DANCE • DEVOTION • CELEBRATION (tertiary level) */}
+      {/* 5. Campaign Motto */}
       <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 text-[10px] sm:text-xs md:text-sm text-warm-cream font-bangle tracking-[0.1em] uppercase font-semibold mb-3 sm:mb-4 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
-        <span>DANCE</span>
+        <span>MANDAP</span>
         <span className="text-antique-gold/80">❖</span>
-        <span>DEVOTION</span>
+        <span>STAGE</span>
         <span className="text-antique-gold/80">❖</span>
-        <span>CELEBRATION</span>
+        <span>EQUIPMENT</span>
       </div>
 
       {/* 6. Standardized Date, Time, Venue Details Ribbon (opaque surface, zero blur, high contrast) */}

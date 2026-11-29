@@ -2,9 +2,9 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "RAAS UTSAV 2026 — Dandiya & Garba Night",
-    short_name: "Raas Utsav 2026",
-    description: "Jharkhand's Grandest Dandiya Night at Upwan Lawn, Chanakya BNR Hotel, Ranchi on 16 October 2026.",
+    name: "Event Point Ranchi | Wedding Mandaps, Stage Designs & Event Equipment",
+    short_name: "Event Point Ranchi",
+    description: "Wedding mandap, stage design, furniture and event equipment planning in Ranchi.",
     start_url: "/",
     display: "standalone",
     background_color: "#18051E",

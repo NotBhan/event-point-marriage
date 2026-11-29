@@ -223,13 +223,13 @@ export default function BookingLookupDesk({
         <div className="max-w-xl mx-auto space-y-6">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-royal-maroon border border-antique-gold/50 text-bright-gold text-xs font-mono tracking-widest uppercase mb-2">
-              <span>RESERVATION RECOVERY</span>
+              <span>BOOKING RECOVERY</span>
             </div>
             <h3 className="font-display text-2xl sm:text-3xl text-warm-cream tracking-wide uppercase">
-              FIND YOUR FESTIVAL BOOKING
+              FIND YOUR MARRIAGE PLANNING BOOKING
             </h3>
             <p className="font-body text-xs sm:text-sm text-warm-cream/70 max-w-md mx-auto mt-1">
-              Recover your active pass enquiry, check your 24-hour reservation window, or view your official receipt.
+              Retrieve your booking details, view or print your receipt with your unique QR code.
             </p>
           </div>
 
@@ -393,7 +393,7 @@ export default function BookingLookupDesk({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-body">
                     <div>
                       <span className="text-warm-cream/50 block text-[10px] uppercase">QUANTITY</span>
-                      <span className="font-bold text-warm-cream text-sm">{b.quantity} pass(es)</span>
+                      <span className="font-bold text-warm-cream text-sm">{b.quantity} package(s)</span>
                     </div>
                     <div>
                       <span className="text-warm-cream/50 block text-[10px] uppercase">TOTAL AMOUNT</span>
@@ -488,7 +488,7 @@ export default function BookingLookupDesk({
 
                   {/* Action Buttons */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-antique-gold/15">
-                    {b.status === 'PENDING' && (
+                    {b.status === 'PENDING' && process.env.NEXT_PUBLIC_ENABLE_PAYMENTS === 'true' && (
                       <button
                         type="button"
                         onClick={() => setSelectedPaymentBooking(b)}
@@ -499,7 +499,7 @@ export default function BookingLookupDesk({
                       </button>
                     )}
 
-                    {b.status === 'CONFIRMED' && (
+                    {b.status === 'CONFIRMED' && process.env.NEXT_PUBLIC_ENABLE_PAYMENTS === 'true' && (
                       canCancel ? (
                         <button
                           type="button"

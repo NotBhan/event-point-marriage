@@ -38,35 +38,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const parsed = verifyEntryQrToken(body.qrToken);
-  if (!parsed) {
-    return Response.json({ success: false, result: 'INVALID_QR', booking: null });
-  }
-
-  try {
-    const result = await confirmEntry(parsed.publicId, organiser);
-
-    if (result.ok) {
-      return Response.json({
-        success: true,
-        result: 'ENTRY_CONFIRMED',
-        booking: result.booking,
-      });
-    }
-
-    return Response.json({
+  return Response.json(
+    {
       success: false,
-      result: result.reason,
-      booking: result.booking,
-    });
-  } catch (err) {
-    console.error(
-      '[Entry Confirm] Unexpected failure:',
-      err instanceof Error ? err.message : 'Unknown error'
-    );
-    return Response.json(
-      { success: false, result: 'UNKNOWN' },
-      { status: 500 }
-    );
-  }
+      result: 'ENTRY_MARKING_DISABLED',
+      error: 'Event entry marking is disabled. QR scanning only displays marriage-planning booking details.',
+    },
+    { status: 410 }
+  );
 }

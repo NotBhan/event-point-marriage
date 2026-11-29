@@ -7,8 +7,8 @@ import FindPassDesk from '@/components/booking/FindPassDesk';
 import { eventData } from '@/data/eventData';
 
 export const metadata: Metadata = {
-  title: `Find Your Pass | ${eventData.eventName} ${eventData.year}`,
-  description: `Recover your ${eventData.eventName} ${eventData.year} booking, view or print your pass receipt, complete a pending payment or cancel an eligible booking.`,
+  title: `Find Your Booking | ${eventData.eventName}`,
+  description: `Retrieve your ${eventData.eventName} marriage planning booking, view or print your receipt and unique QR code.`,
 };
 
 export default function FindPassPage() {
@@ -17,10 +17,10 @@ export default function FindPassPage() {
       <Navbar />
 
       <PageHero
-        eyebrow="PASS RECOVERY DESK"
-        title="FIND YOUR PASS"
-        subtitle={`Recover your ${eventData.eventName} booking with the details you used at booking, then view or print your receipt, complete a pending payment, or cancel an eligible booking.`}
-        badge="LOOKUP · RETRIEVE RECEIPT · COMPLETE PAYMENT · CANCEL"
+        eyebrow="BOOKING RECOVERY DESK"
+        title="FIND YOUR BOOKING"
+        subtitle={`Recover your ${eventData.eventName} marriage planning booking with the details you used at booking, then view or print your receipt and unique QR code or contact our planner desk.`}
+        badge="LOOKUP · RETRIEVE RECEIPT · QR CODE · PLANNER DESK"
       />
 
       <section

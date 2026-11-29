@@ -24,12 +24,12 @@ export default function ContactContent() {
 
   const primaryPhoneRaw = eventData.contacts.phones[0].replace(/\D/g, '');
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${primaryPhoneRaw}&text=${encodeURIComponent(
-    'Hello Event Point! I would like to enquire about Raas Utsav 2026 at Chanakya BNR Hotel, Ranchi.'
+    'Hello Event Point! I would like to enquire about marriage planning and catering packages in Ranchi.'
   )}`;
   const sponsorMailto = `mailto:${eventData.contacts.emails[0]}?subject=${encodeURIComponent(
-    'Raas Utsav 2026 — Sponsorship & Brand Partnership Enquiry'
+    'Marriage Planning & Wedding Consultation Enquiry'
   )}&body=${encodeURIComponent(
-    'Hello Event Point Team,\n\nWe are interested in exploring sponsorship opportunities for Raas Utsav 2026 at Upwan Lawn, Chanakya BNR Hotel, Ranchi.\n\nOrganization / Brand:\nContact Person:\nContact Number:\nSpecific Interest (Title / Associate / Stall):\n\nRegards,'
+    'Hello Event Point Team,\n\nWe are looking for marriage planning, mandap decor, and catering packages in Ranchi.\n\nName:\nPhone Number:\nTentative Wedding Date:\nEstimated Guest Count:\n\nRegards,'
   )}`;
 
   useEffect(() => {
@@ -222,16 +222,16 @@ export default function ContactContent() {
               </h1>
 
               <p className="animate-hero-item font-body text-base sm:text-lg text-warm-cream/85 max-w-xl leading-relaxed mb-8">
-                Bookings, sponsorship enquiries and event coordination. Direct, verified communication with the organizing team in Ranchi.
+                Marriage planning consultations, catering package enquiries, and wedding coordination in Ranchi. Direct communication with our planning team.
               </p>
 
-              {/* Compact Date/Venue Strip */}
+              {/* Compact Studio/Location Strip */}
               <div className="animate-hero-item inline-flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 px-4 rounded-xl bg-card-surface/70 border border-antique-gold/30 text-xs font-body text-warm-cream/90">
-                <span className="text-bright-gold font-bold uppercase tracking-wider">16 OCT 2026</span>
+                <span className="text-bright-gold font-bold uppercase tracking-wider">DAILY 9:00 – 21:00</span>
                 <span className="text-antique-gold/60">•</span>
-                <span>5:00 PM – 11:00 PM</span>
+                <span>SITE VISITS 10:00 – 19:00</span>
                 <span className="text-antique-gold/60">•</span>
-                <span className="text-warm-cream">UPWAN LAWN, CHANAKYA BNR HOTEL</span>
+                <span className="text-warm-cream">EVENT POINT, MAIN ROAD, RANCHI</span>
               </div>
             </div>
 
@@ -302,7 +302,7 @@ export default function ContactContent() {
             </h2>
             <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-antique-gold to-transparent mt-4 mb-3" />
             <p className="font-body text-sm text-warm-cream/80">
-              Immediate, direct coordination for festival passes, guest hospitality, and event arrangements.
+              Tell us your date, guest count and what matters most — we will reply with availability and an itemised quotation.
             </p>
           </div>
 
@@ -322,11 +322,11 @@ export default function ContactContent() {
                   WHATSAPP
                 </h3>
                 <p className="font-body text-xs text-bright-gold uppercase tracking-widest font-semibold mb-4">
-                  CHAT WITH EVENT POINT
+                  CHAT WITH EVENT POINT RANCHI
                 </p>
 
                 <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed mb-6">
-                  Direct WhatsApp messaging with festival coordinators for pass status, group counts, and fast query resolution.
+                  Direct WhatsApp messaging with our wedding planners for mandaps, stages, equipment, and catering packages.
                 </p>
               </div>
 
@@ -341,7 +341,7 @@ export default function ContactContent() {
                   <span className="text-xs">→</span>
                 </a>
                 <span className="block text-center font-body text-[11px] text-warm-cream/65 mt-2">
-                  +91 99315 03960
+                  {eventData.business.phone}
                 </span>
               </div>
             </div>
@@ -352,20 +352,20 @@ export default function ContactContent() {
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-5">
                   <span className="font-body text-[11px] text-bright-gold uppercase tracking-[0.1em] font-bold">
-                    VOICE HELPLINE
+                    CALL OR WHATSAPP
                   </span>
                   <span className="text-bright-gold text-xs">♦</span>
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl text-warm-cream uppercase tracking-wide mb-1">
-                  PHONE
+                  CALL US
                 </h3>
                 <p className="font-body text-xs text-bright-gold uppercase tracking-widest font-semibold mb-4">
-                  CALL THE BOX OFFICE
+                  PLANNING STUDIO DESK
                 </p>
 
                 <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed mb-6">
-                  Speak directly with festival managers regarding pass booking confirmations, bulk passes, or entry guidance.
+                  Speak directly with our Ranchi wedding planning team regarding mandap dimensions, stage designs, and catering availability.
                 </p>
               </div>
 
@@ -381,7 +381,7 @@ export default function ContactContent() {
                   </a>
                 ))}
                 <span className="block text-center font-body text-[11px] text-warm-cream/65 pt-1">
-                  Official Festival Phone Coordination
+                  Studio hours: Daily 9:00 – 21:00
                 </span>
               </div>
             </div>
@@ -405,7 +405,7 @@ export default function ContactContent() {
                 </p>
 
                 <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed mb-6">
-                  Official correspondence for brand sponsorships, corporate pass allocations, vendor queries, and official receipts.
+                  Official correspondence for wedding consultations, mandap decor, catering menus, and booking receipts.
                 </p>
               </div>
 
@@ -446,7 +446,7 @@ export default function ContactContent() {
                   </a>
                 ))}
                 <span className="block text-center font-body text-[11px] text-warm-cream/65 pt-1">
-                  Official Festival Inquiries &amp; Social
+                  Replies within one working day · Studio Email
                 </span>
               </div>
             </div>
@@ -544,7 +544,7 @@ export default function ContactContent() {
                     </span>
                   </div>
                   <div className="text-antique-gold/90 italic text-xs">
-                    Celebration Venue: Upwan Lawn, Chanakya BNR Hotel (Distinct from the principal place of business)
+                    Studio Address: Event Point, Main Road, Ranchi, Jharkhand 834001, India
                   </div>
                 </div>
               </div>
@@ -570,14 +570,14 @@ export default function ContactContent() {
 
             <div className="relative z-10 text-center max-w-2xl mx-auto mb-12">
               <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-2">
-                TRANSPARENT PASS PROCESS
+                TRANSPARENT BOOKING PROCESS
               </span>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
-                NEED HELP WITH YOUR PASS?
+                NEED HELP WITH YOUR BOOKING?
               </h2>
               <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-antique-gold to-transparent mt-4 mb-4" />
               <p className="font-body text-sm sm:text-base text-warm-cream/85">
-                Our pass booking desk operates with complete clarity. Here is how your booking request progresses from form to venue entry.
+                Our wedding planning desk operates with complete clarity. Here is how your booking request progresses from selection to planner coordination.
               </p>
             </div>
 
@@ -586,10 +586,10 @@ export default function ContactContent() {
               <div className="support-step p-5 rounded-2xl bg-deep-plum/80 border border-antique-gold/30 flex flex-col">
                 <span className="font-display text-2xl text-bright-gold font-bold mb-2">01</span>
                 <h3 className="font-display text-base text-warm-cream uppercase tracking-wide mb-2">
-                  SELECT A PASS
+                  SELECT A PACKAGE
                 </h3>
                 <p className="font-body text-xs text-warm-cream/75 leading-relaxed">
-                  Choose from Solo Female, Couple, Family, Group, or VIP access with authoritative transparent pricing.
+                  Choose from Regal Celebration Spread (Silver), Grand Imperial Buffet (Gold), or Royal Shahi Feast (Platinum) per-plate catering packages.
                 </p>
               </div>
 
@@ -599,27 +599,27 @@ export default function ContactContent() {
                   ENTER DETAILS
                 </h3>
                 <p className="font-body text-xs text-warm-cream/75 leading-relaxed">
-                  Provide primary attendee name, WhatsApp phone number, email, and city of residence.
+                  Provide your name, WhatsApp phone number, email, and city so our Ranchi coordinators can reach you.
                 </p>
               </div>
 
               <div className="support-step p-5 rounded-2xl bg-deep-plum/80 border border-antique-gold/30 flex flex-col">
                 <span className="font-display text-2xl text-bright-gold font-bold mb-2">03</span>
                 <h3 className="font-display text-base text-warm-cream uppercase tracking-wide mb-2">
-                  SUBMIT REQUEST
+                  RECEIVE QR RECEIPT
                 </h3>
                 <p className="font-body text-xs text-warm-cream/75 leading-relaxed">
-                  Generate your official Booking Request ID and instantly receive your printable receipt document.
+                  Generate your official Booking ID and instantly receive your printable receipt with a unique QR code.
                 </p>
               </div>
 
               <div className="support-step p-5 rounded-2xl bg-deep-plum/80 border border-antique-gold/30 flex flex-col">
                 <span className="font-display text-2xl text-bright-gold font-bold mb-2">04</span>
                 <h3 className="font-display text-base text-warm-cream uppercase tracking-wide mb-2">
-                  CONFIRM RESERVATION
+                  CONNECT WITH PLANNER
                 </h3>
                 <p className="font-body text-xs text-warm-cream/75 leading-relaxed">
-                  Complete online payment to secure instant confirmation, or coordinate with our desk. Your digital booking receipt is generated immediately with your Request ID.
+                  Contact our Ranchi wedding planners via WhatsApp or Email directly from your receipt to finalize mandap, stage, equipment, and catering details.
                 </p>
               </div>
             </div>
@@ -673,27 +673,27 @@ export default function ContactContent() {
               <div className="lg:col-span-8">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royal-maroon border border-bright-gold/40 text-bright-gold text-[11px] uppercase tracking-[0.1em] font-bold mb-4">
                   <span>✦</span>
-                  <span>CORPORATE &amp; BRAND OPPORTUNITIES</span>
+                  <span>CUSTOM WEDDING CONSULTATIONS</span>
                 </div>
 
                 <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase mb-4">
-                  PARTNER WITH<br />
-                  <span className="text-bright-gold">RAAS UTSAV.</span>
+                  PLAN YOUR DREAM<br />
+                  <span className="text-bright-gold">MARRIAGE WITH US.</span>
                 </h2>
 
                 <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed mb-6 max-w-2xl">
-                  Connect your brand with Jharkhand&apos;s most anticipated Dandiya festival. Opportunities include Title Partnership, Powered By branding, Associate Sponsorships, and Food &amp; Retail stall allocations at Chanakya BNR Hotel grounds.
+                  From bespoke floral mandaps and reception stages to Silver, Gold, and Platinum catering feasts, our Ranchi studio coordinates every ceremony from Haldi and Mehendi to the grand wedding reception.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 text-xs font-body text-bright-gold font-semibold uppercase tracking-wider">
                   <span className="px-3 py-1.5 rounded-lg bg-deep-plum/80 border border-antique-gold/30">
-                    Title &amp; Associate Partners
+                    Mandap &amp; Stage Design
                   </span>
                   <span className="px-3 py-1.5 rounded-lg bg-deep-plum/80 border border-antique-gold/30">
-                    Food &amp; Beverage Stalls
+                    Royal Catering Packages
                   </span>
                   <span className="px-3 py-1.5 rounded-lg bg-deep-plum/80 border border-antique-gold/30">
-                    Retail &amp; Experience Booths
+                    End-to-End Coordination
                   </span>
                 </div>
               </div>
@@ -703,7 +703,7 @@ export default function ContactContent() {
                   href={sponsorMailto}
                   className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-sm tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150 text-center"
                 >
-                  <span>SEND SPONSORSHIP ENQUIRY</span>
+                  <span>EMAIL WEDDING ENQUIRY</span>
                   <span>→</span>
                 </a>
 
@@ -711,7 +711,7 @@ export default function ContactContent() {
                   href={`tel:${primaryPhoneRaw}`}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-royal-maroon hover:bg-royal-maroon/80 text-warm-cream font-display text-xs tracking-wider uppercase border border-antique-gold/40 hover:border-bright-gold transition-colors text-center font-semibold"
                 >
-                  <span>CALL SPONSORSHIP DESK (+91 99315 03960)</span>
+                  <span>CALL PLANNER DESK ({eventData.business.phone})</span>
                 </a>
               </div>
             </div>
@@ -729,77 +729,66 @@ export default function ContactContent() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-2">
-              FESTIVAL DESTINATION
+              VISIT THE STUDIO
             </span>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
-              MEET US AT<br />
-              <span className="text-bright-gold">UPWAN LAWN.</span>
+              WHERE TO<br />
+              <span className="text-bright-gold">FIND US.</span>
             </h2>
             <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-antique-gold to-transparent mt-4 mb-3" />
             <p className="font-body text-sm text-warm-cream/80">
-              The grand celebration grounds at Chanakya BNR Hotel, Ranchi.
+              Event Point, Main Road, Ranchi, Jharkhand 834001, India
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Venue Image */}
+            {/* Studio Banner Image */}
             <div className="venue-image-block lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] rounded-3xl overflow-hidden border-2 border-antique-gold/40 shadow-2xl">
               <Image
-                src="/images/client/venue-bnr-chanakya.jpg"
-                alt="Upwan Lawn at Chanakya BNR Hotel, Ranchi"
+                src="/images/mandap/banner-hero.webp"
+                alt="Event Point Ranchi — Wedding Mandaps, Stage Designs & Event Equipment"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-deep-plum/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2 rounded-xl bg-deep-plum/80 border border-antique-gold/40 text-xs font-body text-warm-cream">
-                <span className="text-bright-gold font-bold uppercase tracking-wider block">OFFICIAL VENUE GROUNDS</span>
-                <span>Upwan Lawn, Chanakya BNR Hotel, Ranchi</span>
+                <span className="text-bright-gold font-bold uppercase tracking-wider block">EVENT POINT RANCHI</span>
+                <span>Main Road, Ranchi, Jharkhand 834001, India</span>
               </div>
             </div>
 
-            {/* Venue Metadata Box */}
+            {/* Studio Metadata Box */}
             <div className="venue-info-block lg:col-span-5 p-8 sm:p-10 rounded-3xl bg-card-surface border-2 border-antique-gold/40 shadow-xl flex flex-col justify-between">
               <div>
                 <span className="font-body text-xs text-bright-gold uppercase tracking-[0.1em] font-bold block mb-2">
-                  EVENT DETAILS
+                  STUDIO DETAILS
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-warm-cream uppercase tracking-wide mb-6">
-                  CHANAKYA BNR HOTEL
+                  EVENT POINT RANCHI
                 </h3>
 
                 <div className="space-y-4 font-body text-sm text-warm-cream/85">
                   <div className="p-3.5 rounded-xl bg-deep-plum/70 border border-antique-gold/25">
                     <span className="text-[11px] text-bright-gold uppercase tracking-wider font-bold block mb-0.5">
-                      DATE
+                      STUDIO HOURS
                     </span>
-                    <span className="font-semibold text-warm-cream">16 OCTOBER 2026</span>
+                    <span className="font-semibold text-warm-cream">Daily 9:00 – 21:00</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-deep-plum/70 border border-antique-gold/25">
                     <span className="text-[11px] text-bright-gold uppercase tracking-wider font-bold block mb-0.5">
-                      HOURS
+                      SITE VISITS
                     </span>
-                    <span className="font-semibold text-warm-cream">5:00 PM – 11:00 PM</span>
+                    <span className="font-semibold text-warm-cream">Daily 10:00 – 19:00</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-deep-plum/70 border border-antique-gold/25">
                     <span className="text-[11px] text-bright-gold uppercase tracking-wider font-bold block mb-0.5">
                       LOCATION
                     </span>
-                    <span className="font-semibold text-warm-cream block">Upwan Lawn, Chanakya BNR Hotel</span>
-                    <span className="text-xs text-warm-cream/70">Station Road, Ranchi, Jharkhand 834001</span>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-royal-maroon/70 border border-antique-gold/30">
-                    <span className="text-[10px] text-bright-gold uppercase tracking-wider font-bold block mb-1">
-                      VENUE &amp; BUSINESS ADDRESS SEPARATION
-                    </span>
-                    <p className="text-[11px] text-warm-cream/85 leading-relaxed">
-                      <strong>Celebration Grounds:</strong> Upwan Lawn, Chanakya BNR Hotel, Station Road, Ranchi 834001.
-                      <br />
-                      <strong>Business Address:</strong> {eventData.business.name}, {eventData.business.address.display}.
-                    </p>
+                    <span className="font-semibold text-warm-cream block">Event Point, Main Road</span>
+                    <span className="text-xs text-warm-cream/70">Ranchi, Jharkhand 834001, India</span>
                   </div>
                 </div>
               </div>
@@ -837,15 +826,15 @@ export default function ContactContent() {
 
             <div className="relative z-10 max-w-2xl mx-auto">
               <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-3">
-                JOIN THE CELEBRATION
+                START PLANNING
               </span>
 
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase mb-4">
-                READY TO MAKE IT A NIGHT?
+                READY TO PLAN YOUR WEDDING?
               </h2>
 
               <p className="font-body text-sm sm:text-base text-warm-cream/85 leading-relaxed mb-8">
-                Choose your pass or contact Event Point directly to confirm your group reservation for Raas Utsav 2026.
+                Select your catering package or contact Event Point Ranchi directly to schedule your marriage planning consultation.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
@@ -853,7 +842,7 @@ export default function ContactContent() {
                   href="/booking"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150"
                 >
-                  <span>BOOK YOUR PASS</span>
+                  <span>BOOK CONSULTATION</span>
                   <span>→</span>
                 </Link>
 

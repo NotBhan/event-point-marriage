@@ -59,7 +59,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
           SECTION 1: PAGE HERO (Official Box Office Header with Intro Animation)
           ==================================================================== */}
       <PageHero
-        eyebrow="OFFICIAL FESTIVAL BOX OFFICE"
+        eyebrow="MARRIAGE PLANNING BOOKING DESK"
         title="RESERVE YOUR PASS"
         subtitle={`Direct pass booking enquiry desk for ${eventData.eventName} on ${eventData.dateDisplay} at ${eventData.venueDisplay}. Follow the 3 simple steps below to record your pass request directly with our event team.`}
         badge="DIRECT EVENT DESK · ZERO CONVENIENCE FEES"
@@ -73,7 +73,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
         <div className="absolute inset-0 pointer-events-none z-0">
           <Image
             src={eventData.gallery.crowdCelebration.src}
-            alt="Festival crowd celebrating under the evening sky"
+            alt="Event Point Ranchi wedding mandap and stage setup"
             fill
             sizes="100vw"
             className="object-cover object-center opacity-45"
@@ -90,7 +90,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               <div className="min-h-[720px] rounded-3xl bg-royal-maroon/40 border border-antique-gold/30 p-6 sm:p-10 flex flex-col items-center justify-center text-center">
                 <div className="w-12 h-12 rounded-full border-2 border-antique-gold/40 border-t-bright-gold animate-spin mb-4" />
                 <span className="font-body text-xs sm:text-sm font-semibold tracking-wider text-bright-gold uppercase">
-                  Loading Festival Box Office...
+                  Loading Booking Desk...
                 </span>
               </div>
             }
@@ -106,15 +106,12 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
       <section className="relative z-20 py-20 px-4 sm:px-6 lg:px-8 bg-royal-maroon/25 border-b border-antique-gold/20">
         <div className="max-w-6xl mx-auto">
           <InteriorReveal variant="up" className="text-center max-w-2xl mx-auto mb-14">
-            <div className="flex items-center justify-center mb-3">
-              <DandiyaSticks size={48} className="text-bright-gold" />
-            </div>
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-royal-maroon/80 border border-antique-gold/50 text-bright-gold font-body text-xs uppercase tracking-widest mb-3">
               <ShieldCheck className="w-3.5 h-3.5 text-vermilion" />
-              <span>OFFICIAL TICKET PROTOCOL</span>
+              <span>BOOKING OVERVIEW</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-warm-cream tracking-wide uppercase">
-              PASS RESERVATION INFORMATION
+              MARRIAGE PLANNING BOOKING INFORMATION
             </h2>
           </InteriorReveal>
 
@@ -126,14 +123,14 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                     <CheckCircle2 className="w-5 h-5 text-bright-gold" />
                   </div>
                   <h3 className="font-display text-2xl text-warm-cream uppercase tracking-wide mb-2">
-                    Direct Organizer Booking
+                    Direct Studio Booking
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed">
-                    All pass reservations are processed directly through {eventData.organizer.name} coordinators. No third-party ticketing markups or platform booking charges.
+                    All marriage planning and catering package bookings are handled directly by {eventData.organizer.name} planners in Ranchi with no third-party markups.
                   </p>
                 </div>
                 <div className="pt-4 mt-6 border-t border-antique-gold/20 text-xs text-bright-gold font-body font-semibold">
-                  Official Event Point Guarantee
+                  Event Point Ranchi
                 </div>
               </div>
             </InteriorReveal>
@@ -145,14 +142,14 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                     <Ticket className="w-5 h-5 text-bright-gold" />
                   </div>
                   <h3 className="font-display text-2xl text-warm-cream uppercase tracking-wide mb-2">
-                    Digital Pass Confirmation
+                    Instant Receipt &amp; QR Code
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed">
-                    Upon completing your booking and payment, your official digital booking receipt is generated immediately on-screen with zero delivery charges. Passes are <strong>digital only</strong> — no physical ticket is printed, posted or handed over at the venue.
+                    Upon submitting your booking details, your digital receipt with your unique QR code is generated immediately on-screen for your records and planner follow-up.
                   </p>
                 </div>
                 <div className="pt-4 mt-6 border-t border-antique-gold/20 text-xs text-bright-gold font-body font-semibold">
-                  Digital-Only Fulfillment
+                  Digital Receipt &amp; Print PDF
                 </div>
               </div>
             </InteriorReveal>
@@ -164,14 +161,14 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                     <Phone className="w-5 h-5 text-bright-gold" />
                   </div>
                   <h3 className="font-display text-2xl text-warm-cream uppercase tracking-wide mb-2">
-                    Instant WhatsApp Desk
+                    Direct Planner Contact
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed">
-                    Have questions regarding bulk group passes or corporate reservations? Chat directly with our Ranchi coordinators for immediate assistance.
+                    Have questions about mandap dimensions, stage designs, guest counts, or catering menus? Connect with our Ranchi team via WhatsApp or Email.
                   </p>
                 </div>
                 <div className="pt-4 mt-6 border-t border-antique-gold/20 text-xs text-bright-gold font-body font-semibold">
-                  Call: {eventData.contacts.phones[0]}
+                  Call or WhatsApp: {eventData.contacts.phones[0]}
                 </div>
               </div>
             </InteriorReveal>
@@ -183,26 +180,24 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               <div className="flex items-center gap-3">
                 <span className="text-bright-gold text-base shrink-0" aria-hidden="true">✦</span>
                 <span className="font-body text-xs sm:text-sm text-warm-cream">
-                  Looking for festival sponsorship or stall allocations? Visit our dedicated enquiry channel.
+                  Looking for custom mandap, stage, or equipment requirements? Contact our Ranchi studio.
                 </span>
               </div>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-royal-maroon hover:bg-royal-maroon/80 border border-antique-gold/60 text-bright-gold font-display text-sm tracking-wider uppercase whitespace-nowrap transition-colors"
               >
-                <span>Contact Organizers</span>
+                <span>Contact Planners</span>
                 <span>→</span>
               </Link>
             </div>
           </InteriorReveal>
 
-          {/* Pass Ownership Disclaimer & Site-Wide Terms Acceptance */}
+          {/* Site-Wide Terms Acceptance */}
           <InteriorReveal variant="up" delay={0.35}>
             <div className="mt-8 max-w-3xl mx-auto space-y-4">
-              <PassOwnershipDisclaimer />
-
               <p className="text-center text-[11px] font-body text-warm-cream/70 leading-relaxed">
-                By using this website or booking a pass you agree to our{' '}
+                By using this website or submitting a booking you agree to our{' '}
                 <Link href="/terms-and-conditions" className="text-bright-gold underline hover:text-warm-cream">
                   Terms &amp; Conditions
                 </Link>
@@ -216,7 +211,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                 </Link>
                 . Already booked?{' '}
                 <Link href="/find-pass" className="text-bright-gold underline hover:text-warm-cream">
-                  Find your pass
+                  Find your booking
                 </Link>
                 .
               </p>

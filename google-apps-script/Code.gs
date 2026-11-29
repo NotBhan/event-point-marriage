@@ -24,23 +24,18 @@
 var BOOKING_SPREADSHEET_ID = '1wxctnQdchiufXzt25hfW5OCf8i08fJJPk78xkGo9RRM';
 var BOOKING_SHEET_TAB_NAME = 'Sheet1';
 
-// Authoritative Pass Catalog — exactly the six official Raas Utsav pass tiers.
-// Pricing source of truth: the live event database (`passes` table). Keep these
-// values identical to the database records shown by `pnpm run db:inventory`.
+// Authoritative Catering Package Catalog — cloned from Event Point Ranchi Mandap site.
 var OFFICIAL_PASS_CATALOG = {
-  'solo-female': { id: 'solo-female', name: 'SOLO PASS FEMALE', price: 849, originalPrice: 999 },
-  'vip': { id: 'vip', name: 'VIP PASS', price: 1274, originalPrice: 1499 },
-  'couple': { id: 'couple', name: 'COUPLE PASS', price: 1529, originalPrice: 1799 },
-  'family': { id: 'family', name: 'FAMILY PASS (4 PAX)', price: 2634, originalPrice: 3099 },
-  'group': { id: 'group', name: 'GROUP PASS (6 PAX)', price: 3909, originalPrice: 4599 },
-  'vip-couple': { id: 'vip-couple', name: 'VIP COUPLE PASS', price: 2899 }
+  'regal-silver-spread': { id: 'regal-silver-spread', name: 'Regal Celebration Spread (Silver Menu)', price: 1150 },
+  'grand-imperial-gold': { id: 'grand-imperial-gold', name: 'Grand Imperial Buffet (Gold Menu)', price: 1450 },
+  'royal-shahi-platinum': { id: 'royal-shahi-platinum', name: 'Royal Shahi Feast (Platinum Menu)', price: 1850 }
 };
 
 // Fixed 14-column Google Sheet Header Row (A–N)
 var SHEET_HEADERS = [
   'Timestamp',
   'Booking ID',
-  'Pass Type',
+  'Package',
   'Quantity',
   'Unit Price',
   'Total',
@@ -49,9 +44,9 @@ var SHEET_HEADERS = [
   'Email',
   'Submission Status',
   'Source',
-  'Entry Taken',
-  'Entry Time',
-  'Scanned By'
+  'Contacted',
+  'Contacted At',
+  'Contacted By'
 ];
 
 /**
@@ -177,7 +172,7 @@ function doPost(e) {
     // Prices are never accepted from the caller: an unrecognized tier is rejected
     // so no arbitrary amount can ever be written into the sheet.
     if (!passConfig) {
-      return responseJSON({ status: 'error', message: 'Unrecognized festival pass tier' });
+      return responseJSON({ status: 'error', message: 'Unrecognized catering package' });
     }
 
     var quantity = parseInt(data.quantity, 10);
@@ -199,11 +194,14 @@ function doPost(e) {
     var source = (data.source || 'Web Booking Desk (/booking)').trim();
     var submissionStatus = String(data.submissionStatus || data.status || 'CONFIRMED').trim();
 
-    // Entry state (mirrored from the authoritative Neon check-in).
-    // Invariants: CHECKED_IN => YES + entry time + scanned-by; anything else => NO + blanks.
-    var entryTaken = String(data.entryTaken || '').trim().toUpperCase() === 'YES' ? 'YES' : 'NO';
-    var entryTime = entryTaken === 'YES' && data.entryTime ? String(data.entryTime).trim() : '';
-    var scannedBy = entryTaken === 'YES' && data.scannedBy ? String(data.scannedBy).trim() : '';
+    // Contacted state (mirrored from authoritative Neon booking.contacted).
+    // Invariants: contacted => YES + contactedAt + contactedBy; otherwise => NO + blanks.
+    var rawContacted = data.contacted !== undefined ? data.contacted : data.entryTaken;
+    var contacted = String(rawContacted || '').trim().toUpperCase() === 'YES' ? 'YES' : 'NO';
+    var rawContactedAt = data.contactedAt !== undefined ? data.contactedAt : data.entryTime;
+    var contactedAt = contacted === 'YES' && rawContactedAt ? String(rawContactedAt).trim() : '';
+    var rawContactedBy = data.contactedBy !== undefined ? data.contactedBy : data.scannedBy;
+    var contactedBy = contacted === 'YES' && rawContactedBy ? String(rawContactedBy).trim() : '';
 
     // 4. Append or Update in Authoritative Destination Sheet (Upsert by Booking ID in Column B)
     var sheet;
@@ -233,9 +231,9 @@ function doPost(e) {
     }
 
     // Row values exactly matching the 14-column SHEET_HEADERS layout (full-row upsert):
-    // [0] Timestamp, [1] Booking ID, [2] Pass Type, [3] Quantity, [4] Unit Price,
+    // [0] Timestamp, [1] Booking ID, [2] Package, [3] Quantity, [4] Unit Price,
     // [5] Total, [6] Full Name, [7] WhatsApp / Mobile, [8] Email, [9] Submission Status,
-    // [10] Source, [11] Entry Taken, [12] Entry Time, [13] Scanned By
+    // [10] Source, [11] Contacted, [12] Contacted At, [13] Contacted By
     var rowValues = [
       timestamp,
       bookingId,
@@ -248,20 +246,19 @@ function doPost(e) {
       email,
       submissionStatus,
       source,
-      entryTaken,
-      entryTime,
-      scannedBy
+      contacted,
+      contactedAt,
+      contactedBy
     ];
 
-    // Out-of-order protection: Apps Script executions can finish after a client
-    // timeout, so a delayed/replayed sync must never downgrade entry columns once
-    // a pass has been admitted. Entry state is monotonic: NO -> YES only.
-    if (targetRow > 1 && entryTaken === 'NO') {
-      var existingEntry = sheet.getRange(targetRow, 12, 1, 3).getValues()[0];
-      if (String(existingEntry[0] || '').trim().toUpperCase() === 'YES') {
+    // Out-of-order protection: delayed/replayed sync must never downgrade Contacted
+    // once marked YES. Contacted state is monotonic: NO -> YES only.
+    if (targetRow > 1 && contacted === 'NO') {
+      var existingContacted = sheet.getRange(targetRow, 12, 1, 3).getValues()[0];
+      if (String(existingContacted[0] || '').trim().toUpperCase() === 'YES') {
         rowValues[11] = 'YES';
-        rowValues[12] = existingEntry[1];
-        rowValues[13] = existingEntry[2];
+        rowValues[12] = existingContacted[1];
+        rowValues[13] = existingContacted[2];
       }
     }
 
@@ -325,7 +322,7 @@ function doGet(e) {
 
   return responseJSON({
     status: 'ok',
-    service: 'Raas Utsav 2026 Booking Web App',
+    service: 'Event Point Ranchi Marriage Planning Booking Web App',
     schemaColumns: SHEET_HEADERS.length,
     sheetStatus: sheetStatus,
     sheetName: sheetName,

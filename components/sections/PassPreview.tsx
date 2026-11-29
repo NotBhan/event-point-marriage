@@ -131,27 +131,27 @@ export default function PassPreview() {
           <div>
             <div className="inline-flex items-center gap-2 mb-3 text-bright-gold text-xs sm:text-sm font-body tracking-[0.15em] uppercase font-bold">
               <span className="text-vermilion">♦</span>
-              <span>05 / PASS CATEGORIES & ADMISSION</span>
+              <span>05 / ROYAL FEASTS &amp; CATERING PACKAGES</span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-black tracking-tight uppercase leading-[1.05]">
-              PREMIUM ACCESS. <br />
+              CURATED WEDDING <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">
-                SIMPLE BOOKING.
+                CATERING PACKAGES.
               </span>
             </h2>
           </div>
           <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-md leading-relaxed font-light">
-            Five confirmed pass categories tailored for solo attendees, couples, families, and student or corporate groups. All reservations handled directly with Event Point.
+            Curated culinary experiences for grand celebrations in Ranchi. Select a catering package below to submit your marriage planning booking.
           </p>
         </div>
 
-        {/* 5 Physical Ticket-Stub Cards Grid */}
+        {/* 3 Static Mandap Catering Package Cards */}
         <div
           ref={cardsWrapRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 mb-14"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14"
         >
           {eventData.passes.map((pass, index) => {
-            const isPopular = pass.badge === 'POPULAR' || pass.id === 'couple';
+            const isPopular = pass.badge === 'Most Popular' || pass.id === 'grand-imperial-gold';
 
             return (
               <div
@@ -162,54 +162,63 @@ export default function PassPreview() {
                     : 'border-antique-gold/40'
                 }`}
               >
-                {/* Physical Ticket Notches (Cutouts on Left and Right) */}
-                <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-deep-plum border border-antique-gold/50 pointer-events-none shadow-inner" />
-                <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-deep-plum border border-antique-gold/50 pointer-events-none shadow-inner" />
-
-                {/* Perforated Stub Divider Guideline */}
-                <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-antique-gold/20 pointer-events-none" />
-
-                {/* Top Section: Pass Category & Serial */}
+                {/* Top Section: Package Badge & Details */}
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-4">
                     <span className="inline-block px-2.5 py-1 rounded-full bg-royal-maroon border border-antique-gold/50 text-[10px] font-body font-bold text-bright-gold uppercase tracking-wider">
                       {pass.badge || pass.category}
                     </span>
                     <span className="font-mono text-[10px] text-antique-gold/60 tracking-wider">
-                      RU26-0{index + 1}
+                      0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl text-warm-cream tracking-tight uppercase mb-1 font-bold group-hover:text-bright-gold transition-colors">
+                  <h3 className="font-display text-xl sm:text-2xl text-warm-cream tracking-tight uppercase mb-2 font-bold group-hover:text-bright-gold transition-colors">
                     {pass.name}
                   </h3>
-                  <p className="font-body text-xs text-warm-cream/70 mb-4">
+                  <p className="font-body text-xs sm:text-sm text-warm-cream/75 mb-4 leading-relaxed">
                     {pass.description}
                   </p>
+
+                  {/* Inclusions */}
+                  <ul className="space-y-1.5 mb-5">
+                    {pass.inclusions.map((inc) => (
+                      <li key={inc} className="text-xs font-body text-warm-cream/85 flex items-center gap-2">
+                        <span className="text-bright-gold">✦</span>
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Guest Tier Pricing */}
+                  {pass.guestTiers && pass.guestTiers.length > 0 && (
+                    <div className="p-3 rounded-xl bg-deep-plum/60 border border-antique-gold/20 mb-4">
+                      <span className="text-[10px] font-body uppercase tracking-wider text-bright-gold font-bold block mb-1.5">
+                        Guest Tier Rates (Per Plate)
+                      </span>
+                      <div className="grid grid-cols-2 gap-1.5 text-[11px] font-body">
+                        {pass.guestTiers.map((tier) => (
+                          <div key={tier.label} className="flex justify-between text-warm-cream/85">
+                            <span>{tier.label}:</span>
+                            <span className="font-bold text-bright-gold">{tier.priceDisplay}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Bottom Section: Verified Price & Booking Action */}
-                <div className="relative z-10 pt-8 mt-2">
+                {/* Bottom Section: Per-plate Rate & Booking Action */}
+                <div className="relative z-10 pt-4 border-t border-antique-gold/20 mt-2">
                   <div className="mb-4">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="font-body text-[10px] uppercase tracking-widest text-antique-gold/80 block font-semibold">
-                        FESTIVE OFFER
-                      </span>
-                      {pass.discountBadge && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm">
-                          {pass.discountBadge}
-                        </span>
-                      )}
-                    </div>
+                    <span className="font-body text-[10px] uppercase tracking-widest text-antique-gold/80 block font-semibold mb-1">
+                      PER PLATE
+                    </span>
                     <div className="flex flex-wrap items-baseline gap-2">
                       <span className="font-display text-3xl sm:text-4xl text-bright-gold font-black tracking-tight drop-shadow-[0_2px_12px_rgba(243,198,76,0.3)]">
                         {pass.priceDisplay}
                       </span>
-                      {pass.originalPriceDisplay && (
-                        <span className="font-display text-base sm:text-lg text-warm-cream/45 line-through decoration-vermilion/80 decoration-2">
-                          {pass.originalPriceDisplay}
-                        </span>
-                      )}
+                      <span className="font-body text-xs text-warm-cream/65">per plate</span>
                     </div>
                   </div>
 
@@ -221,7 +230,7 @@ export default function PassPreview() {
                         : 'bg-deep-plum/90 border border-antique-gold/50 text-bright-gold hover:bg-royal-maroon hover:border-bright-gold'
                     }`}
                   >
-                    <span>SELECT PASS</span>
+                    <span>BOOK THIS PACKAGE</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -230,7 +239,7 @@ export default function PassPreview() {
           })}
         </div>
 
-        {/* Direct Organizer Coordination Banner */}
+        {/* Direct Planner Coordination Banner */}
         <div
           ref={infoStripRef}
           className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-card-surface via-royal-maroon/40 to-card-surface border border-antique-gold/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6"
@@ -241,10 +250,10 @@ export default function PassPreview() {
             </div>
             <div>
               <span className="font-display text-base sm:text-lg text-warm-cream font-bold block">
-                Direct Organizer Coordination
+                Direct Marriage Planner Coordination
               </span>
               <p className="font-body text-xs sm:text-sm text-warm-cream/75">
-                All reservations handled directly by {eventData.organizer.name} without third-party platform markups or convenience fees.
+                All marriage planning &amp; catering bookings are handled directly by {eventData.organizer.name} Ranchi.
               </p>
             </div>
           </div>
@@ -254,7 +263,7 @@ export default function PassPreview() {
             className="shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-bright-gold text-deep-plum font-display text-sm tracking-wider uppercase shadow-[0_4px_20px_rgba(217,37,36,0.35)] hover:shadow-[0_6px_28px_rgba(243,198,76,0.5)] hover:scale-[1.03] transition-[transform,box-shadow] duration-200 font-black"
           >
             <Ticket className="w-4 h-4 text-deep-plum" />
-            <span>VIEW PASSES & BOOK</span>
+            <span>BOOK CONSULTATION</span>
             <ArrowRight className="w-4 h-4 text-deep-plum stroke-[2.5]" />
           </Link>
         </div>

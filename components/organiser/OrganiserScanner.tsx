@@ -11,13 +11,22 @@ const DUPLICATE_SCAN_WINDOW_MS = 3000;
 interface EntryBookingView {
   bookingId: string;
   attendeeName: string;
+  phone: string;
+  email: string | null;
+  city: string | null;
   passType: string;
   quantity: number;
+  unitPrice: number;
+  totalAmount: number;
   bookingStatus: string;
   paymentStatus: string;
   entryStatus: 'NOT_CHECKED_IN' | 'CHECKED_IN';
   checkedInAt: string | null;
   scannedBy: string | null;
+  contacted: boolean;
+  contactedAt: string | null;
+  contactedBy: string | null;
+  createdAt: string;
 }
 
 type ScannerState =
@@ -25,8 +34,6 @@ type ScannerState =
   | 'SCANNING'
   | 'VERIFYING'
   | 'VALID'
-  | 'CONFIRMING'
-  | 'CONFIRMED'
   | 'REJECTED'
   | 'CAMERA_DENIED'
   | 'CAMERA_UNAVAILABLE'
@@ -34,15 +41,12 @@ type ScannerState =
   | 'NETWORK_UNAVAILABLE';
 
 const REASON_TEXT: Record<string, string> = {
-  INVALID_QR: 'INVALID QR — this code is not a valid RAAS UTSAV pass.',
-  BOOKING_NOT_FOUND: 'BOOKING NOT FOUND — no matching reservation exists.',
-  BOOKING_EXPIRED: 'BOOKING EXPIRED — the reservation hold lapsed unpaid.',
-  BOOKING_CANCELLED: 'BOOKING CANCELLED — this pass was cancelled.',
-  PAYMENT_NOT_CONFIRMED: 'PAYMENT NOT CONFIRMED — the pass is not paid.',
-  BOOKING_NOT_CONFIRMED: 'BOOKING NOT CONFIRMED — payment was never completed.',
-  ALREADY_CHECKED_IN: 'ALREADY CHECKED IN — this pass has already been used.',
-  ORGANISER_SESSION_EXPIRED: 'Your organiser session has expired. Please sign in again.',
-  UNKNOWN: 'Unable to verify this pass. Please try again.',
+  INVALID_QR: 'INVALID QR — this code is not a valid Event Point booking.',
+  BOOKING_NOT_FOUND: 'BOOKING NOT FOUND — no matching marriage planning booking exists.',
+  BOOKING_EXPIRED: 'BOOKING EXPIRED — this booking is no longer active.',
+  BOOKING_CANCELLED: 'BOOKING CANCELLED — this booking was cancelled.',
+  ORGANISER_SESSION_EXPIRED: 'Your session has expired. Please sign in again.',
+  UNKNOWN: 'Unable to verify this booking QR. Please try again.',
 };
 
 export default function OrganiserScanner() {
@@ -195,43 +199,6 @@ export default function OrganiserScanner() {
     };
   }, [startScanner, stopScanner]);
 
-  const handleConfirmEntry = async () => {
-    const token = tokenRef.current;
-    if (!token || busyRef.current) return;
-
-    busyRef.current = true;
-    setState('CONFIRMING');
-
-    try {
-      const res = await fetch('/api/entry/confirm', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ qrToken: token }),
-      });
-
-      if (res.status === 401) {
-        router.replace('/organiser/login');
-        return;
-      }
-
-      const data = await res.json();
-      if (!mountedRef.current) return;
-
-      if (data.success && data.result === 'ENTRY_CONFIRMED') {
-        setBooking(data.booking);
-        setState('CONFIRMED');
-      } else {
-        setBooking(data.booking ?? null);
-        setReason(data.result || 'UNKNOWN');
-        setState('REJECTED');
-      }
-    } catch {
-      if (mountedRef.current) setState('NETWORK_UNAVAILABLE');
-    } finally {
-      busyRef.current = false;
-    }
-  };
-
   const handleScanNext = () => {
     setBooking(null);
     setReason(null);
@@ -243,16 +210,15 @@ export default function OrganiserScanner() {
   return (
     <div
       className={`space-y-5 ${
-        state === 'CONFIRMED' || state === 'REJECTED' ? 'pb-32' : ''
+        state === 'VALID' || state === 'REJECTED' ? 'pb-32' : ''
       }`}
     >
       <div className="flex items-center justify-between">
         <h1 className="font-display text-3xl tracking-wider text-bright-gold uppercase">Scanner</h1>
         <div className="text-xs font-body text-warm-cream/60" id="scanner-status" data-state={state}>
-          {state === 'SCANNING' ? 'Camera active — point at the pass QR' : null}
+          {state === 'SCANNING' ? 'Camera active — point at the booking QR' : null}
           {state === 'STARTING' ? 'Starting camera…' : null}
-          {state === 'VERIFYING' ? 'Verifying pass…' : null}
-          {state === 'CONFIRMING' ? 'Confirming entry…' : null}
+          {state === 'VERIFYING' ? 'Loading booking details…' : null}
         </div>
       </div>
 
@@ -320,7 +286,7 @@ export default function OrganiserScanner() {
         </div>
       )}
 
-      {/* VALID — details + explicit confirmation */}
+      {/* VALID — display marriage-planning booking details (read-only, no entry marking) */}
       {state === 'VALID' && booking && (
         <div
           id="verify-result"
@@ -329,91 +295,61 @@ export default function OrganiserScanner() {
         >
           <div className="flex items-center gap-2 font-display text-2xl tracking-wider text-bright-gold uppercase">
             <CheckCircle2 className="w-6 h-6" />
-            <span>Valid pass</span>
+            <span>Booking details</span>
           </div>
 
           <dl className="text-sm font-body space-y-2">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-4">
               <dt className="text-warm-cream/60">Booking ID</dt>
-              <dd className="font-bold text-warm-cream" id="verify-booking-id">
+              <dd className="font-bold text-warm-cream text-right" id="verify-booking-id">
                 {booking.bookingId}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Attendee</dt>
-              <dd className="font-bold text-warm-cream">{booking.attendeeName}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Customer Name</dt>
+              <dd className="font-bold text-warm-cream text-right">{booking.attendeeName}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Pass</dt>
-              <dd className="font-bold text-warm-cream">{booking.passType}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Phone</dt>
+              <dd className="font-bold text-warm-cream text-right">{booking.phone}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Quantity</dt>
-              <dd className="font-bold text-warm-cream">{booking.quantity}</dd>
+            {booking.email && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-warm-cream/60">Email</dt>
+                <dd className="font-bold text-warm-cream text-right break-all">{booking.email}</dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">City</dt>
+              <dd className="font-bold text-warm-cream text-right">{booking.city || 'Ranchi'}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Payment</dt>
-              <dd className="font-bold text-emerald-300">{booking.paymentStatus}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Package</dt>
+              <dd className="font-bold text-bright-gold text-right">{booking.passType}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Booking status</dt>
-              <dd className="font-bold text-emerald-300">{booking.bookingStatus}</dd>
-            </div>
-          </dl>
-
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              id="confirm-entry-btn"
-              type="button"
-              onClick={handleConfirmEntry}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-xl tracking-wider uppercase border border-antique-gold/70"
-            >
-              <CheckCircle2 className="w-5 h-5" />
-              <span>Confirm entry</span>
-            </button>
-            <button
-              id="cancel-entry-btn"
-              type="button"
-              onClick={handleScanNext}
-              className="px-6 py-4 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body font-bold"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* CONFIRMED */}
-      {state === 'CONFIRMED' && booking && (
-        <div
-          id="verify-result"
-          data-result="CONFIRMED"
-          className="max-w-md mx-auto p-5 rounded-2xl bg-emerald-900/40 border-2 border-emerald-400/70 space-y-4"
-        >
-          <div className="flex items-center gap-2 font-display text-2xl tracking-wider text-emerald-300 uppercase">
-            <CheckCircle2 className="w-6 h-6" />
-            <span>Entry confirmed</span>
-          </div>
-
-          <dl className="text-sm font-body space-y-2">
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Booking ID</dt>
-              <dd className="font-bold text-warm-cream">{booking.bookingId}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Pass</dt>
-              <dd className="font-bold text-warm-cream">{booking.passType}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Entry time</dt>
-              <dd className="font-bold text-warm-cream" id="confirmed-entry-time">
-                {booking.checkedInAt ? new Date(booking.checkedInAt).toLocaleString('en-IN') : '—'}
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Per-Plate Rate</dt>
+              <dd className="font-bold text-warm-cream text-right">
+                ₹{booking.unitPrice.toLocaleString('en-IN')}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-warm-cream/60">Scanned by</dt>
-              <dd className="font-bold text-warm-cream" id="confirmed-scanned-by">
-                {booking.scannedBy || '—'}
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Contacted</dt>
+              <dd
+                className={`font-bold text-right ${
+                  booking.contacted ? 'text-emerald-300' : 'text-amber-300'
+                }`}
+              >
+                {booking.contacted ? 'Yes' : 'No'}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-warm-cream/60">Submitted</dt>
+              <dd className="font-bold text-warm-cream text-right">
+                {new Date(booking.createdAt).toLocaleString('en-IN', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                })}
               </dd>
             </div>
           </dl>
@@ -458,9 +394,8 @@ export default function OrganiserScanner() {
         </div>
       )}
 
-      {/* Scan next pass — large, detached from the pass details, anchored to the
-          bottom of the screen so it stays thumb-reachable at the gate. */}
-      {(state === 'CONFIRMED' || state === 'REJECTED') && (
+      {/* Scan next booking */}
+      {(state === 'VALID' || state === 'REJECTED') && (
         <div
           id="scan-next-bar"
           className="fixed inset-x-0 bottom-0 z-40 border-t border-antique-gold/40 bg-deep-plum/95 px-4 pt-4 backdrop-blur"
@@ -474,7 +409,7 @@ export default function OrganiserScanner() {
               className="w-full inline-flex items-center justify-center gap-3 py-5 rounded-2xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-2xl tracking-wider uppercase border-2 border-antique-gold/70 shadow-[0_4px_24px_rgba(217,37,36,0.45)]"
             >
               <Camera className="w-7 h-7" />
-              <span>Scan next pass</span>
+              <span>Scan next booking</span>
             </button>
           </div>
         </div>

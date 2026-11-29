@@ -66,7 +66,7 @@ export function createEntryTokenForBooking(booking: {
   status: string;
   paymentStatus: string;
 }): string | undefined {
-  if (booking.status !== 'CONFIRMED' || booking.paymentStatus !== 'PAID') return undefined;
+  if (booking.status !== 'CONFIRMED') return undefined;
 
   try {
     return createEntryQrToken(booking.publicId);

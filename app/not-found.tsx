@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Mandala from '@/components/decorations/Mandala';
-import DandiyaSticks from '@/components/decorations/DandiyaSticks';
 import { eventData } from '@/data/eventData';
 import {
   Home,
@@ -25,46 +24,46 @@ import {
 
 const popularDestinations = [
   {
-    title: 'Festival Overview & Highlights',
-    description: 'Explore live orchestral Garba, devotional Maa Durga aura, DJ line-up & celebration details.',
+    title: 'About Event Point Ranchi',
+    description: 'Explore wedding mandaps, reception stages, equipment & catering packages.',
     href: '/about',
     icon: Sparkles,
-    badge: 'ABOUT EVENT',
+    badge: 'ABOUT STUDIO',
   },
   {
-    title: 'Services & Attractions',
-    description: 'Royal food court, VIP lounges, professional security, family amenities & parking setup.',
+    title: 'Mandaps, Stages & Services',
+    description: 'Custom wedding mandaps, reception stage designs, furniture, lighting & catering.',
     href: '/services',
     icon: Utensils,
-    badge: 'EXPERIENCE',
+    badge: 'SERVICES',
   },
   {
-    title: 'Pass Pricing & Categories',
-    description: 'Single, Couple, and Group passes with transparent tier breakdowns and benefits.',
+    title: 'Catering Packages & Pricing',
+    description: 'Regal Celebration Spread, Grand Imperial Buffet & Royal Shahi Feast per-plate packages.',
     href: '/pricing',
     icon: Ticket,
-    badge: 'TICKETING',
+    badge: 'CATERING',
   },
   {
-    title: 'Find & Recover Your Pass',
-    description: 'Retrieve confirmed booking receipts, print QR entry passes or complete pending holds.',
+    title: 'Find & View Your Booking',
+    description: 'Retrieve confirmed marriage planning booking receipts and unique QR codes.',
     href: '/find-pass',
     icon: Search,
-    badge: 'PASS DESK',
+    badge: 'BOOKING DESK',
   },
   {
     title: 'Frequently Asked Questions',
-    description: 'Dress code, timings, entry rules, gate policies, food arrangements & venue directions.',
+    description: 'Mandap customization, stage designs, booking workflow, catering tiers & studio details.',
     href: '/faq',
     icon: HelpCircle,
     badge: 'HELP DESK',
   },
   {
     title: 'Policies & Terms',
-    description: 'Official terms & conditions, cancellation & refund rules, and entry verification guidelines.',
+    description: 'Official terms & conditions, privacy policy, and cancellation & refund guidelines.',
     href: '/policies',
     icon: ShieldCheck,
-    badge: 'COMPLIANCE',
+    badge: 'POLICIES',
   },
 ];
 
@@ -72,7 +71,7 @@ export default function NotFound() {
   const primaryPhone = eventData.business?.phone?.replace(/\D/g, '') || '919931503960';
   const displayPhone = eventData.business?.phone || '+91 9931503960';
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${primaryPhone}&text=${encodeURIComponent(
-    'Hello Event Point team, I encountered an invalid link on the Raas Utsav website and need assistance.'
+    'Hello Event Point Ranchi team, I encountered an invalid link on the website and need assistance.'
   )}`;
 
   return (
@@ -107,19 +106,19 @@ export default function NotFound() {
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl md:text-6xl text-white font-bold tracking-wide uppercase mt-4 drop-shadow-md">
-              THIS STEP WENT OFF-BEAT
+              PAGE NOT FOUND
             </h1>
 
             <p className="font-body text-sm sm:text-base md:text-lg text-warm-cream/80 max-w-2xl mx-auto leading-relaxed pt-2">
               The page or link you are looking for has moved, expired, or does not exist.
-              Don&apos;t worry — the music is still playing and Jharkhand&apos;s Grandest Dandiya Celebration is right around the corner!
+              The page you requested could not be found — explore our wedding mandaps, stages, and catering packages below.
             </p>
           </div>
 
-          {/* Dandiya Sticks Flourish */}
+          {/* Decorative Flourish */}
           <div className="flex items-center justify-center gap-3 w-full max-w-xs mx-auto opacity-80 py-1">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-antique-gold to-transparent" aria-hidden="true" />
-            <DandiyaSticks size={26} className="text-bright-gold" />
+            <Sparkles className="w-5 h-5 text-bright-gold" aria-hidden="true" />
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-antique-gold to-transparent" aria-hidden="true" />
           </div>
 
@@ -138,7 +137,7 @@ export default function NotFound() {
               className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-royal-maroon/90 border-2 border-bright-gold/70 text-bright-gold font-display text-base sm:text-lg tracking-wider uppercase transition-[transform,background-color,border-color] duration-200 hover:bg-royal-maroon hover:border-bright-gold hover:text-white active:scale-[0.98] font-bold shadow-lg"
             >
               <Ticket className="w-5 h-5 text-bright-gold" />
-              <span>BOOK YOUR PASS</span>
+              <span>PLAN YOUR EVENT</span>
             </Link>
 
             <button
@@ -163,7 +162,7 @@ export default function NotFound() {
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-bright-gold" />
                 <h2 className="font-display text-xl sm:text-2xl text-white tracking-wider uppercase">
-                  EXPLORE RAAS UTSAV DESTINATIONS
+                  EXPLORE EVENT POINT RANCHI
                 </h2>
               </div>
               <span className="text-xs font-body text-bright-gold/80 uppercase tracking-widest hidden sm:inline">
@@ -215,7 +214,7 @@ export default function NotFound() {
                   LOOKING FOR A SPECIFIC BOOKING OR HAVE QUESTIONS?
                 </h4>
                 <p className="font-body text-xs sm:text-sm text-warm-cream/80">
-                  Our event coordinators are available 24/7 to help you locate passes, verify details, or resolve link issues.
+                  Our wedding planning coordinators are available to help you locate bookings, verify details, or resolve link issues.
                 </p>
               </div>
 

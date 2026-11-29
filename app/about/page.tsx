@@ -6,8 +6,8 @@ import { eventData } from '@/data/eventData';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: `About Raas Utsav | ${eventData.eventName} ${eventData.year}`,
-  description: 'The royal heritage setting, cultural roots, and devotional spirit behind Raas Utsav 2026 at Chanakya BNR Hotel, Ranchi.',
+  title: `About Us | ${eventData.eventName}`,
+  description: 'Mandaps, stage designs, furniture and event equipment — planned and delivered by one Ranchi team.',
 };
 
 export default function AboutPage() {
