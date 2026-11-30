@@ -208,7 +208,7 @@ export default function NotFound() {
 
           {/* Need Direct Help Plaque */}
           <div className="pt-6">
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-royal-maroon/90 via-[#260B1C]/90 to-royal-maroon/90 border border-antique-gold/50 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div className="p-6 rounded-2xl bg-gradient-to-r from-royal-maroon/90 via-card-surface to-royal-maroon/90 border border-antique-gold/50 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div className="space-y-1">
                 <h4 className="font-display text-lg text-bright-gold tracking-wider uppercase">
                   LOOKING FOR A SPECIFIC BOOKING OR HAVE QUESTIONS?

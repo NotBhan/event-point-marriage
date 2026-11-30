@@ -350,12 +350,12 @@ export default function AboutContent() {
         className="relative z-20 w-full bg-deep-plum text-warm-cream pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 border-b border-antique-gold/25 overflow-hidden"
         aria-label="About Raas Utsav — Campaign Poster and Editorial Cultural Story"
       >
-        {/* Background Atmospheric Radial Glow */}
+        {/* Soft Champagne Radial Accent */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 85% 65% at 30% 40%, rgba(217, 37, 36, 0.12) 0%, rgba(26, 8, 18, 0.9) 60%, #12080D 100%)',
+              'radial-gradient(ellipse 85% 65% at 30% 40%, rgba(198, 167, 109, 0.14) 0%, rgba(242, 234, 224, 0.4) 60%, transparent 100%)',
           }}
           aria-hidden="true"
         />
@@ -380,14 +380,14 @@ export default function AboutContent() {
             <div className="lg:col-span-6 xl:col-span-6 flex justify-center w-full">
               <div
                 ref={posterFrameRef}
-                className="relative w-full max-w-[530px] aspect-[1086/1448] rounded-2xl overflow-hidden border-2 border-antique-gold/60 shadow-[0_24px_70px_rgba(0,0,0,0.92)] bg-[#14060E] select-none"
+                className="footer-burgundy relative w-full max-w-[530px] aspect-[1086/1448] rounded-2xl overflow-hidden border-2 border-antique-gold/60 shadow-xl bg-[#2B0C16] select-none"
               >
-                {/* Layer 0: Radial Background Atmosphere */}
+                {/* Layer 0: Deep Wine Radial Background */}
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background:
-                      'radial-gradient(circle at 50% 28%, rgba(85, 14, 44, 0.95) 0%, rgba(38, 8, 24, 0.98) 45%, #10050B 100%)',
+                      'radial-gradient(circle at 50% 28%, rgba(82, 19, 34, 0.95) 0%, rgba(43, 12, 22, 0.98) 55%, #240B14 100%)',
                   }}
                 />
 
@@ -618,11 +618,11 @@ export default function AboutContent() {
                   </div>
                   <div className="flex items-center justify-center gap-1.5 text-[7px] sm:text-[8.5px] font-bold text-warm-cream tracking-tight">
                     <Phone className="w-2.5 h-2.5 text-bright-gold shrink-0" aria-hidden="true" />
-                    <span>9931503960 | 8540006033 | 9430112440</span>
+                    <span>{eventData.business.phone}</span>
                   </div>
                   <div className="flex items-center justify-center gap-1.5 text-[6px] sm:text-[7.5px] text-warm-cream/70 mt-0.5">
                     <Mail className="w-2.5 h-2.5 text-bright-gold/80 shrink-0" aria-hidden="true" />
-                    <span>eventpoint42@gmail.com | eventpointranchi18@gmail.com</span>
+                    <span>{eventData.contact.enquiryEmail}</span>
                   </div>
                 </div>
               </div>
@@ -662,7 +662,7 @@ export default function AboutContent() {
                   { title: 'Mandap Craft', desc: 'Floral & carved mandaps', icon: Heart, color: 'text-vermilion' },
                   { title: 'Royal Catering', desc: 'Silver, Gold & Platinum', icon: Music, color: 'text-bright-gold' },
                   { title: 'Guest Hospitality', desc: 'Seamless coordination', icon: Users, color: 'text-amber-glow' },
-                  { title: 'Ranchi Studio', desc: 'Argora Chowk, Harmu Rd', icon: Landmark, color: 'text-bright-gold' },
+                  { title: 'Ranchi Studio', desc: 'Main Road, Ranchi', icon: Landmark, color: 'text-bright-gold' },
                 ].map((item) => {
                   const IconComp = item.icon;
                   return (
@@ -700,7 +700,7 @@ export default function AboutContent() {
                 <span className="text-antique-gold/40 hidden sm:inline">•</span>
                 <div className="flex items-center gap-1.5 truncate">
                   <MapPin className="w-3.5 h-3.5 text-bright-gold shrink-0" aria-hidden="true" />
-                  <span className="truncate">Argora Chowk, Ranchi</span>
+                  <span className="truncate">Main Road, Ranchi</span>
                 </div>
               </div>
 
@@ -708,11 +708,11 @@ export default function AboutContent() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Link
                   href="/booking"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-lg bg-gradient-to-r from-vermilion via-[#D92524] to-amber-glow text-warm-cream font-display text-sm tracking-wider uppercase border border-antique-gold/70 shadow-[0_4px_14px_rgba(217,37,36,0.35)] hover:shadow-[0_4px_20px_rgba(243,198,76,0.5)] transition-all font-bold"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase border border-antique-gold/70 shadow-sm transition-colors font-bold"
                 >
-                  <Ticket className="w-4 h-4 text-bright-gold" />
+                  <Ticket className="w-4 h-4 text-[#E5C98B]" />
                   <span>BOOK CONSULTATION</span>
-                  <ArrowRight className="w-4 h-4 text-bright-gold" />
+                  <ArrowRight className="w-4 h-4 text-[#E5C98B]" />
                 </Link>
 
                 <a
@@ -753,7 +753,7 @@ export default function AboutContent() {
             {/* Left Col (5 cols): Monumental Editorial Devotional Statement */}
             <div
               ref={storyQuoteRef}
-              className="lg:col-span-5 relative p-8 sm:p-10 rounded-2xl bg-[#17060F] border-2 border-antique-gold/50 shadow-2xl overflow-hidden"
+              className="footer-burgundy lg:col-span-5 relative p-8 sm:p-10 rounded-2xl bg-[#2B0C16] border-2 border-antique-gold/50 shadow-xl overflow-hidden"
             >
               <div className="absolute inset-2 rounded-xl border border-antique-gold/20 pointer-events-none" />
               <span className="absolute top-2.5 left-2.5 text-bright-gold text-[10px] pointer-events-none select-none">❖</span>
@@ -1138,11 +1138,11 @@ export default function AboutContent() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Link
               href="/booking"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-gradient-to-r from-vermilion via-[#D92524] to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:border-bright-gold transition-all font-bold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-sm transition-colors font-bold"
             >
-              <Ticket className="w-4 h-4 text-bright-gold" />
+              <Ticket className="w-4 h-4 text-[#E5C98B]" />
               <span>BOOK CONSULTATION</span>
-              <ArrowRight className="w-4 h-4 text-bright-gold" />
+              <ArrowRight className="w-4 h-4 text-[#E5C98B]" />
             </Link>
             <Link
               href="/services"
@@ -1156,8 +1156,8 @@ export default function AboutContent() {
             <span className="block text-bright-gold font-bold uppercase tracking-wider mb-1">
               FOR WEDDING CONSULTATIONS &amp; ENQUIRIES
             </span>
-            <span>📞 9931503960 | 8540006033 | 9430112440</span>
-            <span className="block text-[11px] text-warm-cream/60 mt-0.5">✉ eventpoint42@gmail.com</span>
+            <span>{eventData.business.phone}</span>
+            <span className="block text-[11px] text-warm-cream/60 mt-0.5">{eventData.contact.enquiryEmail}</span>
           </div>
         </div>
       </section>
