@@ -406,7 +406,7 @@ export default function OrganiserScanner() {
               id="scan-next-btn"
               type="button"
               onClick={handleScanNext}
-              className="w-full inline-flex items-center justify-center gap-3 py-5 rounded-2xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-2xl tracking-wider uppercase border-2 border-antique-gold/70 shadow-[0_4px_24px_rgba(217,37,36,0.45)]"
+              className="w-full inline-flex items-center justify-center gap-3 py-5 rounded-2xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-2xl tracking-wider uppercase border-2 border-antique-gold/70 shadow-sm"
             >
               <Camera className="w-7 h-7" />
               <span>Scan next booking</span>

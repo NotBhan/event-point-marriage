@@ -214,7 +214,7 @@ export default function ContactContent() {
                 <span>01 / OFFICIAL COORDINATION DESK</span>
               </div>
 
-              <h1 className="animate-hero-item font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight uppercase leading-[0.92] mb-6">
+              <h1 className="animate-hero-item font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#3B121D] font-bold tracking-tight uppercase leading-[0.92] mb-6">
                 LET&apos;S<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-warm-cream to-bright-gold">
                   TALK.
@@ -297,7 +297,7 @@ export default function ContactContent() {
             <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-2">
               DIRECT COMMUNICATION
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide uppercase">
               OFFICIAL COORDINATION DESK
             </h2>
             <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-antique-gold to-transparent mt-4 mb-3" />
@@ -572,7 +572,7 @@ export default function ContactContent() {
               <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-2">
                 TRANSPARENT BOOKING PROCESS
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide uppercase">
                 NEED HELP WITH YOUR BOOKING?
               </h2>
               <div className="h-0.5 max-w-xs mx-auto bg-gradient-to-r from-transparent via-antique-gold to-transparent mt-4 mb-4" />
@@ -647,7 +647,7 @@ export default function ContactContent() {
             <div className="relative z-10 text-center">
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150"
               >
                 <span>OPEN BOOKING DESK</span>
                 <span>→</span>
@@ -676,7 +676,7 @@ export default function ContactContent() {
                   <span>CUSTOM WEDDING CONSULTATIONS</span>
                 </div>
 
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase mb-4">
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-tight uppercase mb-4">
                   PLAN YOUR DREAM<br />
                   <span className="text-bright-gold">MARRIAGE WITH US.</span>
                 </h2>
@@ -701,7 +701,7 @@ export default function ContactContent() {
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <a
                   href={sponsorMailto}
-                  className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-sm tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150 text-center"
+                  className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150 text-center"
                 >
                   <span>EMAIL WEDDING ENQUIRY</span>
                   <span>→</span>
@@ -731,7 +731,7 @@ export default function ContactContent() {
             <span className="font-body text-xs text-bright-gold uppercase tracking-[0.12em] font-bold block mb-2">
               VISIT THE STUDIO
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide uppercase">
               WHERE TO<br />
               <span className="text-bright-gold">FIND US.</span>
             </h2>
@@ -829,7 +829,7 @@ export default function ContactContent() {
                 START PLANNING
               </span>
 
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase mb-4">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-tight uppercase mb-4">
                 READY TO PLAN YOUR WEDDING?
               </h2>
 
@@ -840,7 +840,7 @@ export default function ContactContent() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
                 <Link
                   href="/booking"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform duration-150"
                 >
                   <span>BOOK CONSULTATION</span>
                   <span>→</span>

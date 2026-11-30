@@ -154,7 +154,7 @@ export default function VenueFeature() {
               <span className="text-vermilion">♦</span>
               <span>06 / EVENT POINT RANCHI</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-black tracking-tight uppercase leading-[1.02]">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#3B121D] font-black tracking-tight uppercase leading-[1.02]">
               ROYAL SETTING. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">
                 RANCHI&apos;S FINEST.
@@ -185,14 +185,14 @@ export default function VenueFeature() {
             />
           </div>
 
-          {/* Saturated Ambient Gradient Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-t from-deep-plum via-deep-plum/30 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-royal-maroon/40 via-transparent to-transparent pointer-events-none" />
+          {/* Refined Deep Wine Photo Vignette */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#240B14]/95 via-[#240B14]/45 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#240B14]/55 via-transparent to-transparent pointer-events-none" />
 
           {/* Ornamental Inner Keyline & Corner Jewels */}
-          <div className="absolute inset-3 sm:inset-4 rounded-2xl border border-antique-gold/30 pointer-events-none" />
-          <span className="absolute top-5 left-5 text-bright-gold text-xs pointer-events-none select-none">♦</span>
-          <span className="absolute top-5 right-5 text-bright-gold text-xs pointer-events-none select-none">♦</span>
+          <div className="absolute inset-3 sm:inset-4 rounded-2xl border border-[#C6A76D]/35 pointer-events-none" />
+          <span className="absolute top-5 left-5 text-[#E5C98B] text-xs pointer-events-none select-none">♦</span>
+          <span className="absolute top-5 right-5 text-[#E5C98B] text-xs pointer-events-none select-none">♦</span>
 
           {/* Overlay Venue Typography & Action */}
           <div
@@ -200,23 +200,23 @@ export default function VenueFeature() {
             className="absolute bottom-0 inset-x-0 p-6 sm:p-10 lg:p-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 z-10"
           >
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-deep-plum border border-antique-gold/50 text-bright-gold text-xs font-body font-bold uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5 text-vermilion" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2B0C16]/90 border border-[#C6A76D]/50 text-[#E5C98B] text-xs font-body font-bold uppercase tracking-wider">
+                <MapPin className="w-3.5 h-3.5 text-[#E5C98B]" />
                 <span>RANCHI &amp; JHARKHAND VENUES</span>
               </div>
-              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-warm-cream tracking-tight uppercase leading-tight font-black drop-shadow-md">
+              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#FAF6F0] tracking-tight uppercase leading-tight font-bold drop-shadow-md">
                 BESPOKE WEDDING VENUES &amp; DECOR
               </h3>
-              <p className="font-body text-xs sm:text-sm text-warm-cream/80 max-w-xl">
+              <p className="font-body text-xs sm:text-sm text-[#EAE0D0] max-w-xl">
                 Full mandap, stage, lighting, furniture, and catering setups tailored to your chosen wedding venue.
               </p>
             </div>
 
             <Link
               href="/about#venue"
-              className="shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-deep-plum border border-bright-gold/60 text-bright-gold font-display text-xs tracking-wider uppercase hover:bg-royal-maroon hover:border-bright-gold hover:scale-[1.03] transition-[transform,border-color,background-color] duration-200 font-bold shadow-lg"
+              className="shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#FAF6F0] border border-[#C6A76D] text-[#521322] font-display text-xs tracking-wider uppercase hover:bg-[#F2EAE0] transition-colors duration-200 font-bold shadow-md"
             >
-              <span>VENUE & CONTACT INFO</span>
+              <span>VENUE &amp; CONTACT INFO</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

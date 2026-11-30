@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import JsonLd from "@/components/seo/JsonLd";
 import { eventData } from "@/data/eventData";
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-bebas-neue",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -93,8 +93,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bebasNeue.variable} ${manrope.variable}`}>
-      <body className="min-h-screen bg-deep-plum text-warm-cream font-body selection:bg-vermilion selection:text-warm-cream overflow-x-clip">
+    <html lang="en" className={`${cormorantGaramond.variable} ${manrope.variable}`}>
+      <body className="min-h-screen bg-deep-plum text-warm-cream font-body selection:bg-vermilion selection:text-[#FAF6F0] overflow-x-clip">
         <JsonLd />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

@@ -200,7 +200,7 @@ export default function FinalBookingCTA() {
           {/* Monumental Concluding Typography */}
           <h2
             ref={headlineRef}
-            className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight uppercase mb-6 leading-none break-words"
+            className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#3B121D] font-bold tracking-tight uppercase mb-6 leading-none break-words"
           >
             PLAN YOUR <span className="text-bright-gold drop-shadow-[0_2px_20px_rgba(243,198,76,0.4)]">WEDDING.</span>
           </h2>
@@ -219,7 +219,7 @@ export default function FinalBookingCTA() {
           >
             <Link
               href="/booking"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] hover:bg-right text-warm-cream font-display text-xl tracking-wider uppercase shadow-[0_4px_30px_rgba(217,37,36,0.55)] border-2 border-antique-gold/80 hover:scale-[1.03] transition-[transform,box-shadow,background-position] duration-200 font-bold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xl tracking-wider uppercase shadow-md border-2 border-antique-gold/80 hover:scale-[1.03] transition-[transform,box-shadow,background-position] duration-200 font-bold"
             >
               <Ticket className="w-5 h-5 text-bright-gold" />
               <span>BOOK CONSULTATION</span>

@@ -841,7 +841,7 @@ export default function BookingDesk({
           <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
           <span>MARRIAGE PLANNING BOOKING DESK</span>
         </div>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide uppercase">
           {deskStage === 'SUCCESS'
             ? 'MARRIAGE PLANNING BOOKING SAVED'
             : 'BOOK YOUR MARRIAGE PLANNING'}
@@ -877,7 +877,7 @@ export default function BookingDesk({
                 key={item.id}
                 className={`min-h-[42px] sm:min-h-[38px] flex items-center justify-center py-1.5 px-1 sm:px-2 rounded-lg text-center font-body text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-snug transition-all ${
                   item.active
-                    ? 'bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream shadow-md'
+                    ? 'bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] shadow-md'
                     : item.done
                     ? 'bg-royal-maroon/90 text-bright-gold border border-antique-gold/40'
                     : 'bg-deep-plum/60 text-warm-cream/40 border border-antique-gold/15'
@@ -992,7 +992,7 @@ export default function BookingDesk({
                               1 Pass Selected
                             </span>
                           </div>
-                          <h4 className="font-display text-2xl text-white uppercase tracking-wide">
+                          <h4 className="font-display text-2xl text-[#3B121D] uppercase tracking-wide">
                             {selectedPass.name}
                           </h4>
                           <p className="font-body text-xs text-warm-cream/75 mt-1 leading-relaxed">
@@ -1097,7 +1097,7 @@ export default function BookingDesk({
                       id="stage-1-next-btn"
                       type="button"
                       onClick={() => transitionToStep(2)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-lg tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer font-bold"
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer font-bold"
                     >
                       <span>CONTINUE TO ATTENDEE DETAILS</span>
                       <ArrowRight className="w-5 h-5 text-bright-gold" />
@@ -1246,7 +1246,7 @@ export default function BookingDesk({
                         <button
                           type="button"
                           onClick={() => transitionToStep(1)}
-                          className="text-[10px] text-bright-gold/90 hover:text-white underline cursor-pointer font-body uppercase tracking-wider font-bold"
+                          className="text-[10px] text-bright-gold/90 hover:text-[#3B121D] underline cursor-pointer font-body uppercase tracking-wider font-bold"
                         >
                           Change Tier
                         </button>
@@ -1263,7 +1263,7 @@ export default function BookingDesk({
                               {selectedPass.admitCount || 1} ADMIT
                             </span>
                           </div>
-                          <h4 className="font-display text-2xl text-white uppercase tracking-wide">
+                          <h4 className="font-display text-2xl text-[#3B121D] uppercase tracking-wide">
                             {selectedPass.name}
                           </h4>
                           <p className="font-body text-xs text-warm-cream/75 mt-1 leading-relaxed">
@@ -1368,7 +1368,7 @@ export default function BookingDesk({
                       <button
                         id="stage-2-submit-btn"
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-lg tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow] duration-200 cursor-pointer font-bold"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border border-antique-gold/70 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow] duration-200 cursor-pointer font-bold"
                       >
                         <span>REVIEW RESERVATION</span>
                         <ArrowRight className="w-5 h-5 text-bright-gold" />
@@ -1546,7 +1546,7 @@ export default function BookingDesk({
                         type="button"
                         onClick={handleSubmitBooking}
                         disabled={submissionStatus === 'SUBMITTING'}
-                        className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-xl tracking-wider uppercase border-2 border-antique-gold/80 shadow-[0_4px_24px_rgba(217,37,36,0.45)] flex items-center justify-center gap-3 transition-[transform,box-shadow] duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-bold"
+                        className="w-full py-4 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xl tracking-wider uppercase border-2 border-antique-gold/80 shadow-sm flex items-center justify-center gap-3 transition-[transform,box-shadow] duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-bold"
                       >
                         {submissionStatus === 'SUBMITTING' ? (
                           <>
@@ -1613,7 +1613,7 @@ export default function BookingDesk({
                               id="copy-booking-id-btn"
                               type="button"
                               onClick={() => handleCopyBookingId(submittedRecord.bookingId)}
-                              className="hover:text-white cursor-pointer ml-1"
+                              className="hover:text-[#3B121D] cursor-pointer ml-1"
                               title="Copy Booking ID"
                             >
                               {copiedBookingId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1804,7 +1804,7 @@ export default function BookingDesk({
                         id="start-new-reservation-btn"
                         type="button"
                         onClick={handleStartNewReservation}
-                        className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-lg tracking-wider uppercase border border-antique-gold/70 cursor-pointer font-bold"
+                        className="w-full py-4 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border border-antique-gold/70 cursor-pointer font-bold"
                       >
                         <span>START A NEW RESERVATION</span>
                       </button>
@@ -1950,7 +1950,7 @@ export default function BookingDesk({
                           const target = submittedRecord?.bookingId || initialBookingId;
                           if (target) pollBookingConfirmation(target, 5);
                         }}
-                        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/80 shadow-lg flex items-center justify-center gap-2 cursor-pointer font-bold hover:scale-[1.01] active:scale-[0.99]"
+                        className="w-full py-3.5 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/80 shadow-lg flex items-center justify-center gap-2 cursor-pointer font-bold hover:scale-[1.01] active:scale-[0.99]"
                       >
                         <RefreshCw className="w-4 h-4 text-bright-gold" />
                         <span>CHECK CONFIRMATION STATUS</span>

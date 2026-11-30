@@ -105,7 +105,7 @@ export default function NotFound() {
               <div className="absolute -bottom-2 sm:-bottom-4 left-1/2 -translate-x-1/2 w-32 sm:w-48 h-1 bg-gradient-to-r from-transparent via-bright-gold to-transparent" />
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl md:text-6xl text-white font-bold tracking-wide uppercase mt-4 drop-shadow-md">
+            <h1 className="font-display text-3xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase mt-4 drop-shadow-md">
               PAGE NOT FOUND
             </h1>
 
@@ -126,7 +126,7 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base sm:text-lg tracking-wider uppercase border border-antique-gold/70 shadow-[0_4px_20px_rgba(217,37,36,0.4)] transition-[transform,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] font-bold"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base sm:text-lg tracking-wider uppercase border border-antique-gold/70 shadow-sm transition-[transform,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] font-bold"
             >
               <Home className="w-5 h-5 text-warm-cream" />
               <span>RETURN TO HOME</span>
@@ -134,7 +134,7 @@ export default function NotFound() {
 
             <Link
               href="/booking"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-royal-maroon/90 border-2 border-bright-gold/70 text-bright-gold font-display text-base sm:text-lg tracking-wider uppercase transition-[transform,background-color,border-color] duration-200 hover:bg-royal-maroon hover:border-bright-gold hover:text-white active:scale-[0.98] font-bold shadow-lg"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-royal-maroon/90 border-2 border-bright-gold/70 text-bright-gold font-display text-base sm:text-lg tracking-wider uppercase transition-[transform,background-color,border-color] duration-200 hover:bg-royal-maroon hover:border-bright-gold hover:text-[#3B121D] active:scale-[0.98] font-bold shadow-lg"
             >
               <Ticket className="w-5 h-5 text-bright-gold" />
               <span>PLAN YOUR EVENT</span>
@@ -161,7 +161,7 @@ export default function NotFound() {
             <div className="flex items-center justify-between border-b border-antique-gold/25 pb-3 mb-6">
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-bright-gold" />
-                <h2 className="font-display text-xl sm:text-2xl text-white tracking-wider uppercase">
+                <h2 className="font-display text-xl sm:text-2xl text-[#3B121D] tracking-wider uppercase">
                   EXPLORE EVENT POINT RANCHI
                 </h2>
               </div>

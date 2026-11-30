@@ -142,7 +142,7 @@ export default function FaqPage() {
         <div className="mt-10 text-center">
           <Link
             href="/booking"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg"
           >
             <span>BOOK CONSULTATION</span>
             <ArrowRight className="w-4 h-4" />

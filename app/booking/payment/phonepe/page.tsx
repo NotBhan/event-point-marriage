@@ -160,7 +160,7 @@ function PhonePePaymentReturnContent() {
           <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={`/booking?bookingId=${result.booking?.publicId || ''}&status=success`}
-              className="py-3.5 px-6 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-lg tracking-wider uppercase border-2 border-antique-gold/80 flex items-center justify-center gap-2 font-bold shadow-lg"
+              className="py-3.5 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border-2 border-antique-gold/80 flex items-center justify-center gap-2 font-bold shadow-lg"
             >
               <Ticket className="w-5 h-5 text-bright-gold" />
               <span>VIEW OFFICIAL RECEIPT &amp; PASS</span>
@@ -201,7 +201,7 @@ function PhonePePaymentReturnContent() {
                   ? `/booking?bookingId=${result.booking.publicId}`
                   : '/booking'
               }
-              className="py-3 px-6 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-sm tracking-wider uppercase border border-antique-gold/70 flex items-center justify-center gap-2 font-bold"
+              className="py-3 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase border border-antique-gold/70 flex items-center justify-center gap-2 font-bold"
             >
               <span>RETRY PAYMENT</span>
               <ArrowRight className="w-4 h-4" />
@@ -229,7 +229,7 @@ function PhonePePaymentReturnContent() {
           <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={handleRecheck}
-              className="py-3.5 px-6 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase border-2 border-antique-gold/80 flex items-center justify-center gap-2 font-bold cursor-pointer"
+              className="py-3.5 px-6 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border-2 border-antique-gold/80 flex items-center justify-center gap-2 font-bold cursor-pointer"
             >
               <RefreshCw className="w-5 h-5" />
               <span>CHECK PAYMENT STATUS AGAIN</span>

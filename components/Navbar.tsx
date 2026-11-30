@@ -75,10 +75,10 @@ export default function Navbar() {
   return (
     <header
       id="main-masthead"
-      className={`fixed top-0 left-0 right-0 z-50 w-full bg-[#12080D] transition-[border-color,box-shadow] duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full bg-[#2B0C16]/95 backdrop-blur-md transition-[border-color,box-shadow] duration-200 ${
         isScrolled
-          ? 'border-b border-antique-gold/45 shadow-[0_6px_28px_rgba(0,0,0,0.85)]'
-          : 'border-b border-antique-gold/25 shadow-[0_2px_12px_rgba(0,0,0,0.5)]'
+          ? 'border-b border-antique-gold/45 shadow-[0_6px_24px_rgba(43,12,22,0.28)]'
+          : 'border-b border-antique-gold/25 shadow-[0_2px_10px_rgba(43,12,22,0.16)]'
       }`}
     >
       <nav
@@ -123,17 +123,17 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`relative py-1.5 px-1.5 lg:px-2 transition-colors flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold rounded-sm ${
+                  className={`relative py-1.5 px-1.5 lg:px-2 transition-colors flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9C28E] rounded-sm ${
                     active
-                      ? 'text-bright-gold font-bold'
-                      : 'text-warm-cream/80 hover:text-bright-gold'
+                      ? 'text-[#E5C98B] font-bold'
+                      : 'text-[#FAF6F0]/85 hover:text-[#E5C98B]'
                   }`}
                   aria-current={active ? 'page' : undefined}
                 >
                   <span>{link.label}</span>
                   {active && (
                     <span
-                      className="absolute -bottom-0.5 left-1.5 right-1.5 lg:left-2 lg:right-2 h-[2px] bg-gradient-to-r from-transparent via-bright-gold to-transparent rounded-full"
+                      className="absolute -bottom-0.5 left-1.5 right-1.5 lg:left-2 lg:right-2 h-[2px] bg-gradient-to-r from-transparent via-[#D9C28E] to-transparent rounded-full"
                       aria-hidden="true"
                     />
                   )}
@@ -151,11 +151,11 @@ export default function Navbar() {
             href="/find-pass"
             id="navbar-find-pass-cta"
             onClick={() => handleNavClick('/find-pass')}
-            className="group inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-1.5 lg:px-4 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md border border-antique-gold/70 bg-royal-maroon/40 text-bright-gold font-display text-xs lg:text-sm tracking-wider uppercase transition-colors duration-300 hover:border-bright-gold hover:bg-royal-maroon/70 hover:text-warm-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold cursor-pointer"
+            className="group inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-1.5 lg:px-4 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md border border-antique-gold/60 bg-[#3B1320]/70 text-[#E5C98B] font-display text-xs lg:text-sm tracking-wider uppercase transition-colors duration-300 hover:border-[#E5C98B] hover:bg-[#4A1828] hover:text-[#FAF6F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer"
             aria-label="Find your existing booking"
           >
             <Search
-              className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 transition-colors group-hover:text-warm-cream"
+              className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 transition-colors group-hover:text-[#FAF6F0]"
               aria-hidden="true"
             />
             <span className="font-bold whitespace-nowrap hidden lg:inline">Find Booking</span>
@@ -166,10 +166,10 @@ export default function Navbar() {
             href="/booking"
             id="navbar-booking-cta"
             onClick={() => handleNavClick('/booking')}
-            className="group relative inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-1.5 lg:px-5 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] text-warm-cream font-display text-xs lg:text-base tracking-wider uppercase border border-antique-gold/80 shadow-[0_2px_14px_rgba(217,37,36,0.4)] transition-[border-color,box-shadow,background-position,color] duration-300 hover:border-bright-gold hover:shadow-[0_4px_20px_rgba(255,148,41,0.55)] hover:bg-right focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold cursor-pointer"
+            className="group relative inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-1.5 lg:px-5 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xs lg:text-base tracking-wider uppercase border border-antique-gold/75 shadow-sm transition-colors duration-300 hover:border-[#E5C98B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer"
             aria-label="Plan your wedding event with Event Point Ranchi"
           >
-            <Ticket className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-bright-gold transition-colors group-hover:text-warm-cream shrink-0" aria-hidden="true" />
+            <Ticket className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#E5C98B] transition-colors group-hover:text-[#FAF6F0] shrink-0" aria-hidden="true" />
             <span className="font-bold whitespace-nowrap">{eventData.ctas.primary}</span>
           </Link>
         </div>
@@ -181,23 +181,23 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-warm-cream hover:text-bright-gold hover:bg-royal-maroon/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold cursor-pointer transition-colors"
+            className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#FAF6F0] hover:text-[#E5C98B] hover:bg-[#3B1320] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer transition-colors"
             aria-expanded={isOpen}
             aria-controls="mobile-navbar-drawer"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            {isOpen ? <X className="w-6 h-6 text-bright-gold" /> : <Menu className="w-6 h-6 text-bright-gold" />}
+            {isOpen ? <X className="w-6 h-6 text-[#E5C98B]" /> : <Menu className="w-6 h-6 text-[#E5C98B]" />}
           </button>
         </div>
       </nav>
 
       {/* ================================================================ */}
-      {/* Mobile Drawer Menu (Solid Deep Plum, zero blur, fully accessible) */}
+      {/* Mobile Drawer Menu (Solid Deep Wine, accessible)                 */}
       {/* ================================================================ */}
       {isOpen && (
         <div
           id="mobile-navbar-drawer"
-          className="md:hidden bg-[#12080D] border-b-2 border-antique-gold/40 px-6 py-6 flex flex-col gap-2 text-center shadow-2xl animate-in fade-in duration-150"
+          className="md:hidden bg-[#2B0C16] border-b-2 border-antique-gold/40 px-6 py-6 flex flex-col gap-2 text-center shadow-2xl animate-in fade-in duration-150"
         >
           {/* Authoritative Event Point Brand Header */}
           <div className="flex items-center justify-center mb-3 pb-3 border-b border-antique-gold/20">
@@ -223,13 +223,13 @@ export default function Navbar() {
                   handleNavClick(link.href);
                 }}
                 className={`font-display text-xl tracking-wide py-3 min-h-[44px] flex items-center justify-center gap-2 border-b border-antique-gold/15 transition-colors ${
-                  active ? 'text-bright-gold font-bold bg-royal-maroon/30' : 'text-warm-cream hover:text-bright-gold'
+                  active ? 'text-[#E5C98B] font-bold bg-[#3B1320]/60' : 'text-[#FAF6F0] hover:text-[#E5C98B]'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
-                {active && <span className="text-bright-gold text-xs">♦</span>}
+                {active && <span className="text-[#E5C98B] text-xs">♦</span>}
                 <span>{link.label}</span>
-                {active && <span className="text-bright-gold text-xs">♦</span>}
+                {active && <span className="text-[#E5C98B] text-xs">♦</span>}
               </Link>
             );
           })}
@@ -240,7 +240,7 @@ export default function Navbar() {
               setIsOpen(false);
               handleNavClick('/find-pass');
             }}
-            className="mt-3 w-full py-3.5 min-h-[48px] rounded-md border border-antique-gold/70 bg-royal-maroon/40 text-bright-gold font-display text-base tracking-wider uppercase flex items-center justify-center gap-2 font-bold cursor-pointer hover:bg-royal-maroon/70 hover:text-warm-cream transition-colors"
+            className="mt-3 w-full py-3.5 min-h-[48px] rounded-md border border-antique-gold/60 bg-[#3B1320]/70 text-[#E5C98B] font-display text-base tracking-wider uppercase flex items-center justify-center gap-2 font-bold cursor-pointer hover:bg-[#4A1828] hover:text-[#FAF6F0] transition-colors"
             aria-label="Find your existing booking"
           >
             <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -253,9 +253,9 @@ export default function Navbar() {
               setIsOpen(false);
               handleNavClick('/booking');
             }}
-            className="mt-2 w-full py-3.5 min-h-[48px] rounded-md bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/80 shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer"
+            className="mt-2 w-full py-3.5 min-h-[48px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/75 shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer transition-colors"
           >
-            <Ticket className="w-5 h-5 text-bright-gold shrink-0" />
+            <Ticket className="w-5 h-5 text-[#E5C98B] shrink-0" />
             <span>{eventData.ctas.primary}</span>
           </Link>
         </div>

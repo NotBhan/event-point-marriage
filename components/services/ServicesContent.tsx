@@ -235,7 +235,7 @@ export default function ServicesContent() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight leading-[0.92] uppercase mb-6">
+              <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#3B121D] font-bold tracking-tight leading-[0.92] uppercase mb-6">
                 COMPLETE <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-amber-glow to-vermilion">
                   WEDDING SETUP.
@@ -289,7 +289,7 @@ export default function ServicesContent() {
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <a
                   href="#experience-dimensions"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow hover:from-amber-glow hover:to-vermilion text-warm-cream font-display text-lg tracking-wider uppercase border-2 border-antique-gold/80 shadow-[0_4px_24px_rgba(217,37,36,0.45)] transition-all duration-200 font-bold hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border-2 border-antique-gold/80 shadow-sm transition-all duration-200 font-bold hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span>EXPLORE SERVICES</span>
                   <ChevronDown className="w-4 h-4 text-bright-gold" />
@@ -377,7 +377,7 @@ export default function ServicesContent() {
               <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
               <span>SIX SIGNATURE DIMENSIONS</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-wide uppercase leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase leading-tight">
               WEDDING PLANNING SERVICES
             </h2>
             <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-xl mx-auto mt-3 leading-relaxed">
@@ -597,7 +597,7 @@ export default function ServicesContent() {
               <div className="shrink-0 flex items-center gap-3">
                 <a
                   href="#passes"
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/60 font-bold shadow-md hover:scale-105 transition-transform"
+                  className="px-6 py-3 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/60 font-bold shadow-md hover:scale-105 transition-transform"
                 >
                   CHOOSE YOUR PASS
                 </a>
@@ -619,7 +619,7 @@ export default function ServicesContent() {
             THE ESSENCE OF EVENT POINT RANCHI
           </span>
 
-          <h2 className="font-display text-3xl sm:text-4xl text-white font-bold uppercase tracking-widest mb-10">
+          <h2 className="font-display text-3xl sm:text-4xl text-[#3B121D] font-bold uppercase tracking-widest mb-10">
             COMPLETE WEDDING SETUP
           </h2>
 
@@ -672,7 +672,7 @@ export default function ServicesContent() {
               <Ticket className="w-3.5 h-3.5 text-vermilion" />
               <span>OFFICIAL TICKET CATALOGUE</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-wide uppercase leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase leading-tight">
               CHOOSE YOUR PASS.
             </h2>
             <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-xl mx-auto mt-3 leading-relaxed">
@@ -702,7 +702,7 @@ export default function ServicesContent() {
 
                 {/* Badge if present */}
                 {pass.badge && (
-                  <div className="absolute top-4 right-4 bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-antique-gold/60 shadow-md">
+                  <div className="absolute top-4 right-4 bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-antique-gold/60 shadow-md">
                     {pass.badge}
                   </div>
                 )}
@@ -760,7 +760,7 @@ export default function ServicesContent() {
                 <div className="pt-4 border-t border-antique-gold/20">
                   <Link
                     href={`/booking?pass=${pass.id}`}
-                    className="w-full py-3.5 px-4 rounded-xl bg-royal-maroon hover:bg-gradient-to-r hover:from-vermilion hover:to-amber-glow text-warm-cream hover:text-warm-cream border border-antique-gold/50 hover:border-bright-gold font-display text-base tracking-wider uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-md group-hover:scale-[1.02]"
+                    className="w-full py-3.5 px-4 rounded-xl bg-royal-maroon hover:bg-[#6B1D2F] text-warm-cream hover:text-[#FAF6F0] border border-antique-gold/50 hover:border-bright-gold font-display text-base tracking-wider uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-md group-hover:scale-[1.02]"
                   >
                     <span>BOOK THIS PACKAGE</span>
                     <ArrowRight className="w-4 h-4 text-bright-gold group-hover:translate-x-1 transition-transform" />
@@ -789,7 +789,7 @@ export default function ServicesContent() {
               <span>MARRIAGE PLANNING CONSULTATION</span>
             </div>
 
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-wide uppercase mb-6 leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase mb-6 leading-tight">
               READY TO PLAN YOUR WEDDING?
             </h2>
 
@@ -800,7 +800,7 @@ export default function ServicesContent() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/booking"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow hover:from-amber-glow hover:to-vermilion text-warm-cream font-display text-xl tracking-wider uppercase border-2 border-antique-gold/80 shadow-[0_4px_28px_rgba(217,37,36,0.5)] font-bold transition-all hover:scale-[1.02]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xl tracking-wider uppercase border-2 border-antique-gold/80 shadow-sm font-bold transition-all hover:scale-[1.02]"
               >
                 <span>BOOK CONSULTATION</span>
                 <ArrowRight className="w-5 h-5 text-bright-gold" />
@@ -853,7 +853,7 @@ export default function ServicesContent() {
             <div className="shrink-0 flex items-center gap-3">
               <Link
                 href="/booking"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/60 shadow-md hover:scale-105 transition-transform"
+                className="px-6 py-3 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/60 shadow-md hover:scale-105 transition-transform"
               >
                 RESERVE NOW
               </Link>

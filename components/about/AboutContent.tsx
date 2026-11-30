@@ -642,7 +642,7 @@ export default function AboutContent() {
               </div>
 
               {/* Primary Semantic H1 */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-4xl xl:text-5xl text-white tracking-tight uppercase leading-[1.08] mb-3.5 font-black">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-4xl xl:text-5xl text-[#3B121D] tracking-tight uppercase leading-[1.08] mb-3.5 font-black">
                 WHERE HERITAGE <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold drop-shadow-[0_2px_14px_rgba(243,198,76,0.35)]">
                   MEETS HIGH-ENERGY
@@ -743,7 +743,7 @@ export default function AboutContent() {
               <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
               <span>02 / THE CULTURAL FOUNDATION</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide uppercase leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide uppercase leading-tight">
               THE ART OF BESPOKE WEDDING PLANNING
             </h2>
           </div>
@@ -865,7 +865,7 @@ export default function AboutContent() {
               <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
               <span>03 / OUR PLANNING PILLARS</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide mb-3 uppercase">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide mb-3 uppercase">
               PILLARS OF OUR PLANNING
             </h2>
             <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-xl mx-auto leading-relaxed font-light">
@@ -1023,7 +1023,7 @@ export default function AboutContent() {
                 <span className="text-vermilion">♦</span>
                 <span>04 / PLANNING STUDIO</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-tight uppercase leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-tight uppercase leading-tight">
                 VISIT US ON <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold">
                   MAIN ROAD, RANCHI
@@ -1123,7 +1123,7 @@ export default function AboutContent() {
             <span>05 / YOUR INVITATION</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-bold tracking-wide mb-4 leading-tight uppercase">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-[#3B121D] font-bold tracking-wide mb-4 leading-tight uppercase">
             PLAN YOUR WEDDING SETUP
           </h2>
 

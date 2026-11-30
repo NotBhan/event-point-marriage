@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dominant Foundation Tokens (Derived from Client Poster & Hoarding) */
-  --color-deep-plum: #12080D;
-  --color-royal-maroon: #220D1A;
-  --color-card-surface: #1C0D18;
-  --color-royal-purple: #220D1A;
+  /* Wedding Planner & Décor Palette (Ivory, Deep Wine, Antique Champagne Gold, Muted Sage) */
+  --color-deep-plum: #FAF6F0;
+  --color-royal-maroon: #F2EAE0;
+  --color-card-surface: #FFFFFF;
+  --color-royal-purple: #F2EAE0;
 
-  /* Primary Accents (Royal Gold, Festive Vermilion, Diya Amber) */
-  --color-antique-gold: #D4AF37;
-  --color-ochre-gold: #D4AF37;
-  --color-bright-gold: #F3C64C;
-  --color-vermilion: #D92524;
-  --color-festival-red: #B50D00;
-  --color-amber-glow: #FF9429;
-  --color-festival-pink: #D92524;
+  /* Accents (Antique Champagne Gold, Deep Wine / Burgundy, Muted Sage) */
+  --color-antique-gold: #C6A76D;
+  --color-ochre-gold: #C6A76D;
+  --color-bright-gold: #8B6930;
+  --color-vermilion: #6B1D2F;
+  --color-festival-red: #521322;
+  --color-amber-glow: #852840;
+  --color-festival-pink: #6D7F6B;
+  --color-sage: #6D7F6B;
+  --color-sage-soft: #E9EFE7;
 
-  /* Typography & High-Contrast Readability */
-  --color-warm-cream: #FFF8EB;
-  --color-muted-cream: #D6C8B4;
+  /* Typography & High-Contrast Readability on Ivory */
+  --color-warm-cream: #2B2220;
+  --color-muted-cream: #685D57;
 
-  /* Typography Fonts */
-  --font-display: var(--font-bebas-neue), sans-serif;
+  /* Typography Fonts: Elegant Serif Display + Clean Sans-Serif Body */
+  --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-manrope), sans-serif;
 
   /* Authoritative Client CDR Font Table Tokens (from fontTable.dat) */
@@ -50,11 +52,11 @@
 }
 
 :root {
-  --background: #12080D;
-  --foreground: #FFF8EB;
+  --background: #FAF6F0;
+  --foreground: #2B2220;
 }
 
-/* Normalize cramped condensed-display headings to a consistent character gap */
+/* Normalize display headings for refined serif proportions */
 h1.tracking-tighter,
 h2.tracking-tighter,
 h3.tracking-tighter,
@@ -67,20 +69,20 @@ h3.tracking-tight,
 h4.tracking-tight,
 h5.tracking-tight,
 h6.tracking-tight {
-  letter-spacing: 0.025em;
+  letter-spacing: -0.01em;
 }
 
 /* Base Body Styles */
 html {
-  background-color: #12080D;
-  color: #FFF8EB;
+  background-color: #FAF6F0;
+  color: #2B2220;
   font-family: var(--font-body), sans-serif;
   overflow-x: clip;
 }
 
 body {
-  background-color: #12080D;
-  color: #FFF8EB;
+  background-color: #FAF6F0;
+  color: #2B2220;
   font-family: var(--font-body), sans-serif;
   overflow-x: clip;
   margin: 0;
@@ -91,8 +93,20 @@ body {
 
 /* Selection Color */
 ::selection {
-  background-color: #D92524;
-  color: #FFF8EB;
+  background-color: #6B1D2F;
+  color: #FAF6F0;
+}
+
+/* Dark Burgundy Scope for Footer */
+.footer-burgundy {
+  --color-deep-plum: #2B0C16;
+  --color-royal-maroon: #3B1320;
+  --color-card-surface: #36101C;
+  --color-warm-cream: #FAF6F0;
+  --color-muted-cream: #D6C8B4;
+  --color-bright-gold: #E5C98B;
+  --color-antique-gold: #C6A76D;
+  --color-vermilion: #C6A76D;
 }
 
 /* Lenis Recommended CSS */
@@ -116,23 +130,23 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* Custom Festival Scrollbar */
+/* Custom Wedding Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #12080D;
+  background: #FAF6F0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #220D1A;
+  background: #D8CBB8;
   border-radius: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(198, 167, 109, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: #6B1D2F;
 }
 
 /* Zero-Flash Initial CSS State for Hero Stage */

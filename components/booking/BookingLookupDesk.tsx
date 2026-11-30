@@ -283,7 +283,7 @@ export default function BookingLookupDesk({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow hover:from-amber-glow hover:to-vermilion text-warm-cream font-display text-base tracking-wider uppercase shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -492,7 +492,7 @@ export default function BookingLookupDesk({
                       <button
                         type="button"
                         onClick={() => setSelectedPaymentBooking(b)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream text-xs font-display uppercase font-bold tracking-wider hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer shadow-md"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] text-xs font-display uppercase font-bold tracking-wider hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer shadow-md"
                       >
                         <CreditCard className="w-3.5 h-3.5 text-bright-gold" />
                         <span>COMPLETE PAYMENT</span>

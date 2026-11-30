@@ -20,7 +20,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="relative z-30 w-full bg-deep-plum text-warm-cream border-t-2 border-antique-gold/30 overflow-hidden">
+    <footer className="footer-burgundy relative z-30 w-full bg-deep-plum text-warm-cream border-t-2 border-antique-gold/30 overflow-hidden">
       {/* Ambient Radial Golden & Maroon Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(197,160,89,0.15),rgba(255,255,255,0))] pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-royal-maroon/40 rounded-full blur-3xl pointer-events-none -mr-32 -mt-32" />
@@ -52,9 +52,9 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               href="/booking"
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-bright-gold text-deep-plum font-display text-sm font-bold tracking-wider uppercase border border-bright-gold shadow-lg shadow-vermilion/20 hover:scale-105 active:scale-95 transition-all duration-200"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#521322] font-display text-sm font-bold tracking-wider uppercase border border-antique-gold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <Ticket className="w-4 h-4 text-deep-plum" />
+              <Ticket className="w-4 h-4 text-[#6B1D2F]" />
               <span>{eventData.ctas.primary}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>

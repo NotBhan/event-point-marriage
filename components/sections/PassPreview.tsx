@@ -133,7 +133,7 @@ export default function PassPreview() {
               <span className="text-vermilion">♦</span>
               <span>05 / ROYAL FEASTS &amp; CATERING PACKAGES</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-black tracking-tight uppercase leading-[1.05]">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-black tracking-tight uppercase leading-[1.05]">
               CURATED WEDDING <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-bright-gold via-antique-gold to-bright-gold drop-shadow-[0_2px_18px_rgba(243,198,76,0.35)]">
                 CATERING PACKAGES.
@@ -226,7 +226,7 @@ export default function PassPreview() {
                     href={`/booking?pass=${pass.id}`}
                     className={`w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 font-display text-xs tracking-wider uppercase font-bold transition-[transform,border-color,background-color] duration-200 ${
                       isPopular
-                        ? 'bg-gradient-to-r from-vermilion to-amber-glow text-deep-plum font-black shadow-md hover:scale-[1.03]'
+                        ? 'bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-black shadow-md hover:scale-[1.03]'
                         : 'bg-deep-plum/90 border border-antique-gold/50 text-bright-gold hover:bg-royal-maroon hover:border-bright-gold'
                     }`}
                   >
@@ -260,7 +260,7 @@ export default function PassPreview() {
 
           <Link
             href="/booking"
-            className="shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-bright-gold text-deep-plum font-display text-sm tracking-wider uppercase shadow-[0_4px_20px_rgba(217,37,36,0.35)] hover:shadow-[0_6px_28px_rgba(243,198,76,0.5)] hover:scale-[1.03] transition-[transform,box-shadow] duration-200 font-black"
+            className="shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase shadow-sm hover:shadow-[0_6px_28px_rgba(243,198,76,0.5)] hover:scale-[1.03] transition-[transform,box-shadow] duration-200 font-black"
           >
             <Ticket className="w-4 h-4 text-deep-plum" />
             <span>BOOK CONSULTATION</span>

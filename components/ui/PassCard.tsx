@@ -37,7 +37,7 @@ export default function PassCard({ pass }: PassCardProps) {
             <Ticket className="w-5 h-5 text-bright-gold" />
           </div>
           {pass.badge && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-body text-[11px] font-bold tracking-widest uppercase shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-body text-[11px] font-bold tracking-widest uppercase shadow-sm">
               <span className="text-bright-gold text-[10px]" aria-hidden="true">✦</span>
               <span>{pass.badge}</span>
             </span>
@@ -95,7 +95,7 @@ export default function PassCard({ pass }: PassCardProps) {
       <div className="pt-4 border-t border-antique-gold/20">
         <Link
           href={`/booking?pass=${pass.id}`}
-          className="w-full py-3 px-5 rounded-lg bg-gradient-to-r from-vermilion via-amber-glow to-vermilion bg-[length:200%_auto] hover:bg-right text-warm-cream font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow,background-position] duration-200 text-center flex items-center justify-center gap-2 font-bold"
+          className="w-full py-3 px-5 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-[transform,box-shadow,background-position] duration-200 text-center flex items-center justify-center gap-2 font-bold"
         >
           <span>BOOK THIS PACKAGE</span>
           <span className="text-bright-gold">→</span>

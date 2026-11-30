@@ -46,7 +46,7 @@ export default async function OrganiserDashboardPage() {
       <section className="grid sm:grid-cols-2 gap-4">
         <Link
           href="/organiser/scan"
-          className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream border border-antique-gold/70"
+          className="flex items-center gap-4 p-5 rounded-2xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] border border-antique-gold/70"
         >
           <QrCode className="w-8 h-8" />
           <div>

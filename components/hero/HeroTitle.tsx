@@ -21,80 +21,59 @@ export default function HeroTitle() {
         {eventData.eventName} {eventData.year} — {eventData.edition}
       </h1>
 
-      {/* 2. Eyebrow: EVENT POINT PRESENTS (small, restrained above the title) */}
-      <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2 sm:mb-2.5 max-w-full">
-        <div className="h-[1px] w-6 sm:w-10 md:w-14 bg-gradient-to-r from-transparent via-antique-gold/80 to-antique-gold/80" />
-        <span className="text-antique-gold text-[9px] sm:text-[11px]">✦</span>
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-0.5 rounded-full bg-deep-plum/95 border border-antique-gold/60 shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
-          <span className="text-vermilion text-[8px] sm:text-[9px]">♦</span>
-          <span className="font-avenir text-[9px] sm:text-xs tracking-[0.12em] text-warm-cream uppercase font-semibold">
-            {eventData.organizer.name} PRESENTS
+      {/* 2. Eyebrow */}
+      <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3 max-w-full">
+        <div className="h-[1px] w-6 sm:w-10 md:w-14 bg-gradient-to-r from-transparent to-[#C6A76D]/80" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#2B0C16]/85 border border-[#C6A76D]/55">
+          <span className="font-body text-[10px] sm:text-xs tracking-[0.16em] text-[#E5C98B] uppercase font-semibold">
+            {eventData.organizer.name}
           </span>
-          <span className="text-vermilion text-[8px] sm:text-[9px]">♦</span>
         </div>
-        <span className="text-antique-gold text-[9px] sm:text-[11px]">✦</span>
-        <div className="h-[1px] w-6 sm:w-10 md:w-14 bg-gradient-to-l from-transparent via-antique-gold/80 to-antique-gold/80" />
+        <div className="h-[1px] w-6 sm:w-10 md:w-14 bg-gradient-to-l from-transparent to-[#C6A76D]/80" />
       </div>
 
-      {/* 3. Primary Monumental Title: "RAAS UTSAV 2026"
-          Dominant visual anchor, foreground layer resting over the Central Typographic Safe Zone. */}
-      <div className="relative my-1 sm:my-1.5 max-w-full">
-        {/* Central Typographic Safe Zone:
-            Subtle static deep-plum atmospheric radial lighting underlay (no backdrop-filter, no blur).
-            Dampens background Durga/mandala contrast directly behind text glyphs. */}
+      {/* 3. Primary Serif Headline */}
+      <div className="relative my-1.5 sm:my-2 max-w-full">
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[130%] max-w-[960px] h-[170%] max-h-[360px] pointer-events-none -z-10 rounded-full"
+          className="flex flex-wrap items-baseline justify-center gap-x-2 leading-[1.06] tracking-tight font-display select-none opacity-100"
           style={{
-            background:
-              'radial-gradient(ellipse 75% 60% at 50% 50%, rgba(18, 8, 13, 0.68) 0%, rgba(18, 8, 13, 0.45) 45%, rgba(18, 8, 13, 0) 80%)',
-          }}
-          aria-hidden="true"
-        />
-
-        <div
-          className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-4 leading-[0.94] tracking-[0.03em] sm:tracking-[0.05em] uppercase font-display select-none opacity-100"
-          style={{
-            filter: 'drop-shadow(0 3px 12px rgba(0,0,0,0.95))',
+            filter: 'drop-shadow(0 2px 14px rgba(0,0,0,0.65))',
           }}
         >
-          <span className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] xl:text-[5.2rem] font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#FFF6CC] via-[#FADB5F] to-[#E5A823]">
+          <span className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] font-semibold text-[#FAF6F0]">
             Create the Wedding Setup You&apos;ve Always Imagined.
           </span>
         </div>
       </div>
 
       {/* 4. Subtitle */}
-      <div className="flex flex-col items-center mt-2 sm:mt-2.5 mb-1.5 sm:mb-2">
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          <span className="text-bright-gold text-[10px] sm:text-xs">✦</span>
-          <h2 className="font-antiqua text-sm sm:text-lg md:text-xl text-bright-gold tracking-[0.04em] leading-snug font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] max-w-2xl">
-            {eventData.heroSupportingText}
-          </h2>
-          <span className="text-bright-gold text-[10px] sm:text-xs">✦</span>
-        </div>
+      <div className="flex flex-col items-center mt-2.5 sm:mt-3 mb-2">
+        <h2 className="font-body text-sm sm:text-base md:text-lg text-[#EAE0D0] tracking-wide leading-relaxed font-normal max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+          {eventData.heroSupportingText}
+        </h2>
       </div>
 
-      {/* 5. Campaign Motto */}
-      <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 text-[10px] sm:text-xs md:text-sm text-warm-cream font-bangle tracking-[0.1em] uppercase font-semibold mb-3 sm:mb-4 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+      {/* 5. Service Pillars */}
+      <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 text-[10px] sm:text-xs text-[#D9C28E] font-body tracking-[0.18em] uppercase font-semibold mb-4">
         <span>MANDAP</span>
-        <span className="text-antique-gold/80">❖</span>
+        <span className="text-[#8A9A84]">•</span>
         <span>STAGE</span>
-        <span className="text-antique-gold/80">❖</span>
+        <span className="text-[#8A9A84]">•</span>
         <span>EQUIPMENT</span>
       </div>
 
-      {/* 6. Standardized Date, Time, Venue Details Ribbon (opaque surface, zero blur, high contrast) */}
-      <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1.5 text-[11px] sm:text-xs md:text-sm text-warm-cream font-lucida border border-antique-gold/60 py-1.5 sm:py-2 px-3.5 sm:px-6 bg-[#220D1A] rounded-md shadow-[0_4px_16px_rgba(0,0,0,0.7)] mt-1.5 sm:mt-2 max-w-full">
-        <span className="text-bright-gold font-bold tracking-wider flex items-center gap-1.5">
-          <span className="text-vermilion text-[10px]">♦</span> {eventData.dateDisplay}
+      {/* 6. Studio & Location Ribbon */}
+      <div className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-[#FAF6F0] font-body border border-[#C6A76D]/50 py-2 px-4 sm:px-6 bg-[#2B0C16]/90 rounded-md shadow-sm mt-1 max-w-full">
+        <span className="text-[#E5C98B] font-semibold tracking-wider">
+          {eventData.dateDisplay}
         </span>
-        <span className="text-antique-gold/60 hidden sm:inline">|</span>
-        <span className="font-medium tracking-wide flex items-center gap-1.5 text-warm-cream">
-          <span className="text-vermilion text-[10px]">♦</span> {eventData.timeDisplay}
+        <span className="text-[#C6A76D]/50 hidden sm:inline">|</span>
+        <span className="font-medium tracking-wide text-[#FAF6F0]/90">
+          {eventData.timeDisplay}
         </span>
-        <span className="text-antique-gold/60 hidden sm:inline">|</span>
-        <span className="text-warm-cream font-semibold tracking-wide flex items-center gap-1.5">
-          <span className="text-vermilion text-[10px]">♦</span> {eventData.venueDisplay}
+        <span className="text-[#C6A76D]/50 hidden sm:inline">|</span>
+        <span className="text-[#FAF6F0] font-medium tracking-wide">
+          {eventData.venueDisplay}
         </span>
       </div>
     </div>

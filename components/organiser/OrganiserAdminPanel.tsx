@@ -286,7 +286,7 @@ export default function OrganiserAdminPanel() {
                           onClick={() =>
                             setOpenContactFor(isContactOpen ? null : customer.bookingId)
                           }
-                          className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream text-xs font-body font-bold uppercase tracking-wider border border-antique-gold/60 cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] text-xs font-body font-bold uppercase tracking-wider border border-antique-gold/60 cursor-pointer"
                         >
                           Contact
                         </button>
@@ -513,7 +513,7 @@ export default function OrganiserAdminPanel() {
           <button
             id="create-organiser-submit"
             type="submit"
-            className="sm:col-span-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream font-display text-lg tracking-wider uppercase border border-antique-gold/70"
+            className="sm:col-span-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-lg tracking-wider uppercase border border-antique-gold/70"
           >
             <UserPlus className="w-5 h-5" />
             <span>Create organiser</span>

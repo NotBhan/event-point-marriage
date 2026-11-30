@@ -281,7 +281,7 @@ export default function EditorialStatement() {
 
             <h2
               ref={headlineRef}
-              className="font-display text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.2rem] leading-[0.96] tracking-tight uppercase text-white font-bold"
+              className="font-display text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.2rem] leading-[0.96] tracking-tight uppercase text-[#3B121D] font-bold"
             >
               <span className="headline-line block">
                 WHERE{' '}
@@ -289,11 +289,11 @@ export default function EditorialStatement() {
                   HERITAGE
                 </span>
               </span>
-              <span className="headline-line block text-white">MEETS</span>
+              <span className="headline-line block text-[#3B121D]">MEETS</span>
               <span className="headline-line block text-transparent bg-clip-text bg-gradient-to-r from-vermilion via-amber-glow to-vermilion drop-shadow-[0_2px_20px_rgba(217,37,36,0.45)]">
                 HIGH-ENERGY
               </span>
-              <span className="headline-line block text-white">WEDDINGS</span>
+              <span className="headline-line block text-[#3B121D]">WEDDINGS</span>
             </h2>
 
             {/* Substantial Gold Filigree Dividing Rule */}
@@ -385,7 +385,7 @@ export default function EditorialStatement() {
             <div ref={actionsRef} className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-bright-gold text-deep-plum font-display text-sm tracking-wider uppercase shadow-[0_4px_24px_rgba(217,37,36,0.4)] hover:shadow-[0_6px_32px_rgba(243,198,76,0.6)] hover:scale-105 transition-[transform,box-shadow] duration-200 font-black"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase shadow-sm hover:shadow-[0_6px_32px_rgba(243,198,76,0.6)] hover:scale-105 transition-[transform,box-shadow] duration-200 font-black"
               >
                 <span>BOOK YOUR PASS</span>
                 <ArrowUpRight className="w-4 h-4 text-deep-plum stroke-[2.5]" />
