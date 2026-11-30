@@ -599,7 +599,7 @@ export default function ServicesContent() {
                   href="#passes"
                   className="px-6 py-3 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/60 font-bold shadow-md hover:scale-105 transition-transform"
                 >
-                  CHOOSE YOUR PASS
+                  VIEW CATERING PACKAGES
                 </a>
               </div>
             </div>
@@ -670,13 +670,13 @@ export default function ServicesContent() {
           <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-maroon border border-antique-gold/50 text-bright-gold font-body text-xs uppercase tracking-widest mb-4 shadow-md">
               <Ticket className="w-3.5 h-3.5 text-vermilion" />
-              <span>OFFICIAL TICKET CATALOGUE</span>
+              <span>CATERING PACKAGES</span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase leading-tight">
-              CHOOSE YOUR PASS.
+              CHOOSE YOUR PACKAGE.
             </h2>
             <p className="font-body text-sm sm:text-base text-warm-cream/80 max-w-xl mx-auto mt-3 leading-relaxed">
-              Official pass pricing for {eventData.eventName} on {eventData.dateDisplay} at {eventData.venueDisplay}. Select your preferred category to record a booking request.
+              Per-plate catering package rates for {eventData.eventName}. Select your preferred menu below to submit a marriage planning booking request.
             </p>
           </div>
 

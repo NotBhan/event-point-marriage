@@ -52,7 +52,7 @@ export default function PricingPage() {
               >
                 {/* Badge if available */}
                 {tier.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-gradient-to-r from-vermilion to-amber-glow text-warm-cream text-[10px] font-body font-bold uppercase tracking-wider border border-antique-gold shadow-md">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-[10px] font-body font-bold uppercase tracking-wider border border-antique-gold shadow-sm">
                     {tier.badge}
                   </div>
                 )}
@@ -85,7 +85,7 @@ export default function PricingPage() {
                         {tier.discountBadge}
                       </span>
                     )}
-                    <span className="text-xs text-warm-cream/60 font-body w-full sm:w-auto">/ pass</span>
+                    <span className="text-xs text-warm-cream/60 font-body w-full sm:w-auto">per plate</span>
                   </div>
 
                   {/* Inclusions list */}
@@ -105,13 +105,13 @@ export default function PricingPage() {
                 <div className="pt-4 border-t border-antique-gold/20">
                   <Link
                     href={`/booking?pass=${tier.id}`}
-                    className={`w-full py-3.5 px-4 rounded-xl font-display text-sm tracking-wider uppercase font-bold flex items-center justify-center gap-2 transition-all ${
+                    className={`w-full py-3.5 px-4 rounded-xl font-display text-sm tracking-wider uppercase font-bold flex items-center justify-center gap-2 transition-colors ${
                       isVip
-                        ? 'bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream shadow-lg hover:scale-[1.02] border border-antique-gold/70'
+                        ? 'bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] shadow-sm border border-antique-gold/70'
                         : 'bg-royal-maroon/90 hover:bg-royal-maroon text-warm-cream border border-antique-gold/50 hover:border-bright-gold'
                     }`}
                   >
-                    <span>BOOK THIS PASS</span>
+                    <span>BOOK THIS PACKAGE</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -132,37 +132,37 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 font-body text-xs sm:text-sm text-warm-cream/80 leading-relaxed">
             <div className="space-y-3">
               <h3 className="font-bold text-bright-gold uppercase text-xs tracking-wider">
-                Server-Authoritative Pricing
+                Transparent Per-Plate Pricing
               </h3>
               <p>
-                All pass amounts shown are in Indian Rupees (INR) and are strictly authoritative. The price selected at checkout is validated directly against the server inventory and cannot be altered on the client device.
+                All catering package rates shown are in Indian Rupees (INR) per plate and are validated directly by our booking system. Guest counts and custom mandap/stage requirements are finalized with our Ranchi planning team.
               </p>
             </div>
 
             <div className="space-y-3">
               <h3 className="font-bold text-bright-gold uppercase text-xs tracking-wider">
-                24-Hour Reservation Hold
+                Direct Planner Consultation
               </h3>
               <p>
-                All catering packages are static informational pricing from Event Point Ranchi. Submit a booking to receive your receipt and connect with our planning team.
+                All catering packages are static informational pricing from Event Point Ranchi. Submit a booking to receive your receipt and connect with our planning team via WhatsApp or Email.
               </p>
             </div>
 
             <div className="space-y-3">
               <h3 className="font-bold text-bright-gold uppercase text-xs tracking-wider">
-                Digital Pass Fulfillment
+                Digital Booking Receipt &amp; QR
               </h3>
               <p>
-                Passes are priced and fulfilled digitally only: each confirmed booking issues an instant booking confirmation receipt with its entry QR upon verified payment. No physical ticket is printed, posted or handed out, and there are zero shipping, courier or physical delivery fees.
+                Each submitted booking issues an instant digital confirmation receipt with a unique QR code for easy verification. No physical ticket is printed or couriered, and there are zero convenience or delivery fees.
               </p>
             </div>
 
             <div className="space-y-3">
               <h3 className="font-bold text-bright-gold uppercase text-xs tracking-wider">
-                GST-Inclusive Ticket Rates
+                Custom Wedding Quotes
               </h3>
               <p>
-                All listed pass prices are inclusive of applicable GST. Pass rates ({passesByPrice.map((tier) => `${tier.shortLabel} ${tier.priceDisplay}`).join(', ')}) represent the complete customer payable amount. No additional tax is charged at checkout.
+                Per-plate package rates ({passesByPrice.map((tier) => `${tier.shortLabel} ${tier.priceDisplay}`).join(', ')}) can be paired with custom mandaps, reception stages, furniture, and lighting tailored to your venue.
               </p>
             </div>
           </div>
@@ -180,10 +180,10 @@ export default function PricingPage() {
         <div className="text-center">
           <Link
             href="/booking"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-vermilion via-amber-glow to-vermilion text-warm-cream font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-lg hover:scale-[1.02] transition-transform"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-sm transition-colors"
           >
-            <Ticket className="w-5 h-5 text-bright-gold" />
-            <span>PROCEED TO PASS BOOKING</span>
+            <Ticket className="w-5 h-5 text-[#E5C98B]" />
+            <span>PROCEED TO BOOKING</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

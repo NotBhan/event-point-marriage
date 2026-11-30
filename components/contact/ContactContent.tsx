@@ -627,11 +627,11 @@ export default function ContactContent() {
             {/* 24-Hour Hold & Compliance Disclosure Callout */}
             <div className="relative z-10 p-5 rounded-xl bg-royal-maroon/80 border border-antique-gold/40 text-center max-w-3xl mx-auto mb-8 space-y-2">
               <p className="font-body text-xs sm:text-sm text-warm-cream font-medium leading-relaxed">
-                <span className="text-bright-gold font-bold uppercase tracking-wider block sm:inline mr-2">Reservation Policy:</span>
-                Submitting an online booking holds your passes for up to 24 hours. Completing payment immediately confirms your allocation and generates your verified digital booking receipt. Retain your Request ID for booking reference and coordination with our desk.
+                <span className="text-bright-gold font-bold uppercase tracking-wider block sm:inline mr-2">Booking Process:</span>
+                Submitting your booking generates your Booking ID and printable QR receipt immediately. Connect with our Ranchi wedding planners via WhatsApp or Email to finalize your mandap, stage, and catering details.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-body text-bright-gold/90 pt-1">
-                <Link href="/pricing" className="underline hover:text-warm-cream">Pass Pricing</Link>
+                <Link href="/pricing" className="underline hover:text-warm-cream">Catering Packages</Link>
                 <span>•</span>
                 <Link href="/terms-and-conditions" className="underline hover:text-warm-cream">Terms &amp; Conditions</Link>
                 <span>•</span>

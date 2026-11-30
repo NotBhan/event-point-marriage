@@ -74,7 +74,7 @@ async function run() {
       '/shipping-policy',
       '/policies',
     ];
-    const forbiddenRe = /raas utsav|dandiya|garba|navratri|devotion|dance night|festival|ticket protocol|pass reservation|pass cancellation|pass refund|upwan|chanakya|16 oct|pay now|complete payment|phonepe|razorpay|stripe/i;
+    const forbiddenRe = /raas utsav|dandiya|garba|navratri|devotion|dance night|festival|ticket protocol|pass reservation|pass cancellation|pass refund|reserve your pass|book your pass|choose your pass|pass booking|pass pricing|your passes|upwan|chanakya|16 oct|pay now|complete payment|phonepe|razorpay|stripe/i;
 
     for (const vp of [
       { name: 'desktop', width: 1280, height: 800 },

@@ -387,7 +387,7 @@ export default function EditorialStatement() {
                 href="/booking"
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase shadow-sm hover:shadow-[0_6px_32px_rgba(243,198,76,0.6)] hover:scale-105 transition-[transform,box-shadow] duration-200 font-black"
               >
-                <span>BOOK YOUR PASS</span>
+                <span>BOOK CONSULTATION</span>
                 <ArrowUpRight className="w-4 h-4 text-deep-plum stroke-[2.5]" />
               </Link>
               <Link

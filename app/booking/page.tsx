@@ -13,8 +13,8 @@ import { ShieldCheck, Phone, CheckCircle2, Ticket } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: `Book Passes | ${eventData.eventName} ${eventData.year}`,
-  description: `Submit pass booking enquiries for ${eventData.eventName} on ${eventData.dateDisplay} at ${eventData.venueDisplay}. Direct coordination via ${eventData.organizer.name}.`,
+  title: `Book Consultation | ${eventData.eventName} ${eventData.year}`,
+  description: `Submit marriage planning and catering booking enquiries for ${eventData.eventName} (${eventData.dateDisplay}) at ${eventData.venueDisplay}. Direct coordination via ${eventData.organizer.name}.`,
 };
 
 interface BookingPageProps {
@@ -60,9 +60,9 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
           ==================================================================== */}
       <PageHero
         eyebrow="MARRIAGE PLANNING BOOKING DESK"
-        title="RESERVE YOUR PASS"
-        subtitle={`Direct pass booking enquiry desk for ${eventData.eventName} on ${eventData.dateDisplay} at ${eventData.venueDisplay}. Follow the 3 simple steps below to record your pass request directly with our event team.`}
-        badge="DIRECT EVENT DESK · ZERO CONVENIENCE FEES"
+        title="BOOK YOUR PACKAGE"
+        subtitle={`Direct marriage planning and catering booking desk for ${eventData.eventName} (${eventData.dateDisplay}, ${eventData.venueDisplay}). Follow the 3 simple steps below to submit your booking and receive your QR receipt.`}
+        badge="DIRECT PLANNER DESK · ZERO CONVENIENCE FEES"
       />
 
       {/* ====================================================================
