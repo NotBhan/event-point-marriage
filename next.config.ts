@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
     "lucy-traditions-stay-appointments.trycloudflare.com",
     "*.trycloudflare.com",
   ],
+  async redirects() {
+    return [
+      { source: "/admin", destination: "/organiser/admin", permanent: false },
+      { source: "/admin/login", destination: "/organiser/login", permanent: false },
+      { source: "/admin/scan", destination: "/organiser/scan", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/terms", destination: "/terms-and-conditions" },

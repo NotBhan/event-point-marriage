@@ -202,13 +202,21 @@ async function run() {
     assert.equal(afterContactOpen.hasWa, true);
     assert.equal(afterContactOpen.hasMail, true);
 
-    // Click Mark as Contacted (Yes) -> verify Contacted becomes Yes and Contact CTA disappears
+    // Click Mark as Contacted -> Confirm -> verify Contacted becomes Yes and Contact CTA disappears
     await page.evaluate((id) => {
       const card = document.querySelector(`[data-booking-id="${id}"]`);
       const btn = Array.from(card.querySelectorAll('button')).find((b) =>
         b.textContent?.includes('Mark as Contacted')
       );
       btn.click();
+    }, createdBookingId);
+    await new Promise((r) => setTimeout(r, 150));
+    await page.evaluate((id) => {
+      const card = document.querySelector(`[data-booking-id="${id}"]`);
+      const confirmBtn = Array.from(card.querySelectorAll('button')).find((b) =>
+        b.textContent?.trim() === 'Confirm'
+      );
+      confirmBtn.click();
     }, createdBookingId);
     await page.waitForFunction(
       (id) => document.querySelector(`[data-booking-id="${id}"]`)?.getAttribute('data-contacted') === 'Yes',

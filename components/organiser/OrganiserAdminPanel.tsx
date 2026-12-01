@@ -3,31 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle,
-  CheckCircle2,
-  Mail,
-  MessageCircle,
   RefreshCw,
   ShieldCheck,
   UserPlus,
-  Users,
 } from 'lucide-react';
-
-interface CustomerBookingRecord {
-  bookingId: string;
-  fullName: string;
-  phone: string;
-  email: string | null;
-  city: string;
-  packageName: string;
-  unitPrice: number;
-  totalAmount: number;
-  status: string;
-  contacted: boolean;
-  contactedAt: string | null;
-  contactedBy: string | null;
-  sheetSyncStatus: string | null;
-  createdAt: string;
-}
+import CustomerManagementSection, { type AdminBookingItem } from './CustomerManagementSection';
 
 interface OrganiserRecord {
   loginId: string;
@@ -42,8 +22,7 @@ interface OrganiserRecord {
 
 export default function OrganiserAdminPanel() {
   const [organisers, setOrganisers] = useState<OrganiserRecord[]>([]);
-  const [bookings, setBookings] = useState<CustomerBookingRecord[]>([]);
-  const [openContactFor, setOpenContactFor] = useState<string | null>(null);
+  const [bookings, setBookings] = useState<AdminBookingItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
   const [pendingAction, setPendingAction] = useState<string | null>(null);
@@ -94,37 +73,6 @@ export default function OrganiserAdminPanel() {
 
     return () => clearTimeout(loadTimer);
   }, [loadData]);
-
-  const handleMarkContacted = async (bookingId: string) => {
-    setPendingAction(`contacted:${bookingId}`);
-    setMessage(null);
-    try {
-      const res = await fetch('/api/organiser/admin/bookings', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bookingId, contacted: true }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) {
-        setMessage({ kind: 'error', text: data.error || 'Unable to update contacted status.' });
-        return;
-      }
-      setBookings((prev) =>
-        prev.map((b) => (b.bookingId === bookingId ? data.booking : b))
-      );
-      setOpenContactFor((prev) => (prev === bookingId ? null : prev));
-      setMessage({
-        kind: 'success',
-        text: data.sheetSynced
-          ? `Marked ${bookingId} as Contacted: Yes (synced to Google Sheets).`
-          : `Marked ${bookingId} as Contacted: Yes in database.`,
-      });
-    } catch {
-      setMessage({ kind: 'error', text: 'Network error while updating contacted status.' });
-    } finally {
-      setPendingAction(null);
-    }
-  };
 
   const runAction = async (loginId: string, payload: Record<string, unknown>, successText: string) => {
     setPendingAction(`${loginId}:${String(payload.action)}`);
@@ -205,149 +153,14 @@ export default function OrganiserAdminPanel() {
       )}
 
       {/* Customer List (Marriage Planning Follow-up) */}
-      <section id="admin-customer-list" className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl tracking-wider text-bright-gold uppercase flex items-center gap-2">
-            <Users className="w-5 h-5" />
-            <span>Customer List ({bookings.length})</span>
-          </h2>
-        </div>
-
-        {bookings.length === 0 ? (
-          <div className="p-5 rounded-2xl bg-royal-maroon/40 border border-antique-gold/25 text-sm font-body text-warm-cream/70">
-            No marriage planning bookings recorded yet.
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {bookings.map((customer) => {
-              const phoneDigits = customer.phone.replace(/\D/g, '');
-              const waHref = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(
-                `Hello ${customer.fullName}, this is Event Point Ranchi following up on your marriage planning booking (${customer.bookingId}) for ${customer.packageName}.`
-              )}`;
-              const mailHref = customer.email
-                ? `mailto:${customer.email}?subject=${encodeURIComponent(
-                    `Event Point Ranchi — Marriage Planning Booking (${customer.bookingId})`
-                  )}&body=${encodeURIComponent(
-                    `Hello ${customer.fullName},\n\nThank you for your marriage planning booking (${customer.bookingId}) for ${customer.packageName}.\n\nRegards,\nEvent Point Ranchi`
-                  )}`
-                : null;
-              const isContactOpen = openContactFor === customer.bookingId;
-
-              return (
-                <div
-                  key={customer.bookingId}
-                  data-booking-id={customer.bookingId}
-                  data-contacted={customer.contacted ? 'Yes' : 'No'}
-                  className="p-4 rounded-2xl bg-royal-maroon/60 border border-antique-gold/30 space-y-3"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="font-body font-bold text-warm-cream text-base">
-                        {customer.fullName}{' '}
-                        <span className="text-xs font-normal text-bright-gold">
-                          ({customer.bookingId})
-                        </span>
-                      </div>
-                      <div className="text-xs font-body text-warm-cream/80 space-y-0.5">
-                        <div>
-                          Phone: <span className="text-warm-cream font-semibold">{customer.phone}</span>
-                          {customer.email ? (
-                            <>
-                              {' '}· Email: <span className="text-warm-cream font-semibold">{customer.email}</span>
-                            </>
-                          ) : null}
-                        </div>
-                        <div>
-                          Package: <span className="text-bright-gold font-semibold">{customer.packageName}</span> ·{' '}
-                          City: {customer.city} · Created:{' '}
-                          {new Date(customer.createdAt).toLocaleString('en-IN', {
-                            dateStyle: 'medium',
-                            timeStyle: 'short',
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-bold border ${
-                          customer.contacted
-                            ? 'bg-emerald-900/50 border-emerald-400/50 text-emerald-300'
-                            : 'bg-amber-900/40 border-amber-400/50 text-amber-200'
-                        }`}
-                      >
-                        {customer.contacted && <CheckCircle2 className="w-3.5 h-3.5" />}
-                        <span>Contacted: {customer.contacted ? 'Yes' : 'No'}</span>
-                      </span>
-
-                      {!customer.contacted && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setOpenContactFor(isContactOpen ? null : customer.bookingId)
-                          }
-                          className="px-3.5 py-1.5 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] text-xs font-body font-bold uppercase tracking-wider border border-antique-gold/60 cursor-pointer"
-                        >
-                          Contact
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {customer.contacted && (customer.contactedBy || customer.contactedAt) && (
-                    <div className="text-[11px] font-body text-emerald-300/80">
-                      Contacted{customer.contactedBy ? ` by ${customer.contactedBy}` : ''}
-                      {customer.contactedAt
-                        ? ` on ${new Date(customer.contactedAt).toLocaleString('en-IN')}`
-                        : ''}
-                    </div>
-                  )}
-
-                  {!customer.contacted && isContactOpen && (
-                    <div className="pt-3 border-t border-antique-gold/20 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <a
-                          href={waHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] text-deep-plum text-xs font-body font-bold"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          <span>WhatsApp</span>
-                        </a>
-
-                        {mailHref && (
-                          <a
-                            href={mailHref}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body font-bold"
-                          >
-                            <Mail className="w-4 h-4 text-bright-gold" />
-                            <span>Email</span>
-                          </a>
-                        )}
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={pendingAction === `contacted:${customer.bookingId}`}
-                        onClick={() => handleMarkContacted(customer.bookingId)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/50 text-emerald-100 text-xs font-body font-bold cursor-pointer disabled:opacity-50"
-                      >
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>
-                          {pendingAction === `contacted:${customer.bookingId}`
-                            ? 'Saving…'
-                            : 'Mark as Contacted (Yes)'}
-                        </span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
+      <CustomerManagementSection
+        bookings={bookings}
+        onBookingUpdated={(updated) =>
+          setBookings((prev) => prev.map((b) => (b.bookingId === updated.bookingId ? updated : b)))
+        }
+        onError={(text) => setMessage({ kind: 'error', text })}
+        onSuccess={(text) => setMessage({ kind: 'success', text })}
+      />
 
       {/* Organiser list */}
       <section id="admin-organiser-list" className="space-y-3">
