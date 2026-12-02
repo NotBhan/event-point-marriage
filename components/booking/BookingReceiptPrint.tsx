@@ -22,6 +22,11 @@ export interface SubmittedBookingRecord {
   phone: string;
   email?: string;
   city?: string;
+  eventDate?: string;
+  eventType?: string;
+  guestCount?: number;
+  venue?: string;
+  notes?: string;
   timestamp: string;
   status?: 'PENDING' | 'CONFIRMED' | 'EXPIRED' | 'CANCELLED';
   paymentStatus?: 'NOT_STARTED' | 'PENDING' | 'FAILED' | 'PAID';

@@ -48,6 +48,30 @@ function normalizeIndianPhone(phoneInput: unknown): string | null {
   return `+91 ${tenDigits.substring(0, 5)} ${tenDigits.substring(5)}`;
 }
 
+/**
+ * Parses an optional event date.
+ * Accepts a plain `YYYY-MM-DD` (interpreted at a fixed IST offset so the stored
+ * instant never shifts a day based on server timezone) or any Date-parseable
+ * value. Returns null when absent and 'INVALID' when present but unparseable.
+ */
+function parseEventDate(input: unknown): Date | null | 'INVALID' {
+  if (input === undefined || input === null || String(input).trim() === '') {
+    return null;
+  }
+  const raw = String(input).trim();
+
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (dateOnly) {
+    const [, y, m, d] = dateOnly;
+    const parsed = new Date(`${y}-${m}-${d}T00:00:00+05:30`);
+    if (Number.isNaN(parsed.getTime())) return 'INVALID';
+    return parsed;
+  }
+
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? 'INVALID' : parsed;
+}
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
 
@@ -115,6 +139,38 @@ export async function POST(req: Request) {
       ? body.city.trim().substring(0, 80)
       : 'Ranchi';
 
+  // Wedding enquiry details — all optional, validated/normalised before persisting.
+  const eventDate = parseEventDate(body.eventDate);
+  if (eventDate === 'INVALID') {
+    return Response.json(
+      { success: false, error: 'Please provide a valid event date.' },
+      { status: 400 }
+    );
+  }
+
+  const eventType =
+    typeof body.eventType === 'string'
+      ? body.eventType.trim().substring(0, 60) || null
+      : null;
+
+  let guestCount: number | null = null;
+  if (body.guestCount !== undefined && body.guestCount !== null && String(body.guestCount).trim() !== '') {
+    const parsed = Number(body.guestCount);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 10000) {
+      return Response.json(
+        { success: false, error: 'Guest count must be a whole number between 1 and 10000.' },
+        { status: 400 }
+      );
+    }
+    guestCount = parsed;
+  }
+
+  const venue =
+    typeof body.venue === 'string' ? body.venue.trim().substring(0, 120) || null : null;
+
+  const notes =
+    typeof body.notes === 'string' ? body.notes.trim().substring(0, 1000) || null : null;
+
   // 4. Pass Tier Selection (single pass per booking — client quantity/price/total are ignored)
   const passIdentifier = typeof body.passId === 'string' ? body.passId.trim() : '';
   if (!passIdentifier) {
@@ -156,6 +212,11 @@ export async function POST(req: Request) {
             quantity,
             unitPrice,
             totalAmount,
+            eventDate,
+            eventType,
+            guestCount,
+            venue,
+            notes,
             status: 'CONFIRMED',
             confirmedAt: now,
             paymentStatus: 'NOT_STARTED',
@@ -209,6 +270,11 @@ export async function POST(req: Request) {
         phone: result.booking.phone,
         email: result.booking.email,
         city: result.booking.city,
+        eventDate: result.booking.eventDate ? result.booking.eventDate.toISOString() : null,
+        eventType: result.booking.eventType,
+        guestCount: result.booking.guestCount,
+        venue: result.booking.venue,
+        notes: result.booking.notes,
         status: result.booking.status,
         paymentStatus: result.booking.paymentStatus,
         entryToken,

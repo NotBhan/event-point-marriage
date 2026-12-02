@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db';
 import { getActiveOrganiserFromRequest } from '@/lib/organiser-auth';
 import OrganiserDashboardClient from '@/components/organiser/OrganiserDashboardClient';
 import { QrCode, WifiOff } from 'lucide-react';
+import { getRollingWindowStartMs } from '@/lib/time';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +13,7 @@ export default async function OrganiserDashboardPage() {
   if (!organiser) return null;
 
   if (organiser.role === 'ADMIN') {
+    const rollingWindowStartMs = getRollingWindowStartMs(7);
     const bookings = await prisma.booking.findMany({
       include: { pass: true },
       orderBy: { createdAt: 'desc' },
@@ -32,6 +34,11 @@ export default async function OrganiserDashboardPage() {
       contactedAt: b.contactedAt ? b.contactedAt.toISOString() : null,
       contactedBy: b.contactedBy ?? null,
       sheetSyncStatus: b.sheetSyncStatus,
+      eventDate: b.eventDate ? b.eventDate.toISOString() : null,
+      eventType: b.eventType ?? null,
+      guestCount: b.guestCount ?? null,
+      venue: b.venue ?? null,
+      notes: b.notes ?? null,
       createdAt: b.createdAt.toISOString(),
     }));
 
@@ -41,6 +48,7 @@ export default async function OrganiserDashboardPage() {
           organiserName={organiser.name}
           gateId={organiser.gateId}
           initialBookings={serialized}
+          recentCutoffMs={rollingWindowStartMs}
         />
       </Suspense>
     );

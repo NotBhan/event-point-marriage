@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import {
   CalendarCheck,
   CheckCircle2,
@@ -23,17 +23,109 @@ export interface OrganiserShellIdentity {
   gateId: string;
 }
 
-interface NavGroup {
-  heading: string;
-  items: {
-    label: string;
-    href: string;
-    match: (pathname: string, search: URLSearchParams) => boolean;
-    icon: typeof LayoutDashboard;
-  }[];
+interface NavItem {
+  label: string;
+  href: string;
+  icon: typeof LayoutDashboard;
+  match: (pathname: string, search: URLSearchParams) => boolean;
 }
 
-function OrganiserNavContent({
+interface NavGroup {
+  heading: string;
+  items: NavItem[];
+}
+
+function buildGroups(role: OrganiserShellIdentity['role']): NavGroup[] {
+  if (role !== 'ADMIN') {
+    return [
+      {
+        heading: 'Workspace',
+        items: [
+          {
+            label: 'Dashboard',
+            href: '/organiser',
+            icon: LayoutDashboard,
+            match: (p) => p === '/organiser',
+          },
+          {
+            label: 'QR Scanner',
+            href: '/organiser/scan',
+            icon: QrCode,
+            match: (p) => p.startsWith('/organiser/scan'),
+          },
+        ],
+      },
+    ];
+  }
+
+  return [
+    {
+      heading: 'Overview',
+      items: [
+        {
+          label: 'Dashboard',
+          href: '/organiser',
+          icon: LayoutDashboard,
+          match: (p, s) => p === '/organiser' && !s.get('view') && !s.get('contact'),
+        },
+        {
+          label: 'All Bookings',
+          href: '/organiser?view=bookings#admin-customer-list',
+          icon: ListChecks,
+          match: (p, s) => p === '/organiser' && s.get('view') === 'bookings',
+        },
+        {
+          label: 'Upcoming Events',
+          href: '/organiser?view=upcoming#admin-customer-list',
+          icon: CalendarCheck,
+          match: (p, s) => p === '/organiser' && s.get('view') === 'upcoming',
+        },
+      ],
+    },
+    {
+      heading: 'Customers',
+      items: [
+        {
+          label: 'Customer List',
+          href: '/organiser?view=customers#admin-customer-list',
+          icon: Users,
+          match: (p, s) => p === '/organiser' && s.get('view') === 'customers',
+        },
+        {
+          label: 'Not Contacted',
+          href: '/organiser?contact=not-contacted#admin-customer-list',
+          icon: Clock,
+          match: (p, s) => p === '/organiser' && s.get('contact') === 'not-contacted',
+        },
+        {
+          label: 'Contacted',
+          href: '/organiser?contact=contacted#admin-customer-list',
+          icon: CheckCircle2,
+          match: (p, s) => p === '/organiser' && s.get('contact') === 'contacted',
+        },
+      ],
+    },
+    {
+      heading: 'Operations',
+      items: [
+        {
+          label: 'Staff Accounts',
+          href: '/organiser/admin',
+          icon: ShieldCheck,
+          match: (p) => p.startsWith('/organiser/admin'),
+        },
+        {
+          label: 'QR Scanner',
+          href: '/organiser/scan',
+          icon: QrCode,
+          match: (p) => p.startsWith('/organiser/scan'),
+        },
+      ],
+    },
+  ];
+}
+
+function SidebarContent({
   organiser,
   onNavigate,
   onLogout,
@@ -46,109 +138,18 @@ function OrganiserNavContent({
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
-  const adminGroups: NavGroup[] = [
-    {
-      heading: 'Main Menu',
-      items: [
-        {
-          label: 'Dashboard',
-          href: '/organiser',
-          match: (p, s) => p === '/organiser' && !s.get('view') && !s.get('contact'),
-          icon: LayoutDashboard,
-        },
-        {
-          label: 'Customer List',
-          href: '/organiser?view=customers#admin-customer-list',
-          match: (p, s) => p === '/organiser' && s.get('view') === 'customers',
-          icon: Users,
-        },
-        {
-          label: 'All Bookings',
-          href: '/organiser?view=bookings#admin-customer-list',
-          match: (p, s) => p === '/organiser' && s.get('view') === 'bookings',
-          icon: ListChecks,
-        },
-        {
-          label: 'Upcoming Events',
-          href: '/organiser?view=upcoming#admin-customer-list',
-          match: (p, s) => p === '/organiser' && s.get('view') === 'upcoming',
-          icon: CalendarCheck,
-        },
-      ],
-    },
-    {
-      heading: 'Customer Management',
-      items: [
-        {
-          label: 'Not Contacted',
-          href: '/organiser?contact=not-contacted#admin-customer-list',
-          match: (p, s) => p === '/organiser' && s.get('contact') === 'not-contacted',
-          icon: Clock,
-        },
-        {
-          label: 'Contacted',
-          href: '/organiser?contact=contacted#admin-customer-list',
-          match: (p, s) => p === '/organiser' && s.get('contact') === 'contacted',
-          icon: CheckCircle2,
-        },
-      ],
-    },
-    {
-      heading: 'Booking Management',
-      items: [
-        {
-          label: 'Organiser Admin',
-          href: '/organiser/admin',
-          match: (p) => p.startsWith('/organiser/admin'),
-          icon: ShieldCheck,
-        },
-        {
-          label: 'QR Scanner',
-          href: '/organiser/scan',
-          match: (p) => p.startsWith('/organiser/scan'),
-          icon: QrCode,
-        },
-      ],
-    },
-  ];
-
-  const scannerGroups: NavGroup[] = [
-    {
-      heading: 'Main Menu',
-      items: [
-        {
-          label: 'Dashboard',
-          href: '/organiser',
-          match: (p) => p === '/organiser',
-          icon: LayoutDashboard,
-        },
-      ],
-    },
-    {
-      heading: 'Booking Management',
-      items: [
-        {
-          label: 'QR Scanner',
-          href: '/organiser/scan',
-          match: (p) => p.startsWith('/organiser/scan'),
-          icon: QrCode,
-        },
-      ],
-    },
-  ];
-
-  const groups = organiser.role === 'ADMIN' ? adminGroups : scannerGroups;
+  const groups = buildGroups(organiser.role);
+  const roleLabel = organiser.role === 'ADMIN' ? 'Administrator' : 'Entry Scanner';
 
   return (
-    <div className="flex flex-col h-full justify-between gap-6">
-      <div className="space-y-5">
+    <div className="flex h-full flex-col gap-6">
+      <div className="space-y-6">
         {groups.map((group) => (
-          <div key={group.heading} className="space-y-1.5">
-            <div className="px-3 text-[10px] font-body font-bold uppercase tracking-[0.14em] text-bright-gold">
+          <div key={group.heading} className="space-y-1">
+            <p className="px-3 pb-1 text-[10px] font-body font-bold uppercase tracking-[0.16em] text-muted-cream">
               {group.heading}
-            </div>
-            <nav className="space-y-1" aria-label={group.heading}>
+            </p>
+            <nav aria-label={group.heading} className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const active = item.match(pathname, searchParams);
@@ -157,14 +158,18 @@ function OrganiserNavContent({
                     key={item.label}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-body font-semibold transition-colors ${
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-body font-semibold transition-colors ${
                       active
-                        ? 'bg-[#6B1D2F] text-[#FAF6F0] border border-antique-gold/60 shadow-sm'
-                        : 'text-warm-cream hover:bg-royal-maroon/80 border border-transparent'
+                        ? 'bg-[#6B1D2F] text-[#FAF6F0] shadow-sm'
+                        : 'text-warm-cream hover:bg-royal-maroon'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#E5C98B]' : 'text-[#6B1D2F]'}`} />
-                    <span>{item.label}</span>
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${active ? 'text-[#E5C98B]' : 'text-[#6B1D2F]'}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
@@ -173,24 +178,21 @@ function OrganiserNavContent({
         ))}
       </div>
 
-      <div className="pt-4 border-t border-antique-gold/30 space-y-2">
-        <div className="px-3 text-[10px] font-body font-bold uppercase tracking-[0.14em] text-muted-cream">
-          Account
-        </div>
-        <div className="px-3 py-2 rounded-xl bg-royal-maroon/60 border border-antique-gold/30 text-xs font-body">
-          <div className="font-bold text-[#3B121D] truncate">{organiser.name}</div>
-          <div className="text-[11px] text-muted-cream">
-            {organiser.gateId} · {organiser.role.replace('_', ' ')}
-          </div>
+      <div className="mt-auto space-y-3 border-t border-antique-gold/30 pt-4">
+        <div className="rounded-xl border border-antique-gold/30 bg-royal-maroon/60 px-3 py-2.5">
+          <p className="truncate text-sm font-body font-bold text-[#3B121D]">{organiser.name}</p>
+          <p className="text-[11px] font-body text-muted-cream">
+            {organiser.gateId} · {roleLabel}
+          </p>
         </div>
         <button
           type="button"
           onClick={onLogout}
           disabled={isLoggingOut}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-vermilion/40 bg-card-surface hover:bg-royal-maroon text-[#6B1D2F] text-xs font-body font-bold cursor-pointer disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#6B1D2F]/40 bg-card-surface px-3 py-2.5 text-sm font-body font-bold text-[#6B1D2F] transition-colors hover:bg-royal-maroon disabled:opacity-50"
         >
-          <LogOut className="w-4 h-4" />
-          <span>{isLoggingOut ? 'Signing out…' : 'Logout'}</span>
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          <span>{isLoggingOut ? 'Signing out…' : 'Sign out'}</span>
         </button>
       </div>
     </div>
@@ -208,6 +210,15 @@ export default function OrganiserShell({
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleLogout = async () => {
     if (isLoggingOut) return;
     setIsLoggingOut(true);
@@ -219,17 +230,23 @@ export default function OrganiserShell({
     }
   };
 
+  const roleLabel = organiser.role === 'ADMIN' ? 'Administrator' : 'Entry Scanner';
+
   return (
-    <div className="min-h-screen bg-deep-plum text-warm-cream overflow-x-clip">
-      {/* Top Bar */}
+    <div className="min-h-screen bg-deep-plum text-warm-cream">
       <header className="sticky top-0 z-40 border-b border-antique-gold/40 bg-[#2B0C16] text-[#FAF6F0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="font-display text-xl sm:text-2xl tracking-wide text-[#E5C98B] uppercase font-bold truncate">
-              Event Point Ranchi · Organiser
-            </div>
-            <div className="text-[11px] text-[#FAF6F0]/75 font-body truncate">
-              {organiser.name} · {organiser.gateId} · {organiser.role.replace('_', ' ')}
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C6A76D]/40 bg-[#3B1320] text-[#E5C98B] sm:flex">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-display text-lg font-bold uppercase tracking-wide text-[#E5C98B] sm:text-xl">
+                Event Point · Organiser
+              </p>
+              <p className="truncate text-[11px] font-body text-[#FAF6F0]/70">
+                {organiser.name} · {organiser.gateId} · {roleLabel}
+              </p>
             </div>
           </div>
 
@@ -238,30 +255,33 @@ export default function OrganiserShell({
               type="button"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C6A76D]/50 bg-[#3B1320] hover:bg-[#521322] text-[#FAF6F0] text-xs font-body font-bold cursor-pointer disabled:opacity-50"
+              className="hidden items-center gap-1.5 rounded-xl border border-[#C6A76D]/50 bg-[#3B1320] px-3.5 py-2 text-xs font-body font-bold text-[#FAF6F0] transition-colors hover:bg-[#521322] disabled:opacity-50 lg:inline-flex"
             >
-              <LogOut className="w-3.5 h-3.5 text-[#E5C98B]" />
+              <LogOut className="h-3.5 w-3.5 text-[#E5C98B]" aria-hidden="true" />
               <span>{isLoggingOut ? 'Signing out…' : 'Sign out'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden p-2.5 rounded-xl border border-[#C6A76D]/50 bg-[#3B1320] text-[#E5C98B]"
               aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? 'Close organiser menu' : 'Open organiser menu'}
+              aria-controls="organiser-mobile-nav"
+              aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#C6A76D]/50 bg-[#3B1320] text-[#E5C98B] lg:hidden"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Collapsible Navigation */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-antique-gold/40 bg-card-surface px-4 py-4 shadow-md">
+        <div
+          id="organiser-mobile-nav"
+          className="border-b border-antique-gold/40 bg-card-surface px-4 py-5 shadow-md lg:hidden"
+        >
           <Suspense fallback={null}>
-            <OrganiserNavContent
+            <SidebarContent
               organiser={organiser}
               onNavigate={() => setMobileOpen(false)}
               onLogout={handleLogout}
@@ -271,11 +291,10 @@ export default function OrganiserShell({
         </div>
       )}
 
-      {/* Desktop Sidebar + Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside className="hidden lg:block lg:col-span-3 sticky top-22 rounded-2xl bg-card-surface border border-antique-gold/40 shadow-sm p-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-3 py-5 sm:px-6 lg:grid-cols-[260px_1fr] lg:py-6">
+        <aside className="sticky top-[4.5rem] hidden self-start rounded-2xl border border-antique-gold/40 bg-card-surface p-4 shadow-sm lg:block">
           <Suspense fallback={null}>
-            <OrganiserNavContent
+            <SidebarContent
               organiser={organiser}
               onLogout={handleLogout}
               isLoggingOut={isLoggingOut}
@@ -283,7 +302,7 @@ export default function OrganiserShell({
           </Suspense>
         </aside>
 
-        <main className="lg:col-span-9 min-w-0">{children}</main>
+        <main className="min-w-0">{children}</main>
       </div>
     </div>
   );

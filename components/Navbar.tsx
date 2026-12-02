@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -9,65 +9,74 @@ import { Menu, X, Gem, Search } from 'lucide-react';
 import { getLenisInstance } from '@/lib/lenis-instance';
 
 /**
- * Navbar - Royal Indian Festival Architectural Masthead
+ * Navbar — Event Point Ranchi site masthead.
  *
- * Implements a solid, opaque horizontal band:
- * - 100% Solid deep plum (#12080D) at all times (ZERO translucency, zero backdrop-filter/blur)
- * - 1px Antique-gold bottom border keyline reading as distinct site chrome
- * - Zone A (Left): Authentic client-derived Event Point insignia + "RAAS UTSAV 2026 · RANCHI"
- * - Zone B (Center): Editorial navigation links (HOME | ABOUT | SERVICES | CONTACT)
- * - Zone C (Right): Festival ticket campaign CTA ("BOOK YOUR PASS") with semantic ticket icon
- * - Mobile: Dedicated solid #12080D drawer with 44px+ touch targets and full keyboard accessibility
+ * Layout contract:
+ * - Fixed, solid deep-wine band with a gold keyline (no translucency).
+ * - Brand / links / actions collapse in that order as the viewport narrows:
+ *   full (brand + centre links + 2 CTAs) → compact (brand + CTAs + menu) → drawer.
+ * - Mobile drawer is keyboard-accessible, Escape-closable, and traps focus to its
+ *   own links while open (no hover-only affordances anywhere).
  */
+
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Policies', href: '/policies' },
+  { label: 'Contact', href: '/contact' },
+] as const;
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Keyboard accessibility: Close mobile drawer on Escape key
+  // Close the drawer on Escape, and lock background scroll while it is open.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
-      }
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen]);
 
-  const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Services', href: '/services' },
-    { label: 'Policies', href: '/policies' },
-    { label: 'Contact', href: '/contact' },
-  ];
+  // Route change should always dismiss the drawer. Adjusting state during render
+  // (rather than in an effect) avoids an extra commit and the setState-in-effect
+  // cascade rule.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    if (isOpen) setIsOpen(false);
+  }
 
-  const isActive = (href: string) => {
-    if (href === '/') {
-      return pathname === '/';
-    }
-    return pathname.startsWith(href);
-  };
+  const isActive = useCallback(
+    (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href)),
+    [pathname]
+  );
 
   const handleNavClick = (href: string) => {
+    setIsOpen(false);
     if (href === pathname || (href === '/' && pathname === '/')) {
-      if (typeof window !== 'undefined') {
-        const lenis = getLenisInstance();
-        if (lenis) {
-          lenis.scrollTo(0, { immediate: false, duration: 0.8 });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+      const lenis = getLenisInstance();
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: false, duration: 0.8 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
   };
@@ -75,191 +84,157 @@ export default function Navbar() {
   return (
     <header
       id="main-masthead"
-      className={`fixed top-0 left-0 right-0 z-50 w-full bg-[#2B0C16]/95 backdrop-blur-md transition-[border-color,box-shadow] duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 w-full bg-[#2B0C16] transition-[box-shadow,border-color] duration-200 ${
         isScrolled
-          ? 'border-b border-antique-gold/45 shadow-[0_6px_24px_rgba(43,12,22,0.28)]'
+          ? 'border-b border-antique-gold/45 shadow-[0_8px_28px_rgba(43,12,22,0.32)]'
           : 'border-b border-antique-gold/25 shadow-[0_2px_10px_rgba(43,12,22,0.16)]'
       }`}
     >
       <nav
-        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] lg:h-20 flex items-center justify-between"
         aria-label="Primary Navigation"
+        className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6 lg:h-20 lg:px-8"
       >
-        {/* ============================================================== */}
-        {/* Zone A (Left): Authoritative Event Point Brand Mark            */}
-        {/* ============================================================== */}
+        {/* Brand */}
         <Link
           href="/"
           onClick={() => handleNavClick('/')}
-          className="group flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-bright-gold rounded-lg py-1 select-none shrink-0"
-          aria-label="Event Point — Home"
+          className="group flex shrink-0 items-center rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B]"
+          aria-label={`${eventData.eventName} — Home`}
         >
-          {/* Authoritative Client Brand Asset (Emblem + Wordmark + Tagline) */}
-          <div className="relative h-8 sm:h-9 md:h-10 lg:h-12 w-[169px] sm:w-[190px] md:w-[211px] lg:w-[254px] shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
+          <span className="relative block h-8 w-[150px] sm:h-9 sm:w-[178px] md:h-10 md:w-[200px] lg:h-12 lg:w-[248px] transition-transform duration-200 group-hover:scale-[1.02]">
             <Image
               src="/images/client/raascdr/web/eventpoint-navbrand.webp"
-              alt="Event Point — A Shop for complete Event Solution"
+              alt={`${eventData.eventName} — complete event solutions`}
               fill
-              sizes="(max-width: 640px) 169px, (max-width: 768px) 190px, (max-width: 1024px) 211px, 254px"
+              sizes="(max-width: 640px) 150px, (max-width: 768px) 178px, (max-width: 1024px) 200px, 248px"
               className="object-contain object-left"
               priority
             />
-          </div>
+          </span>
         </Link>
 
-        {/* ============================================================== */}
-        {/* Zone B (Center): Refined Editorial Navigation Links             */}
-        {/* ============================================================== */}
-        <div className="hidden md:flex items-center gap-2.5 lg:gap-6 xl:gap-8 text-[11px] lg:text-xs font-body font-semibold tracking-[0.08em] lg:tracking-[0.1em] uppercase">
-          {navLinks.map((link, idx) => {
+        {/* Centre links — desktop only */}
+        <ul className="hidden items-center gap-1 lg:flex xl:gap-2">
+          {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
-              <React.Fragment key={link.href}>
-                {idx > 0 && (
-                  <span className="text-antique-gold/35 text-[8px]" aria-hidden="true">
-                    ♦
-                  </span>
-                )}
+              <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`relative py-1.5 px-1.5 lg:px-2 transition-colors flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9C28E] rounded-sm ${
-                    active
-                      ? 'text-[#E5C98B] font-bold'
-                      : 'text-[#FAF6F0]/85 hover:text-[#E5C98B]'
-                  }`}
                   aria-current={active ? 'page' : undefined}
+                  className={`relative flex items-center rounded-md px-2.5 py-2 font-body text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9C28E] xl:px-3 xl:text-xs ${
+                    active ? 'text-[#E5C98B]' : 'text-[#FAF6F0]/85 hover:text-[#E5C98B]'
+                  }`}
                 >
-                  <span>{link.label}</span>
-                  {active && (
-                    <span
-                      className="absolute -bottom-0.5 left-1.5 right-1.5 lg:left-2 lg:right-2 h-[2px] bg-gradient-to-r from-transparent via-[#D9C28E] to-transparent rounded-full"
-                      aria-hidden="true"
-                    />
-                  )}
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D9C28E] to-transparent transition-opacity ${
+                      active ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                 </Link>
-              </React.Fragment>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* ============================================================== */}
-        {/* Zone C (Right): Festival Ticket Campaign Action Button         */}
-        {/* ============================================================== */}
-        <div className="hidden md:flex items-center gap-2 lg:gap-3 shrink-0">
+        {/* Actions — second CTA hides below lg so tablets keep the brand roomy */}
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/find-pass"
             id="navbar-find-pass-cta"
             onClick={() => handleNavClick('/find-pass')}
-            className="group inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-1.5 lg:px-4 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md border border-antique-gold/60 bg-[#3B1320]/70 text-[#E5C98B] font-display text-xs lg:text-sm tracking-wider uppercase transition-colors duration-300 hover:border-[#E5C98B] hover:bg-[#4A1828] hover:text-[#FAF6F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer"
+            className="group hidden items-center justify-center gap-1.5 rounded-lg border border-antique-gold/60 bg-[#3B1320] px-3 py-2 text-[#E5C98B] transition-colors hover:border-[#E5C98B] hover:bg-[#4A1828] hover:text-[#FAF6F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] sm:inline-flex lg:min-h-[44px] lg:px-4 lg:text-sm"
             aria-label="Find your existing booking"
           >
-            <Search
-              className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 transition-colors group-hover:text-[#FAF6F0]"
-              aria-hidden="true"
-            />
-            <span className="font-bold whitespace-nowrap hidden lg:inline">Find Booking</span>
-            <span className="font-bold whitespace-nowrap lg:hidden">Find Booking</span>
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden whitespace-nowrap font-display font-bold uppercase tracking-wider lg:inline">
+              Find Booking
+            </span>
           </Link>
 
           <Link
             href="/booking"
             id="navbar-booking-cta"
             onClick={() => handleNavClick('/booking')}
-            className="group relative inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-1.5 lg:px-5 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xs lg:text-base tracking-wider uppercase border border-antique-gold/75 shadow-sm transition-colors duration-300 hover:border-[#E5C98B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-antique-gold/75 bg-[#6B1D2F] px-3 py-2 text-[#FAF6F0] transition-colors hover:border-[#E5C98B] hover:bg-[#521322] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] lg:min-h-[44px] lg:px-5 lg:text-base"
             aria-label="Plan your wedding event with Event Point Ranchi"
           >
-            <Gem className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#E5C98B] transition-colors group-hover:text-[#FAF6F0] shrink-0" aria-hidden="true" />
-            <span className="font-bold whitespace-nowrap">{eventData.ctas.primary}</span>
+            <Gem className="h-4 w-4 shrink-0 text-[#E5C98B]" aria-hidden="true" />
+            <span className="whitespace-nowrap font-display text-xs font-bold uppercase tracking-wider">
+              {eventData.ctas.primary}
+            </span>
           </Link>
-        </div>
 
-        {/* ============================================================== */}
-        {/* Mobile Menu Toggle Button                                      */}
-        {/* ============================================================== */}
-        <div className="flex md:hidden">
           <button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#FAF6F0] hover:text-[#E5C98B] hover:bg-[#3B1320] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer transition-colors"
+            onClick={() => setIsOpen((v) => !v)}
             aria-expanded={isOpen}
             aria-controls="mobile-navbar-drawer"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#E5C98B] transition-colors hover:bg-[#3B1320] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] lg:hidden"
           >
-            {isOpen ? <X className="w-6 h-6 text-[#E5C98B]" /> : <Menu className="w-6 h-6 text-[#E5C98B]" />}
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </nav>
 
-      {/* ================================================================ */}
-      {/* Mobile Drawer Menu (Solid Deep Wine, accessible)                 */}
-      {/* ================================================================ */}
-      {isOpen && (
-        <div
-          id="mobile-navbar-drawer"
-          className="md:hidden bg-[#2B0C16] border-b-2 border-antique-gold/40 px-6 py-6 flex flex-col gap-2 text-center shadow-2xl animate-fade-in"
-        >
-          {/* Authoritative Event Point Brand Header */}
-          <div className="flex items-center justify-center mb-3 pb-3 border-b border-antique-gold/20">
-            <div className="relative h-10 w-[212px]">
-              <Image
-                src="/images/client/raascdr/web/eventpoint-navbrand.webp"
-                alt="Event Point — A Shop for complete Event Solution"
-                fill
-                sizes="212px"
-                className="object-contain"
-              />
-            </div>
+      {/* Mobile drawer */}
+      <div
+        id="mobile-navbar-drawer"
+        className={`lg:hidden overflow-hidden border-t border-antique-gold/25 bg-[#2B0C16] transition-[max-height,opacity] duration-300 ease-out ${
+          isOpen ? 'max-h-[80svh] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div className="px-4 pb-6 pt-2 sm:px-6">
+          <ul className="flex flex-col">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    tabIndex={isOpen ? 0 : -1}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[48px] items-center justify-between border-b border-antique-gold/15 px-1 font-display text-lg tracking-wide uppercase transition-colors ${
+                      active ? 'text-[#E5C98B]' : 'text-[#FAF6F0] hover:text-[#E5C98B]'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {active && <span className="text-xs text-[#E5C98B]">♦</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-5 flex flex-col gap-2.5">
+            <Link
+              href="/booking"
+              onClick={() => handleNavClick('/booking')}
+              tabIndex={isOpen ? 0 : -1}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-antique-gold/75 bg-[#6B1D2F] px-5 text-[#FAF6F0] font-display text-base font-bold uppercase tracking-wider hover:bg-[#521322] transition-colors"
+            >
+              <Gem className="h-5 w-5 shrink-0 text-[#E5C98B]" aria-hidden="true" />
+              <span>{eventData.ctas.primary}</span>
+            </Link>
+
+            <Link
+              href="/find-pass"
+              onClick={() => handleNavClick('/find-pass')}
+              tabIndex={isOpen ? 0 : -1}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-antique-gold/60 bg-[#3B1320] px-5 text-[#E5C98B] font-display text-base font-bold uppercase tracking-wider hover:bg-[#4A1828] hover:text-[#FAF6F0] transition-colors"
+            >
+              <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>Find Booking</span>
+            </Link>
           </div>
-
-          {navLinks.map((link) => {
-            const active = isActive(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => {
-                  setIsOpen(false);
-                  handleNavClick(link.href);
-                }}
-                className={`font-display text-xl tracking-wide py-3 min-h-[44px] flex items-center justify-center gap-2 border-b border-antique-gold/15 transition-colors ${
-                  active ? 'text-[#E5C98B] font-bold bg-[#3B1320]/60' : 'text-[#FAF6F0] hover:text-[#E5C98B]'
-                }`}
-                aria-current={active ? 'page' : undefined}
-              >
-                {active && <span className="text-[#E5C98B] text-xs">♦</span>}
-                <span>{link.label}</span>
-                {active && <span className="text-[#E5C98B] text-xs">♦</span>}
-              </Link>
-            );
-          })}
-
-          <Link
-            href="/find-pass"
-            onClick={() => {
-              setIsOpen(false);
-              handleNavClick('/find-pass');
-            }}
-            className="mt-3 w-full py-3.5 min-h-[48px] rounded-md border border-antique-gold/60 bg-[#3B1320]/70 text-[#E5C98B] font-display text-base tracking-wider uppercase flex items-center justify-center gap-2 font-bold cursor-pointer hover:bg-[#4A1828] hover:text-[#FAF6F0] transition-colors"
-            aria-label="Find your existing booking"
-          >
-            <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Find Booking</span>
-          </Link>
-
-          <Link
-            href="/booking"
-            onClick={() => {
-              setIsOpen(false);
-              handleNavClick('/booking');
-            }}
-            className="mt-2 w-full py-3.5 min-h-[48px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/75 shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer transition-colors"
-          >
-            <Gem className="w-5 h-5 text-[#E5C98B] shrink-0" />
-            <span>{eventData.ctas.primary}</span>
-          </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

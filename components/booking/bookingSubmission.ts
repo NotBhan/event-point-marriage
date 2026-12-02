@@ -13,6 +13,11 @@ export interface BookingSubmissionPayload {
   phone: string;
   email?: string;
   city?: string;
+  eventDate?: string;
+  eventType?: string;
+  guestCount?: string;
+  venue?: string;
+  notes?: string;
   hp_company_field?: string; // Anti-spam honeypot
   bookingId?: string;
   timestamp?: string;
@@ -30,6 +35,11 @@ export interface BookingSubmissionResponse {
   entryToken?: string;
   createdAt?: string;
   expiresAt?: string;
+  eventDate?: string | null;
+  eventType?: string | null;
+  guestCount?: number | null;
+  venue?: string | null;
+  notes?: string | null;
   message?: string;
   error?: string;
   isMocked?: boolean;
@@ -79,6 +89,11 @@ export async function submitBookingRequest(
         phone: payload.phone,
         email: payload.email,
         city: payload.city,
+        eventDate: payload.eventDate,
+        eventType: payload.eventType,
+        guestCount: payload.guestCount,
+        venue: payload.venue,
+        notes: payload.notes,
         hp_company_field: payload.hp_company_field,
       }),
       signal: controller.signal,
@@ -113,6 +128,11 @@ export async function submitBookingRequest(
       entryToken: data.entryToken,
       createdAt: data.createdAt,
       expiresAt: data.expiresAt,
+      eventDate: data.eventDate ?? null,
+      eventType: data.eventType ?? null,
+      guestCount: data.guestCount ?? null,
+      venue: data.venue ?? null,
+      notes: data.notes ?? null,
       message: data.message || 'Booking request recorded successfully',
     };
   } catch (err: unknown) {

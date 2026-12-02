@@ -7,17 +7,17 @@
  * 3. Replace all code in Code.gs with this file's contents.
  * 4. Click "Deploy" > "New deployment" (or "Manage deployments" > edit > "Deploy").
  * 5. Select type: "Web app".
- * 6. Set Description: "Raas Utsav Booking Web App v2 (14 columns)".
+ * 6. Set Description: "Event Point Booking Web App v3 (19 columns)".
  * 7. Set "Execute as": "Me" (your Google account).
  * 8. Set "Who has access": "Anyone".
  * 9. Click "Deploy" and authorize permissions.
  * 10. Copy the Web App URL (e.g. https://script.google.com/macros/s/.../exec)
  *     and set it as BOOKING_SHEETS_ENDPOINT in your .env.local file (server-side only).
  *
- * SCHEMA: 14 columns (A–N). Columns L/M/N carry the entry state mirrored from the
- * authoritative Neon check-in (Entry Taken / Entry Time / Scanned By). Deployment
- * runs a safe header repair+extend: existing rows are preserved, never cleared,
- * and the spreadsheet is never recreated.
+ * SCHEMA: 19 columns (A–S). A–N are the original booking/contact/entry fields.
+ * Columns O–S (Event Date, Event Type, Guest Count, Venue, Notes) append the
+ * wedding enquiry details. Deployment runs a safe header repair+extend: existing
+ * rows are preserved, never cleared, and the spreadsheet is never recreated.
  */
 
 // Authoritative destination spreadsheet and tab (gid=0)
@@ -31,7 +31,9 @@ var OFFICIAL_PASS_CATALOG = {
   'royal-shahi-platinum': { id: 'royal-shahi-platinum', name: 'Royal Shahi Feast (Platinum Menu)', price: 1850 }
 };
 
-// Fixed 14-column Google Sheet Header Row (A–N)
+// Fixed 19-column Google Sheet Header Row (A–S).
+// A–N are the original booking/contact schema. O–S append the wedding enquiry
+// details; they are additive only, so existing rows and consumers keep working.
 var SHEET_HEADERS = [
   'Timestamp',
   'Booking ID',
@@ -46,7 +48,12 @@ var SHEET_HEADERS = [
   'Source',
   'Contacted',
   'Contacted At',
-  'Contacted By'
+  'Contacted By',
+  'Event Date',
+  'Event Type',
+  'Guest Count',
+  'Venue',
+  'Notes'
 ];
 
 /**
@@ -230,10 +237,20 @@ function doPost(e) {
       }
     }
 
-    // Row values exactly matching the 14-column SHEET_HEADERS layout (full-row upsert):
+    // Wedding enquiry details (optional; appended after the original 14 columns).
+    var eventDate = data.eventDate ? String(data.eventDate).trim() : '';
+    var eventType = data.eventType ? String(data.eventType).trim() : '';
+    var guestCount = data.guestCount !== undefined && data.guestCount !== null && String(data.guestCount).trim() !== ''
+      ? String(data.guestCount).trim()
+      : '';
+    var venue = data.venue ? String(data.venue).trim() : '';
+    var notes = data.notes ? String(data.notes).trim() : '';
+
+    // Row values exactly matching the SHEET_HEADERS layout (full-row upsert):
     // [0] Timestamp, [1] Booking ID, [2] Package, [3] Quantity, [4] Unit Price,
     // [5] Total, [6] Full Name, [7] WhatsApp / Mobile, [8] Email, [9] Submission Status,
-    // [10] Source, [11] Contacted, [12] Contacted At, [13] Contacted By
+    // [10] Source, [11] Contacted, [12] Contacted At, [13] Contacted By,
+    // [14] Event Date, [15] Event Type, [16] Guest Count, [17] Venue, [18] Notes
     var rowValues = [
       timestamp,
       bookingId,
@@ -248,7 +265,12 @@ function doPost(e) {
       source,
       contacted,
       contactedAt,
-      contactedBy
+      contactedBy,
+      eventDate,
+      eventType,
+      guestCount,
+      venue,
+      notes
     ];
 
     // Out-of-order protection: delayed/replayed sync must never downgrade Contacted

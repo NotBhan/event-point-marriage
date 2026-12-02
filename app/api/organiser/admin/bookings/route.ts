@@ -54,6 +54,11 @@ export async function GET() {
       contactedAt: b.contactedAt ? b.contactedAt.toISOString() : null,
       contactedBy: b.contactedBy ?? null,
       sheetSyncStatus: b.sheetSyncStatus,
+      eventDate: b.eventDate ? b.eventDate.toISOString() : null,
+      eventType: b.eventType ?? null,
+      guestCount: b.guestCount ?? null,
+      venue: b.venue ?? null,
+      notes: b.notes ?? null,
       createdAt: b.createdAt.toISOString(),
     })),
   });
@@ -144,6 +149,11 @@ export async function PATCH(req: Request) {
       contactedAt: updated.contactedAt ? updated.contactedAt.toISOString() : null,
       contactedBy: updated.contactedBy ?? null,
       sheetSyncStatus: updated.sheetSyncStatus,
+      eventDate: updated.eventDate ? updated.eventDate.toISOString() : null,
+      eventType: updated.eventType ?? null,
+      guestCount: updated.guestCount ?? null,
+      venue: updated.venue ?? null,
+      notes: updated.notes ?? null,
       createdAt: updated.createdAt.toISOString(),
     },
   });

@@ -95,6 +95,14 @@ model Booking {
   quantity        Int            @default(1)
   unitPrice       Int            @map("unit_price")
   totalAmount     Int            @map("total_amount")
+
+  // Wedding enquiry details (nullable: older rows and quick enquiries predate them)
+  eventDate       DateTime?      @map("event_date")
+  eventType       String?        @map("event_type")
+  guestCount      Int?           @map("guest_count")
+  venue           String?
+  notes           String?
+
   status          BookingStatus  @default(PENDING)
   paymentStatus   PaymentStatus  @default(NOT_STARTED) @map("payment_status")
   createdAt       DateTime       @default(now()) @map("created_at")

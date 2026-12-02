@@ -12,10 +12,10 @@ export default async function OrganiserAdminPage() {
   // admin API independently re-validates the ADMIN role from Neon.
   if (organiser.role !== 'ADMIN') {
     return (
-      <div className="max-w-md mx-auto p-5 rounded-2xl bg-vermilion/15 border border-vermilion/40 text-sm font-body">
-        <div className="font-display text-xl text-vermilion uppercase mb-1">Not permitted</div>
-        <p className="text-warm-cream/80">
-          Organiser administration requires an ADMIN account. Contact an event administrator.
+      <div className="mx-auto max-w-md rounded-2xl border border-[#6B1D2F]/40 bg-[#FDF3E7] p-5 text-sm font-body">
+        <div className="mb-1 font-display text-xl uppercase text-[#6B1D2F]">Not permitted</div>
+        <p className="text-[#3B121D]/80">
+          Staff administration requires an ADMIN account. Contact an event administrator.
         </p>
       </div>
     );

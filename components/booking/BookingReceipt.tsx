@@ -38,6 +38,11 @@ export interface BookingReceiptProps {
   phone: string;
   email?: string;
   city?: string;
+  eventDate?: string;
+  eventType?: string;
+  guestCount?: number;
+  venue?: string;
+  notes?: string;
   timestamp?: string;
   status?: 'PENDING' | 'CONFIRMED' | 'EXPIRED' | 'CANCELLED';
   paymentStatus?: 'NOT_STARTED' | 'PENDING' | 'FAILED' | 'PAID';
@@ -59,6 +64,11 @@ export default function BookingReceipt({
   phone,
   email,
   city,
+  eventDate,
+  eventType,
+  guestCount,
+  venue,
+  notes,
   timestamp,
   status = 'PENDING',
   paymentStatus = 'NOT_STARTED',
@@ -344,6 +354,42 @@ export default function BookingReceipt({
                 {city || 'Ranchi'}
               </span>
             </div>
+
+            {(eventType || eventDate || guestCount || venue) && (
+              <div>
+                <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
+                  WEDDING DETAILS
+                </span>
+                <span className="text-warm-cream text-xs">
+                  {[
+                    eventType,
+                    eventDate
+                      ? new Date(eventDate).toLocaleDateString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                          timeZone: 'Asia/Kolkata',
+                        })
+                      : null,
+                    guestCount ? `${guestCount.toLocaleString('en-IN')} guests` : null,
+                    venue,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ') || 'To be confirmed'}
+                </span>
+              </div>
+            )}
+
+            {notes && (
+              <div className="sm:col-span-2">
+                <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
+                  NOTES
+                </span>
+                <span className="text-warm-cream/85 text-xs leading-relaxed whitespace-pre-wrap">
+                  {notes}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Pass Request Specification */}

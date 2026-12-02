@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -19,6 +19,11 @@ export interface AdminBookingItem {
   phone: string;
   email: string | null;
   city: string;
+  eventDate: string | null;
+  eventType: string | null;
+  guestCount: number | null;
+  venue: string | null;
+  notes: string | null;
   packageName: string;
   unitPrice: number;
   totalAmount: number;
@@ -77,14 +82,21 @@ export default function CustomerManagementSection({
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [selectedBooking, setSelectedBooking] = useState<AdminBookingItem | null>(null);
 
-  useEffect(() => {
+  // Reset filters when the incoming URL-driven props change. This uses the
+  // documented render-time adjustment pattern rather than an effect, so there is
+  // no setState-in-effect cascade.
+  const [prevFilterProp, setPrevFilterProp] = useState(initialContactFilter);
+  if (prevFilterProp !== initialContactFilter) {
+    setPrevFilterProp(initialContactFilter);
     setContactFilter(initialContactFilter);
     setPage(1);
-  }, [initialContactFilter]);
+  }
 
-  useEffect(() => {
+  const [prevViewProp, setPrevViewProp] = useState(initialViewMode);
+  if (prevViewProp !== initialViewMode) {
+    setPrevViewProp(initialViewMode);
     setPage(1);
-  }, [initialViewMode]);
+  }
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -236,19 +248,15 @@ export default function CustomerManagementSection({
       ) : (
         <>
           {/* Desktop Responsive Table */}
-          <div className="hidden lg:block rounded-2xl bg-card-surface border border-antique-gold/40 shadow-sm overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs font-body">
+          <div className="hidden overflow-x-auto rounded-2xl border border-antique-gold/40 bg-card-surface shadow-sm xl:block">
+            <table className="w-full min-w-[860px] border-collapse text-left text-xs font-body">
               <thead>
                 <tr className="bg-royal-maroon/80 border-b border-antique-gold/35 text-[#3B121D] uppercase tracking-wider text-[11px] font-bold">
-                  <th className="py-3.5 px-3">Booking ID</th>
-                  <th className="py-3.5 px-3">Customer Name</th>
-                  <th className="py-3.5 px-3">Phone</th>
-                  <th className="py-3.5 px-3">Email</th>
-                  <th className="py-3.5 px-3">Event Date</th>
-                  <th className="py-3.5 px-3">Event Type</th>
+                  <th className="py-3.5 px-3">Booking</th>
+                  <th className="py-3.5 px-3">Customer</th>
+                  <th className="py-3.5 px-3">Event</th>
                   <th className="py-3.5 px-3">Package</th>
-                  <th className="py-3.5 px-3">Booking Date</th>
-                  <th className="py-3.5 px-3">Contact Status</th>
+                  <th className="py-3.5 px-3">Status</th>
                   <th className="py-3.5 px-3 text-right">Action</th>
                 </tr>
               </thead>
@@ -265,27 +273,46 @@ export default function CustomerManagementSection({
                       data-contacted={customer.contacted ? 'Yes' : 'No'}
                       className="hover:bg-royal-maroon/30 transition-colors align-top"
                     >
-                      <td className="py-3 px-3 font-mono font-bold text-[#6B1D2F] whitespace-nowrap">
-                        {customer.bookingId}
+                      {/* Booking — id over created date */}
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <div className="font-mono font-bold text-[#6B1D2F]">{customer.bookingId}</div>
+                        <div className="mt-0.5 text-[10px] text-muted-cream">
+                          {formatDate(customer.createdAt)}
+                        </div>
                       </td>
-                      <td className="py-3 px-3 font-semibold text-warm-cream">
-                        {customer.fullName}
+
+                      {/* Customer — name, phone, email stacked */}
+                      <td className="py-3 px-3">
+                        <div className="font-semibold text-warm-cream">{customer.fullName}</div>
+                        <div className="whitespace-nowrap text-[11px] text-muted-cream">{customer.phone}</div>
+                        {customer.email && (
+                          <div className="max-w-[190px] truncate text-[11px] text-muted-cream">
+                            {customer.email}
+                          </div>
+                        )}
                       </td>
-                      <td className="py-3 px-3 whitespace-nowrap text-warm-cream">{customer.phone}</td>
-                      <td className="py-3 px-3 text-muted-cream max-w-[170px] truncate">
-                        {customer.email || '—'}
+
+                      {/* Event — type · date, guests, venue */}
+                      <td className="py-3 px-3">
+                        <div className="font-medium text-warm-cream">
+                          {customer.eventType || '—'}
+                          {customer.eventDate ? ` · ${formatDate(customer.eventDate)}` : ''}
+                        </div>
+                        <div className="text-[11px] text-muted-cream">
+                          {customer.guestCount ? `${customer.guestCount.toLocaleString('en-IN')} guests` : 'Guests TBC'}
+                        </div>
+                        {customer.venue && (
+                          <div className="max-w-[170px] truncate text-[11px] text-muted-cream">
+                            {customer.venue}
+                          </div>
+                        )}
                       </td>
-                      <td className="py-3 px-3 whitespace-nowrap text-muted-cream">
-                        {formatDate(customer.createdAt)}
-                      </td>
-                      <td className="py-3 px-3 whitespace-nowrap text-muted-cream">
-                        Marriage Planning
-                      </td>
-                      <td className="py-3 px-3 font-medium text-warm-cream max-w-[180px]">
-                        {customer.packageName}
-                      </td>
-                      <td className="py-3 px-3 whitespace-nowrap text-muted-cream">
-                        {formatDate(customer.createdAt)}
+
+                      {/* Package */}
+                      <td className="py-3 px-3">
+                        <div className="max-w-[170px] font-medium leading-snug text-warm-cream">
+                          {customer.packageName}
+                        </div>
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
@@ -391,7 +418,7 @@ export default function CustomerManagementSection({
           </div>
 
           {/* Mobile Cards */}
-          <div className="lg:hidden space-y-3">
+          <div className="space-y-3 xl:hidden">
             {paginated.map((customer) => {
               const { waHref, mailHref } = buildLinks(customer);
               const isContactOpen = openContactFor === customer.bookingId;
@@ -429,7 +456,12 @@ export default function CustomerManagementSection({
                     <div>Phone: <strong className="text-warm-cream">{customer.phone}</strong></div>
                     {customer.email && <div>Email: <strong className="text-warm-cream">{customer.email}</strong></div>}
                     <div>Package: <strong className="text-warm-cream">{customer.packageName}</strong></div>
-                    <div>Event Type: Marriage Planning · Date: {formatDate(customer.createdAt)}</div>
+                    <div>
+                      Event: <strong className="text-warm-cream">{customer.eventType || '—'}</strong>
+                      {customer.eventDate ? ` · ${formatDate(customer.eventDate)}` : ''}
+                      {customer.guestCount ? ` · ${customer.guestCount} guests` : ''}
+                    </div>
+                    {customer.venue && <div>Venue: <strong className="text-warm-cream">{customer.venue}</strong></div>}
                   </div>
 
                   {customer.contacted && (customer.contactedBy || customer.contactedAt) && (
@@ -598,7 +630,23 @@ export default function CustomerManagementSection({
               </div>
               <div>
                 <dt className="text-muted-cream uppercase text-[10px]">Event Type</dt>
-                <dd className="font-semibold text-warm-cream">Marriage Planning</dd>
+                <dd className="font-semibold text-warm-cream">{selectedBooking.eventType || '—'}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-cream uppercase text-[10px]">Event Date</dt>
+                <dd className="font-semibold text-warm-cream">
+                  {selectedBooking.eventDate ? formatDate(selectedBooking.eventDate) : 'To be confirmed'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-cream uppercase text-[10px]">Expected Guests</dt>
+                <dd className="font-semibold text-warm-cream">
+                  {selectedBooking.guestCount ? selectedBooking.guestCount.toLocaleString('en-IN') : '—'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-cream uppercase text-[10px]">Venue</dt>
+                <dd className="font-semibold text-warm-cream">{selectedBooking.venue || '—'}</dd>
               </div>
               <div>
                 <dt className="text-muted-cream uppercase text-[10px]">Package</dt>
@@ -619,6 +667,13 @@ export default function CustomerManagementSection({
                 </dd>
               </div>
             </dl>
+
+            {selectedBooking.notes && (
+              <div className="p-3 rounded-xl bg-deep-plum border border-antique-gold/30 text-xs font-body space-y-1">
+                <div className="text-[10px] uppercase tracking-wider text-muted-cream">Customer notes</div>
+                <p className="leading-relaxed text-warm-cream whitespace-pre-wrap">{selectedBooking.notes}</p>
+              </div>
+            )}
 
             <div className="p-3 rounded-xl bg-deep-plum border border-antique-gold/30 text-xs font-body space-y-1">
               <div className="font-bold text-[#3B121D]">

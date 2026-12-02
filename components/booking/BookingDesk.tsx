@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { eventData, PassTier } from '@/data/eventData';
 import { isReducedMotion } from '@/components/animations/interiorAnimations';
 import { getLenisInstance } from '@/lib/lenis-instance';
+import { getTodayIsoDateIst } from '@/lib/time';
 import {
   submitBookingRequest,
   generateBookingRequestId,
@@ -75,6 +76,12 @@ export type BookingDeskStage =
 
 type SubmissionState = 'IDLE' | 'SUBMITTING' | 'ERROR';
 
+// Shared field styling so every control in the desk stays visually identical.
+const FIELD_CLASS =
+  'w-full rounded-xl border border-antique-gold/30 bg-deep-plum/90 px-4 py-3 font-body text-base text-warm-cream placeholder:text-warm-cream/30 transition-colors focus:border-bright-gold focus:outline-none focus:ring-2 focus:ring-bright-gold/60 sm:text-sm';
+
+const FIELD_CLASS_WITH_ICON = `${FIELD_CLASS} pl-10`;
+
 export default function BookingDesk({
   initialPassId,
   initialBookingId,
@@ -135,12 +142,32 @@ export default function BookingDesk({
   const [fullName, setFullName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [email, setEmail] = useState<string>('');
-  const [city, setCity] = useState<string>('');
+  const [eventDate, setEventDate] = useState<string>('');
+  const [eventType, setEventType] = useState<string>('Wedding');
+  const [guestCount, setGuestCount] = useState<string>('');
+  const [venue, setVenue] = useState<string>('');
+  const [notes, setNotes] = useState<string>('');
   const [honeypot, setHoneypot] = useState<string>('');
-  const [errors, setErrors] = useState<{ fullName?: string; phone?: string; email?: string }>({});
+  // Date floor for the event-date picker. Computed lazily on first client render
+  // (the desk only mounts client-side), so there is no SSR/CSR mismatch.
+  const [todayIsoDate] = useState<string>(() => getTodayIsoDateIst());
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    phone?: string;
+    email?: string;
+    eventDate?: string;
+    guestCount?: string;
+  }>({});
 
   const selectedPass: PassTier =
     eventData.passes.find((p) => p.id === selectedPassId) || eventData.passes[0];
+
+  // City is derived from the venue field's first comma-separated segment so we do
+  // not ask for the same information twice. Falls back to the studio city.
+  const cityFromVenue = useMemo(() => {
+    const first = (venue || '').split(',')[0]?.trim();
+    return first && first.length <= 80 ? first : 'Ranchi';
+  }, [venue]);
 
   // One booking = one purchased pass; the pass tier alone determines admission capacity.
   const totalAmount = selectedPass.price;
@@ -437,7 +464,13 @@ export default function BookingDesk({
   // Validation before step 2 -> 3
   const handleValidateStep2 = (e: React.FormEvent) => {
     e.preventDefault();
-    const newErrors: { fullName?: string; phone?: string; email?: string } = {};
+    const newErrors: {
+      fullName?: string;
+      phone?: string;
+      email?: string;
+      eventDate?: string;
+      guestCount?: string;
+    } = {};
 
     if (!fullName.trim()) {
       newErrors.fullName = 'Please enter your full name';
@@ -451,7 +484,26 @@ export default function BookingDesk({
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = email.trim()
         ? 'Please enter a valid email address'
-        : 'Please enter your email address — it is how you retrieve your pass later';
+        : 'Please enter your email address — it is how you retrieve your booking later';
+    }
+
+    // Event date: optional, but never in the past (compared as plain calendar days).
+    if (eventDate.trim()) {
+      const chosen = new Date(`${eventDate}T00:00:00+05:30`);
+      const todayIst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      todayIst.setHours(0, 0, 0, 0);
+      if (Number.isNaN(chosen.getTime())) {
+        newErrors.eventDate = 'Please enter a valid event date';
+      } else if (chosen.getTime() < todayIst.getTime() - 86400000) {
+        newErrors.eventDate = 'Event date cannot be in the past';
+      }
+    }
+
+    if (guestCount.trim()) {
+      const parsed = Number(guestCount);
+      if (!Number.isInteger(parsed) || parsed < 1 || parsed > 10000) {
+        newErrors.guestCount = 'Enter a whole number between 1 and 10,000';
+      }
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -508,7 +560,12 @@ export default function BookingDesk({
       fullName: fullName.trim(),
       phone: phone.trim(),
       email: email.trim(),
-      city: city.trim() || 'Ranchi',
+      city: cityFromVenue,
+      eventDate: eventDate.trim() || undefined,
+      eventType: eventType.trim() || undefined,
+      guestCount: guestCount.trim() ? Number(guestCount.trim()) : undefined,
+      venue: venue.trim() || undefined,
+      notes: notes.trim() || undefined,
       timestamp,
     };
 
@@ -520,7 +577,12 @@ export default function BookingDesk({
       fullName: fullName.trim(),
       phone: phone.trim(),
       email: email.trim() || 'N/A',
-      city: city.trim() || 'Ranchi',
+      city: cityFromVenue,
+      eventDate: eventDate.trim() || undefined,
+      eventType: eventType.trim() || undefined,
+      guestCount: guestCount.trim() || undefined,
+      venue: venue.trim() || undefined,
+      notes: notes.trim() || undefined,
       bookingId,
       timestamp,
       hp_company_field: honeypot,
@@ -1012,103 +1074,216 @@ export default function BookingDesk({
                       autoComplete="off"
                     />
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* Full Name */}
-                      <div>
-                        <label
-                          htmlFor="fullName"
-                          className="block font-body text-xs font-bold uppercase tracking-wider text-bright-gold mb-1.5"
-                        >
-                          Full Name (Primary Attendee) *
-                        </label>
-                        <div className="relative">
-                          <User className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    {/* Section 1 — Contact details */}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 text-[11px] font-body font-bold uppercase tracking-[0.14em] text-bright-gold">
+                        <span className="text-vermilion" aria-hidden="true">◆</span>
+                        <span>Step 1 of 2 · Your contact details</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {/* Full Name */}
+                        <div className="sm:col-span-2">
+                          <label
+                            htmlFor="fullName"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Full Name *
+                          </label>
+                          <div className="relative">
+                            <User className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                            <input
+                              id="fullName"
+                              ref={fullNameInputRef}
+                              type="text"
+                              autoComplete="name"
+                              value={fullName}
+                              onChange={(e) => setFullName(e.target.value)}
+                              placeholder="e.g. Ramesh Sharma"
+                              aria-invalid={Boolean(errors.fullName)}
+                              className={FIELD_CLASS_WITH_ICON}
+                            />
+                          </div>
+                          {errors.fullName && (
+                            <span className="mt-1 block font-body text-[11px] text-vermilion">{errors.fullName}</span>
+                          )}
+                        </div>
+
+                        {/* Mobile Phone */}
+                        <div>
+                          <label
+                            htmlFor="phone"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            10-Digit Mobile *
+                          </label>
+                          <div className="relative">
+                            <Phone className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                            <input
+                              id="phone"
+                              type="tel"
+                              inputMode="numeric"
+                              autoComplete="tel"
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                              placeholder="e.g. 99315 03960"
+                              aria-invalid={Boolean(errors.phone)}
+                              className={FIELD_CLASS_WITH_ICON}
+                            />
+                          </div>
+                          {errors.phone && (
+                            <span className="mt-1 block font-body text-[11px] text-vermilion">{errors.phone}</span>
+                          )}
+                        </div>
+
+                        {/* Email Address */}
+                        <div>
+                          <label
+                            htmlFor="email"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Email Address *
+                          </label>
+                          <div className="relative">
+                            <Mail className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                            <input
+                              id="email"
+                              type="email"
+                              required
+                              autoComplete="email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              placeholder="e.g. you@example.com"
+                              aria-invalid={Boolean(errors.email)}
+                              className={FIELD_CLASS_WITH_ICON}
+                            />
+                          </div>
+                          {errors.email && (
+                            <span className="mt-1 block font-body text-[11px] text-vermilion">{errors.email}</span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section 2 — Wedding details (optional) */}
+                    <div className="space-y-3 rounded-2xl border border-antique-gold/25 bg-deep-plum/40 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <div className="flex items-center gap-2 text-[11px] font-body font-bold uppercase tracking-[0.14em] text-bright-gold">
+                          <span className="text-vermilion" aria-hidden="true">◆</span>
+                          <span>Step 2 of 2 · Wedding details</span>
+                        </div>
+                        <span className="font-body text-[10px] uppercase tracking-wider text-warm-cream/50">
+                          Optional — helps us quote accurately
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {/* Event type */}
+                        <div>
+                          <label
+                            htmlFor="eventType"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Event Type
+                          </label>
+                          <select
+                            id="eventType"
+                            value={eventType}
+                            onChange={(e) => setEventType(e.target.value)}
+                            className={FIELD_CLASS}
+                          >
+                            {['Wedding', 'Reception', 'Engagement', 'Sangeet', 'Haldi / Mehendi', 'Other'].map((option) => (
+                              <option key={option} value={option}>
+                                {option}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        {/* Event date */}
+                        <div>
+                          <label
+                            htmlFor="eventDate"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Event Date
+                          </label>
                           <input
-                            id="fullName"
-                            ref={fullNameInputRef}
+                            id="eventDate"
+                            type="date"
+                            value={eventDate}
+                            onChange={(e) => setEventDate(e.target.value)}
+                            min={todayIsoDate}
+                            aria-invalid={Boolean(errors.eventDate)}
+                            className={FIELD_CLASS}
+                          />
+                          {errors.eventDate && (
+                            <span className="mt-1 block font-body text-[11px] text-vermilion">{errors.eventDate}</span>
+                          )}
+                        </div>
+
+                        {/* Guest count */}
+                        <div>
+                          <label
+                            htmlFor="guestCount"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Expected Guests
+                          </label>
+                          <input
+                            id="guestCount"
+                            type="number"
+                            inputMode="numeric"
+                            min={1}
+                            max={10000}
+                            step={1}
+                            value={guestCount}
+                            onChange={(e) => setGuestCount(e.target.value)}
+                            placeholder="e.g. 250"
+                            aria-invalid={Boolean(errors.guestCount)}
+                            className={FIELD_CLASS}
+                          />
+                          {errors.guestCount && (
+                            <span className="mt-1 block font-body text-[11px] text-vermilion">{errors.guestCount}</span>
+                          )}
+                        </div>
+
+                        {/* Venue */}
+                        <div>
+                          <label
+                            htmlFor="venue"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Venue / City
+                          </label>
+                          <input
+                            id="venue"
                             type="text"
-                            value={fullName}
-                            onChange={(e) => setFullName(e.target.value)}
-                            placeholder="e.g. Ramesh Sharma"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-deep-plum/90 border border-antique-gold/30 text-warm-cream placeholder-warm-cream/30 text-base sm:text-sm font-body focus:outline-none focus:ring-2 focus:ring-bright-gold"
+                            value={venue}
+                            onChange={(e) => setVenue(e.target.value)}
+                            placeholder="e.g. Ranchi, Jharkhand"
+                            className={FIELD_CLASS}
                           />
                         </div>
-                        {errors.fullName && (
-                          <span className="text-vermilion text-[11px] font-body mt-1 block">
-                            {errors.fullName}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* Mobile Phone */}
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block font-body text-xs font-bold uppercase tracking-wider text-bright-gold mb-1.5"
-                        >
-                          10-Digit Mobile Number (WhatsApp Updates) *
-                        </label>
-                        <div className="relative">
-                          <Phone className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" />
-                          <input
-                            id="phone"
-                            type="tel"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            placeholder="e.g. 99315 03960"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-deep-plum/90 border border-antique-gold/30 text-warm-cream placeholder-warm-cream/30 text-base sm:text-sm font-body focus:outline-none focus:ring-2 focus:ring-bright-gold"
+                        {/* Notes */}
+                        <div className="sm:col-span-2">
+                          <label
+                            htmlFor="notes"
+                            className="mb-1.5 block font-body text-xs font-bold uppercase tracking-wider text-bright-gold"
+                          >
+                            Anything else we should know?
+                          </label>
+                          <textarea
+                            id="notes"
+                            rows={3}
+                            maxLength={1000}
+                            value={notes}
+                            onChange={(e) => setNotes(e.target.value)}
+                            placeholder="Theme, menu preferences, mandap ideas, budget range…"
+                            className={`${FIELD_CLASS} resize-y min-h-[84px]`}
                           />
                         </div>
-                        {errors.phone && (
-                          <span className="text-vermilion text-[11px] font-body mt-1 block">
-                            {errors.phone}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Email Address */}
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block font-body text-xs font-bold uppercase tracking-wider text-bright-gold mb-1.5"
-                        >
-                          Email Address *
-                        </label>
-                        <div className="relative">
-                          <Mail className="w-4 h-4 text-bright-gold absolute left-3.5 top-1/2 -translate-y-1/2" />
-                          <input
-                            id="email"
-                            type="email"
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="e.g. attendee@example.com"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-deep-plum/90 border border-antique-gold/30 text-warm-cream placeholder-warm-cream/30 text-base sm:text-sm font-body focus:outline-none focus:ring-2 focus:ring-bright-gold"
-                          />
-                        </div>
-                        {errors.email && (
-                          <span className="text-vermilion text-[11px] font-body mt-1 block">
-                            {errors.email}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* City */}
-                      <div>
-                        <label
-                          htmlFor="city"
-                          className="block font-body text-xs font-bold uppercase tracking-wider text-bright-gold mb-1.5"
-                        >
-                          City / Location
-                        </label>
-                        <input
-                          id="city"
-                          type="text"
-                          value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          placeholder="e.g. Ranchi"
-                          className="w-full px-4 py-3 rounded-xl bg-deep-plum/90 border border-antique-gold/30 text-warm-cream placeholder-warm-cream/30 text-base sm:text-sm font-body focus:outline-none focus:ring-2 focus:ring-bright-gold"
-                        />
                       </div>
                     </div>
                   </div>
@@ -1320,6 +1495,44 @@ export default function BookingDesk({
                           <span className="text-warm-cream font-medium">Event Point, Main Road, Ranchi</span>
                         </div>
                       </div>
+
+                      {(eventDate || guestCount || venue || eventType) && (
+                        <div className="grid grid-cols-2 gap-3 mb-4 pt-3 border-t border-dashed border-antique-gold/25">
+                          <div>
+                            <span className="text-warm-cream/50 block text-[10px] uppercase">EVENT TYPE</span>
+                            <span className="text-warm-cream font-medium text-sm">{eventType || '—'}</span>
+                          </div>
+                          <div>
+                            <span className="text-warm-cream/50 block text-[10px] uppercase">EVENT DATE</span>
+                            <span className="text-warm-cream font-medium text-sm">
+                              {eventDate
+                                ? new Date(`${eventDate}T00:00:00+05:30`).toLocaleDateString('en-IN', {
+                                    day: '2-digit',
+                                    month: 'short',
+                                    year: 'numeric',
+                                    timeZone: 'Asia/Kolkata',
+                                  })
+                                : 'To be confirmed'}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-warm-cream/50 block text-[10px] uppercase">GUESTS</span>
+                            <span className="text-warm-cream font-medium text-sm">
+                              {guestCount ? Number(guestCount).toLocaleString('en-IN') : 'To be confirmed'}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-warm-cream/50 block text-[10px] uppercase">VENUE</span>
+                            <span className="text-warm-cream font-medium text-sm">{venue || 'To be confirmed'}</span>
+                          </div>
+                          {notes.trim() && (
+                            <div className="col-span-2">
+                              <span className="text-warm-cream/50 block text-[10px] uppercase">NOTES</span>
+                              <span className="text-warm-cream/85 text-xs leading-relaxed">{notes.trim()}</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       <div className="pt-3 border-t border-dashed border-antique-gold/30 flex items-center justify-between">
                         <div>
@@ -1878,6 +2091,11 @@ export default function BookingDesk({
                   phone={submittedRecord.phone}
                   email={submittedRecord.email}
                   city={submittedRecord.city}
+                  eventDate={submittedRecord.eventDate}
+                  eventType={submittedRecord.eventType}
+                  guestCount={submittedRecord.guestCount}
+                  venue={submittedRecord.venue}
+                  notes={submittedRecord.notes}
                   timestamp={submittedRecord.timestamp}
                   status={submittedRecord.status}
                   paymentStatus={submittedRecord.paymentStatus}

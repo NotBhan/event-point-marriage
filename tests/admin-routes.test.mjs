@@ -178,10 +178,10 @@ async function run() {
     for (const label of [
       'Total Bookings',
       'Total Customers',
-      'Contacted Customers',
-      'Not Contacted Customers',
-      'Upcoming Events',
-      'Recent Bookings (7d)',
+      'Contacted',
+      'Not Contacted',
+      'Confirmed Events',
+      'New · last 7 days',
     ]) {
       assert.ok(dashBody.includes(label.toUpperCase()), `Dashboard missing metric card: ${label}`);
     }

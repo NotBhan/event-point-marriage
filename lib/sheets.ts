@@ -1,7 +1,7 @@
 import 'server-only';
 import dns from 'node:dns';
 import { prisma } from '@/lib/db';
-import type { Booking } from '@/lib/generated/prisma';
+
 
 // Prioritize IPv4 for DNS resolution in Node to prevent IPv6 socket hangs in serverless / container runtimes
 if (typeof dns.setDefaultResultOrder === 'function') {
@@ -115,6 +115,12 @@ export async function syncBookingToSheets(
     entryTaken: isContacted ? 'YES' : 'NO',
     entryTime: isContacted && booking.contactedAt ? booking.contactedAt.toISOString() : '',
     scannedBy: isContacted ? booking.contactedBy || '' : '',
+    // Wedding enquiry details — appended as columns O–S, after the existing 14.
+    eventDate: booking.eventDate ? booking.eventDate.toISOString().slice(0, 10) : '',
+    eventType: booking.eventType || '',
+    guestCount: booking.guestCount ?? '',
+    venue: booking.venue || '',
+    notes: booking.notes || '',
   };
 
   // 5. Post to Apps Script Web App

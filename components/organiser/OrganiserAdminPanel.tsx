@@ -122,17 +122,22 @@ export default function OrganiserAdminPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-3xl tracking-wider text-bright-gold uppercase flex items-center gap-2">
-          <ShieldCheck className="w-7 h-7" />
-          <span>Organiser admin</span>
-        </h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[11px] font-body font-bold uppercase tracking-[0.14em] text-bright-gold">
+            Access control
+          </p>
+          <h1 className="flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide text-[#3B121D] sm:text-3xl">
+            <ShieldCheck className="h-6 w-6 text-[#6B1D2F]" aria-hidden="true" />
+            <span>Staff accounts</span>
+          </h1>
+        </div>
         <button
           type="button"
           onClick={loadOrganisers}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-sm font-body font-bold"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-antique-gold/50 bg-card-surface px-4 py-2.5 text-sm font-body font-bold text-[#3B121D] transition-colors hover:bg-royal-maroon"
         >
-          <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh</span>
         </button>
       </div>
@@ -143,11 +148,12 @@ export default function OrganiserAdminPanel() {
           data-kind={message.kind}
           className={`flex items-start gap-2 p-3 rounded-xl border text-sm font-body ${
             message.kind === 'error'
-              ? 'bg-vermilion/15 border-vermilion/40'
-              : 'bg-emerald-900/30 border-emerald-400/40'
+              ? 'border-[#6B1D2F]/40 bg-[#FDF3E7] text-[#6B1D2F]'
+              : 'border-[#6D7F6B]/50 bg-[#E9EFE7] text-[#2E472D]'
           }`}
+          role={message.kind === 'error' ? 'alert' : 'status'}
         >
-          {message.kind === 'error' && <AlertTriangle className="w-4 h-4 text-vermilion shrink-0 mt-0.5" />}
+          {message.kind === 'error' && <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1D2F]" />}
           <span>{message.text}</span>
         </div>
       )}
@@ -168,15 +174,15 @@ export default function OrganiserAdminPanel() {
           <div
             key={organiser.loginId}
             data-login-id={organiser.loginId}
-            className="p-4 rounded-2xl bg-royal-maroon/60 border border-antique-gold/30 space-y-3"
+            className="space-y-3 rounded-2xl border border-antique-gold/40 bg-card-surface p-4 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-body font-bold text-warm-cream">
+                <div className="font-body font-bold text-[#3B121D]">
                   {organiser.name}{' '}
-                  <span className="text-warm-cream/50 font-normal">({organiser.loginId})</span>
+                  <span className="font-normal text-muted-cream">({organiser.loginId})</span>
                 </div>
-                <div className="text-xs text-warm-cream/60 font-body">
+                <div className="text-xs font-body text-muted-cream">
                   {organiser.role} · Gate {organiser.gateId} · Last login:{' '}
                   {organiser.lastLoginAt ? new Date(organiser.lastLoginAt).toLocaleString('en-IN') : 'never'}
                   {organiser.lockedUntil && new Date(organiser.lockedUntil) > new Date()
@@ -188,8 +194,8 @@ export default function OrganiserAdminPanel() {
                 data-active={organiser.active}
                 className={`px-3 py-1 rounded-full text-xs font-body font-bold uppercase ${
                   organiser.active
-                    ? 'bg-emerald-900/40 text-emerald-300 border border-emerald-400/40'
-                    : 'bg-vermilion/20 text-vermilion border border-vermilion/40'
+                    ? 'border border-[#6D7F6B]/50 bg-[#E9EFE7] text-[#2E472D]'
+                    : 'border border-[#6B1D2F]/40 bg-[#FDF3E7] text-[#6B1D2F]'
                 }`}
               >
                 {organiser.active ? 'Active' : 'Inactive'}
@@ -207,7 +213,7 @@ export default function OrganiserAdminPanel() {
                     organiser.active ? 'Organiser deactivated.' : 'Organiser reactivated.'
                   )
                 }
-                className="px-4 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body font-bold disabled:opacity-50"
+                className="rounded-xl border border-antique-gold/50 bg-royal-maroon/60 px-4 py-2 text-xs font-body font-bold text-[#3B121D] transition-colors hover:bg-royal-maroon disabled:opacity-50"
               >
                 {organiser.active ? 'Deactivate' : 'Reactivate'}
               </button>
@@ -220,7 +226,7 @@ export default function OrganiserAdminPanel() {
                   onChange={(e) =>
                     setGateDrafts((prev) => ({ ...prev, [organiser.loginId]: e.target.value }))
                   }
-                  className="w-28 px-3 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body"
+                  className="w-28 rounded-xl border border-antique-gold/40 bg-card-surface px-3 py-2 text-xs font-body text-[#3B121D] focus:border-[#6B1D2F] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -232,7 +238,7 @@ export default function OrganiserAdminPanel() {
                       'Gate updated.'
                     )
                   }
-                  className="px-4 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body font-bold disabled:opacity-50"
+                  className="rounded-xl border border-antique-gold/50 bg-royal-maroon/60 px-4 py-2 text-xs font-body font-bold text-[#3B121D] transition-colors hover:bg-royal-maroon disabled:opacity-50"
                 >
                   Set gate
                 </button>
@@ -246,7 +252,7 @@ export default function OrganiserAdminPanel() {
                   onChange={(e) =>
                     setPasswordDrafts((prev) => ({ ...prev, [organiser.loginId]: e.target.value }))
                   }
-                  className="w-36 px-3 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body"
+                  className="w-36 rounded-xl border border-antique-gold/40 bg-card-surface px-3 py-2 text-xs font-body text-[#3B121D] focus:border-[#6B1D2F] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -258,7 +264,7 @@ export default function OrganiserAdminPanel() {
                       'Credential reset.'
                     )
                   }
-                  className="px-4 py-2 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream text-xs font-body font-bold disabled:opacity-50"
+                  className="rounded-xl border border-antique-gold/50 bg-royal-maroon/60 px-4 py-2 text-xs font-body font-bold text-[#3B121D] transition-colors hover:bg-royal-maroon disabled:opacity-50"
                 >
                   Reset credential
                 </button>
@@ -268,16 +274,16 @@ export default function OrganiserAdminPanel() {
         ))}
 
         {!isLoading && organisers.length === 0 && (
-          <div className="p-4 rounded-2xl bg-deep-plum/80 border border-antique-gold/30 text-sm font-body text-warm-cream/70">
+          <div className="rounded-2xl border border-dashed border-antique-gold/40 bg-card-surface p-5 text-center text-sm font-body text-muted-cream">
             No organisers provisioned yet.
           </div>
         )}
       </section>
 
       {/* Create organiser */}
-      <section className="p-5 rounded-2xl bg-royal-maroon/60 border border-antique-gold/30">
-        <h2 className="font-display text-xl tracking-wider text-bright-gold uppercase flex items-center gap-2 mb-4">
-          <UserPlus className="w-5 h-5" />
+      <section className="rounded-2xl border border-antique-gold/40 bg-card-surface p-5 shadow-sm">
+        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold uppercase tracking-wide text-[#3B121D]">
+          <UserPlus className="h-5 w-5 text-[#6B1D2F]" aria-hidden="true" />
           <span>Create organiser</span>
         </h2>
 
@@ -288,7 +294,7 @@ export default function OrganiserAdminPanel() {
             placeholder="Full name"
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="px-4 py-3 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body"
+            className="rounded-xl border border-antique-gold/40 bg-card-surface px-4 py-3 font-body text-[#3B121D] placeholder:text-muted-cream focus:border-[#6B1D2F] focus:outline-none"
           />
           <input
             type="text"
@@ -296,12 +302,12 @@ export default function OrganiserAdminPanel() {
             placeholder="Login id (e.g. gate1)"
             value={form.loginId}
             onChange={(e) => setForm((f) => ({ ...f, loginId: e.target.value }))}
-            className="px-4 py-3 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body"
+            className="rounded-xl border border-antique-gold/40 bg-card-surface px-4 py-3 font-body text-[#3B121D] placeholder:text-muted-cream focus:border-[#6B1D2F] focus:outline-none"
           />
           <select
             value={form.role}
             onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
-            className="px-4 py-3 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body"
+            className="rounded-xl border border-antique-gold/40 bg-card-surface px-4 py-3 font-body text-[#3B121D] placeholder:text-muted-cream focus:border-[#6B1D2F] focus:outline-none"
           >
             <option value="ENTRY_SCANNER">ENTRY_SCANNER</option>
             <option value="ADMIN">ADMIN</option>
@@ -312,7 +318,7 @@ export default function OrganiserAdminPanel() {
             placeholder="Gate id (e.g. GATE-01)"
             value={form.gateId}
             onChange={(e) => setForm((f) => ({ ...f, gateId: e.target.value }))}
-            className="px-4 py-3 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body"
+            className="rounded-xl border border-antique-gold/40 bg-card-surface px-4 py-3 font-body text-[#3B121D] placeholder:text-muted-cream focus:border-[#6B1D2F] focus:outline-none"
           />
           <input
             type="password"
@@ -321,7 +327,7 @@ export default function OrganiserAdminPanel() {
             placeholder="Initial password (min 8 chars)"
             value={form.password}
             onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-            className="px-4 py-3 rounded-xl bg-deep-plum border border-antique-gold/40 text-warm-cream font-body sm:col-span-2"
+            className="rounded-xl border border-antique-gold/40 bg-card-surface px-4 py-3 font-body text-[#3B121D] placeholder:text-muted-cream focus:border-[#6B1D2F] focus:outline-none sm:col-span-2"
           />
           <button
             id="create-organiser-submit"
