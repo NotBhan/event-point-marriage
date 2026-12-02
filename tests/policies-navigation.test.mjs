@@ -211,7 +211,7 @@ async function main() {
       'the footer must link to /find-pass'
     );
     const findPassText = pages['/find-pass'].text.replace(/\s+/g, ' ');
-    assert.match(findPassText, /FIND YOUR PASS/i, '/find-pass must render its own hero');
+    assert.match(findPassText, /FIND YOUR BOOKING/i, '/find-pass must render its own hero');
     assert.match(
       findPassText,
       /Email Address/i,
@@ -255,7 +255,7 @@ async function main() {
     const footerText = decodeEntities(pages['/'].text).replace(/\s+/g, ' ');
     assert.match(
       footerText,
-      /By using this website or booking a pass you agree to our/i,
+      /By using this website or submitting a booking you agree to our/i,
       'the footer must carry the site-wide acceptance statement'
     );
     console.log('  ✓ ownership/sharing disclaimer on booking + find-pass, site-wide terms acceptance in footer and Terms');

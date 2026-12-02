@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Search,
   Sparkles,
-  ExternalLink,
 } from 'lucide-react';
 
 export default function Footer() {
@@ -22,66 +21,66 @@ export default function Footer() {
     <footer className="footer-burgundy relative z-30 w-full bg-deep-plum text-warm-cream border-t-2 border-antique-gold/30 overflow-hidden">
       {/* Ambient Radial Golden & Maroon Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(197,160,89,0.15),rgba(255,255,255,0))] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-royal-maroon/40 rounded-full blur-3xl pointer-events-none -mr-32 -mt-32" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-royal-maroon/30 rounded-full blur-3xl pointer-events-none -ml-32 -mb-32" />
+      <div className="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-royal-maroon/40 rounded-full blur-3xl pointer-events-none -mr-24 sm:-mr-32 -mt-24 sm:-mt-32" />
+      <div className="absolute bottom-0 left-0 w-72 sm:w-96 h-72 sm:h-96 bg-royal-maroon/30 rounded-full blur-3xl pointer-events-none -ml-24 sm:-ml-32 -mb-24 sm:-mb-32" />
 
       {/* Grand Pre-Footer Interactive CTA Banner */}
-      <div className="relative border-b border-antique-gold/20 bg-gradient-to-r from-royal-maroon/80 via-deep-plum to-royal-maroon/80 px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+      <div className="relative border-b border-antique-gold/20 bg-gradient-to-r from-royal-maroon/80 via-deep-plum to-royal-maroon/80 px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left min-w-0">
             <div className="w-12 h-12 rounded-full bg-royal-maroon border border-bright-gold/50 flex items-center justify-center shrink-0 shadow-lg shadow-bright-gold/10">
               <Sparkles className="w-6 h-6 text-bright-gold animate-pulse" />
             </div>
-            <div>
-              <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-                <span className="text-[11px] font-body uppercase tracking-[0.2em] font-bold text-bright-gold">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                <span className="text-[10px] sm:text-[11px] font-body uppercase tracking-[0.16em] sm:tracking-[0.2em] font-bold text-bright-gold">
                   {eventData.edition}
                 </span>
-                <span className="text-vermilion text-xs">♦</span>
-                <span className="text-[11px] font-body text-warm-cream/80 font-medium">
+                <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
+                <span className="text-[10px] sm:text-[11px] font-body text-warm-cream/80 font-medium">
                   {eventData.dateDisplay}
                 </span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl text-warm-cream tracking-wide">
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl text-warm-cream tracking-wide leading-snug text-balance">
                 Plan Your Dream Wedding With Event Point Ranchi
               </h2>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 shrink-0 w-full xl:w-auto">
             <Link
               href="/booking"
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#521322] font-display text-sm font-bold tracking-wider uppercase border border-antique-gold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#521322] font-display text-sm font-bold tracking-wider uppercase border border-antique-gold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <Gem className="w-4 h-4 text-[#6B1D2F]" />
+              <Gem className="w-4 h-4 text-[#6B1D2F] shrink-0" />
               <span>{eventData.ctas.primary}</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
             </Link>
 
             <Link
-              href="/booking?tab=lookup"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-royal-maroon/60 hover:bg-royal-maroon text-warm-cream/90 hover:text-bright-gold border border-antique-gold/40 text-xs font-body font-medium tracking-wide transition-all"
+              href="/find-pass"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-royal-maroon/60 hover:bg-royal-maroon text-warm-cream/90 hover:text-bright-gold border border-antique-gold/40 text-xs font-body font-medium tracking-wide transition-all"
             >
-              <Search className="w-3.5 h-3.5 text-bright-gold" />
+              <Search className="w-3.5 h-3.5 text-bright-gold shrink-0" />
               <span>Find My Booking</span>
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8 sm:pb-10 relative z-10">
         {/* Top Decorative Folk Border */}
-        <div className="w-full max-w-md mx-auto mb-12 opacity-80">
+        <div className="w-full max-w-xs sm:max-w-md mx-auto mb-10 sm:mb-12 opacity-80">
           <FolkBorder />
         </div>
 
-        {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
-          {/* Column 1: Brand & Verified Organizer (5 cols on lg) */}
-          <div className="lg:col-span-4 flex flex-col items-start text-left">
+        {/* Main responsive grid: 1 col mobile · 2 cols tablet · 12 cols desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-x-8 gap-y-10 sm:gap-y-12 mb-12 xl:mb-14">
+          {/* Column 1: Brand & Verified Organizer (full width on mobile/tablet, 4/12 desktop) */}
+          <div className="sm:col-span-2 xl:col-span-4 flex flex-col items-start text-left">
             <Link
               href="/"
-              className="flex items-center gap-3.5 group mb-4 select-none"
+              className="flex items-center gap-3.5 group mb-4 select-none max-w-full"
               aria-label="Event Point Ranchi — Home"
             >
               <div className="relative w-12 h-12 shrink-0 rounded-lg p-1 bg-royal-maroon/60 border border-antique-gold/40">
@@ -93,9 +92,9 @@ export default function Footer() {
                   className="object-contain"
                 />
               </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display text-2xl text-warm-cream tracking-wide group-hover:text-bright-gold transition-colors font-semibold">
+              <div className="flex flex-col min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                  <span className="font-display text-xl sm:text-2xl text-warm-cream tracking-wide group-hover:text-bright-gold transition-colors font-semibold">
                     {eventData.eventName}
                   </span>
                   <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
@@ -103,13 +102,13 @@ export default function Footer() {
                     {eventData.year}
                   </span>
                 </div>
-                <span className="font-body text-[10px] text-antique-gold tracking-[0.14em] font-bold uppercase">
+                <span className="font-body text-[10px] text-antique-gold tracking-[0.12em] sm:tracking-[0.14em] font-bold uppercase">
                   Presented by {eventData.organizer.name}
                 </span>
               </div>
             </Link>
 
-            <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed mb-5 max-w-sm">
+            <p className="font-body text-xs sm:text-sm text-warm-cream/75 leading-relaxed mb-5 max-w-prose">
               {eventData.tagline}. Bespoke wedding mandaps, stage designs, royal catering packages, and end-to-end marriage planning across Ranchi &amp; Jharkhand.
             </p>
 
@@ -125,7 +124,7 @@ export default function Footer() {
                     className="object-contain"
                   />
                 </div>
-                <div className="flex flex-col">
+                <div className="flex flex-col min-w-0">
                   <span className="text-[11px] font-body text-bright-gold font-bold tracking-wider uppercase flex items-center gap-1.5">
                     <span>{eventData.organizer.name}</span>
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -136,7 +135,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="text-[10px] font-body text-warm-cream/75 space-y-1 leading-snug">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-x-4 gap-y-1 text-[10px] font-body text-warm-cream/75 leading-snug">
                 <div>
                   <span className="text-bright-gold font-semibold uppercase">Business:</span>{' '}
                   {eventData.business.name}
@@ -145,7 +144,7 @@ export default function Footer() {
                   <span className="text-bright-gold font-semibold uppercase">Proprietor:</span>{' '}
                   {eventData.business.legalName}
                 </div>
-                <div>
+                <div className="min-[400px]:col-span-2">
                   <span className="text-bright-gold font-semibold uppercase">GSTIN:</span>{' '}
                   <span className="font-mono text-warm-cream font-medium">{eventData.business.gstin}</span>
                 </div>
@@ -153,149 +152,77 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Navigation Links (2 cols on lg) */}
-          <div className="lg:col-span-2 sm:col-span-1 flex flex-col">
-            <h3 className="font-display text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
+          {/* Column 2: Navigation Links */}
+          <nav className="xl:col-span-2 flex flex-col min-w-0" aria-label="Explore">
+            <h3 className="font-display text-sm sm:text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
               <span>EXPLORE</span>
-              <span className="text-vermilion text-xs">♦</span>
+              <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
             </h3>
             <ul className="space-y-2.5 font-body text-xs sm:text-sm text-warm-cream/80">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Home Overview</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-vermilion text-[8px]">♦</span>
-                  <span>About Us</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Planning Services</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pricing"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Catering Packages</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-vermilion text-[8px]">♦</span>
-                  <span>Studio &amp; Contact</span>
-                </Link>
-              </li>
+              {[
+                { href: '/', label: 'Home Overview' },
+                { href: '/about', label: 'About Us' },
+                { href: '/services', label: 'Planning Services' },
+                { href: '/pricing', label: 'Catering Packages' },
+                { href: '/contact', label: 'Studio & Contact' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2 py-0.5"
+                  >
+                    <span className="text-vermilion text-[8px]" aria-hidden="true">♦</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href="/booking"
-                  className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 pt-1"
+                  className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 py-0.5 pt-1.5"
                 >
-                  <span className="text-vermilion text-[8px]">♦</span>
+                  <span className="text-vermilion text-[8px]" aria-hidden="true">♦</span>
                   <span>Book Consultation</span>
                 </Link>
               </li>
               <li>
                 <Link
                   href="/find-pass"
-                  className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 pt-1"
+                  className="text-bright-gold font-semibold hover:text-amber-glow hover:translate-x-1 transition-all inline-flex items-center gap-2 py-0.5"
                 >
-                  <span className="text-vermilion text-[8px]">♦</span>
+                  <span className="text-vermilion text-[8px]" aria-hidden="true">♦</span>
                   <span>Find Your Booking</span>
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Column 3: Mandatory Policies & Compliance (3 cols on lg) */}
-          <div className="lg:col-span-3 sm:col-span-1 flex flex-col">
-            <h3 className="font-display text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
+          {/* Column 3: Mandatory Policies & Compliance */}
+          <nav className="xl:col-span-3 flex flex-col min-w-0" aria-label="Legal and policies">
+            <h3 className="font-display text-sm sm:text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
               <span>LEGAL &amp; POLICIES</span>
-              <span className="text-vermilion text-xs">♦</span>
+              <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
             </h3>
             <ul className="space-y-2.5 font-body text-xs sm:text-sm text-warm-cream/80">
-              <li>
-                <Link
-                  href="/pricing"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Catering Package Rates</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Terms &amp; Conditions</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Privacy Policy</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/refund-and-cancellation"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Cancellation &amp; Refund Policy</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shipping-policy"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Service Fulfillment</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/faq"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>Marriage Planning FAQ</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies"
-                  className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-bright-gold/70 text-[8px]">♦</span>
-                  <span>All Policies &amp; Legal</span>
-                </Link>
-              </li>
+              {[
+                { href: '/pricing', label: 'Catering Package Rates' },
+                { href: '/terms-and-conditions', label: 'Terms & Conditions' },
+                { href: '/privacy-policy', label: 'Privacy Policy' },
+                { href: '/refund-and-cancellation', label: 'Cancellation & Refund Policy' },
+                { href: '/shipping-policy', label: 'Service Fulfillment' },
+                { href: '/faq', label: 'Marriage Planning FAQ' },
+                { href: '/policies', label: 'All Policies & Legal' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-bright-gold hover:translate-x-1 transition-all inline-flex items-center gap-2 py-0.5"
+                  >
+                    <span className="text-bright-gold/70 text-[8px]" aria-hidden="true">♦</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
 
             <div className="mt-4 p-2.5 rounded-lg bg-royal-maroon/30 border border-antique-gold/20 flex items-center gap-2.5">
@@ -304,23 +231,23 @@ export default function Footer() {
                 Instant booking receipt &amp; confirmation on submission.
               </span>
             </div>
-          </div>
+          </nav>
 
-          {/* Column 4: Studio Logistics & Direct Contact (3 cols on lg) */}
-          <div className="lg:col-span-3 flex flex-col">
-            <h3 className="font-display text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
-              <span>VENUE &amp; HELPDESK</span>
-              <span className="text-vermilion text-xs">♦</span>
+          {/* Column 4: Studio Logistics & Direct Contact (full width tablet, 3/12 desktop) */}
+          <div className="sm:col-span-2 xl:col-span-3 flex flex-col min-w-0">
+            <h3 className="font-display text-sm sm:text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
+              <span>STUDIO &amp; HELPDESK</span>
+              <span className="text-vermilion text-xs" aria-hidden="true">♦</span>
             </h3>
 
-            <div className="space-y-3 font-body text-xs text-warm-cream/85">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 xl:grid-cols-1 gap-3 font-body text-xs text-warm-cream/85">
               {/* Date & Time */}
               <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-royal-maroon/30 border border-antique-gold/20">
                 <Calendar className="w-4 h-4 text-vermilion shrink-0 mt-0.5" />
-                <div className="flex flex-col">
+                <div className="flex flex-col min-w-0">
                   <span className="font-bold text-warm-cream">{eventData.dateDisplay}</span>
                   <span className="text-[10px] text-warm-cream/70 flex items-center gap-1 mt-0.5">
-                    <Clock className="w-3 h-3 text-bright-gold" />
+                    <Clock className="w-3 h-3 text-bright-gold shrink-0" />
                     <span>{eventData.timeDisplay}</span>
                   </span>
                 </div>
@@ -329,18 +256,21 @@ export default function Footer() {
               {/* Venue */}
               <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-royal-maroon/30 border border-antique-gold/20">
                 <MapPin className="w-4 h-4 text-bright-gold shrink-0 mt-0.5" />
-                <div className="flex flex-col">
+                <div className="flex flex-col min-w-0">
                   <span className="font-bold text-warm-cream leading-tight">
-                    {eventData.venue.name}
+                    {eventData.business.name}
                   </span>
                   <span className="text-[10px] text-warm-cream/70 mt-0.5">
-                    Main Road, Ranchi, Jharkhand 834001
+                    {eventData.business.address.display}
+                  </span>
+                  <span className="text-[10px] text-warm-cream/70 mt-0.5">
+                    {eventData.venue.addressNote}
                   </span>
                 </div>
               </div>
 
               {/* Contact Direct Links & Official Social */}
-              <div className="pt-1 space-y-1.5 text-[11px]">
+              <div className="pt-1 space-y-1.5 text-[11px] min-[420px]:col-span-2 xl:col-span-1">
                 <a
                   href={`tel:${eventData.contacts.phones[0].replace(/\s+/g, '')}`}
                   className="flex items-center gap-2 hover:text-bright-gold transition-colors"
@@ -369,13 +299,13 @@ export default function Footer() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      aria-hidden="true"
                     >
                       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                     </svg>
                     <span>Official {social.label}</span>
-                    <ExternalLink className="w-3 h-3 opacity-70" />
                   </a>
                 ))}
               </div>
@@ -384,77 +314,31 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar with Regulatory Provenance & Copyright */}
-        <div className="pt-8 border-t border-antique-gold/20 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left text-xs font-body text-warm-cream/60">
-          <div className="flex flex-col gap-1">
-            <p>
-              © {eventData.year} {eventData.eventName}. Presented by {eventData.organizer.name}. Business Entity: {eventData.business.name}. All rights reserved.
-            </p>
-            <p className="text-[10px] text-warm-cream/50">
-              {eventData.business.address.display} · GSTIN: {eventData.business.gstin}
-            </p>
-            <p className="text-[10px] text-warm-cream/50">
-              By using this website or submitting a booking you agree to our{' '}
-              <Link href="/terms-and-conditions" className="hover:text-bright-gold transition-colors underline">
-                Terms
-              </Link>
-              ,{' '}
-              <Link href="/privacy-policy" className="hover:text-bright-gold transition-colors underline">
-                Privacy Policy
-              </Link>{' '}
-              and all{' '}
-              <Link href="/policies" className="hover:text-bright-gold transition-colors underline">
-                Policies
-              </Link>
-              .
-            </p>
-          </div>
-
-          <nav
-            aria-label="Legal and Compliance"
-            className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2 text-[11px] font-body text-antique-gold/90"
-          >
-            <Link
-              href="/terms"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
-              Terms &amp; Conditions
+        <div className="pt-8 border-t border-antique-gold/20 flex flex-col items-center text-center gap-2 text-xs font-body text-warm-cream/60">
+          <p className="max-w-3xl leading-relaxed">
+            © {eventData.year} {eventData.business.name}. All rights reserved.
+            {eventData.business.legalName !== eventData.business.name && (
+              <> Proprietor: {eventData.business.legalName}.</>
+            )}
+          </p>
+          <p className="text-[10px] text-warm-cream/50 leading-relaxed">
+            {eventData.business.address.display} · GSTIN: {eventData.business.gstin}
+          </p>
+          <p className="text-[10px] text-warm-cream/50 leading-relaxed max-w-3xl">
+            By using this website or submitting a booking you agree to our{' '}
+            <Link href="/terms-and-conditions" className="hover:text-bright-gold transition-colors underline underline-offset-2">
+              Terms
             </Link>
-            <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
-            <Link
-              href="/privacy"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
+            ,{' '}
+            <Link href="/privacy-policy" className="hover:text-bright-gold transition-colors underline underline-offset-2">
               Privacy Policy
+            </Link>{' '}
+            and all{' '}
+            <Link href="/policies" className="hover:text-bright-gold transition-colors underline underline-offset-2">
+              Policies
             </Link>
-            <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
-            <Link
-              href="/refunds"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
-              Cancellation &amp; Refund Policy
-            </Link>
-            <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
-            <Link
-              href="/fulfillment"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
-              Service Fulfillment
-            </Link>
-            <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
-            <Link
-              href="/contact"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
-              Contact Us
-            </Link>
-            <span className="text-antique-gold/30 hidden sm:inline" aria-hidden="true">·</span>
-            <Link
-              href="/faq"
-              className="hover:text-bright-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-gold/50 rounded-sm"
-            >
-              FAQ
-            </Link>
-          </nav>
+            .
+          </p>
         </div>
 
         {/* Website Watermark */}
@@ -467,4 +351,3 @@ export default function Footer() {
     </footer>
   );
 }
-
