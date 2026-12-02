@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { loadGsap } from '@/lib/gsap-loader';
 import { eventData } from '@/data/eventData';
-import { Ticket, Phone, Mail, MessageSquare, ArrowRight } from 'lucide-react';
+import { Gem, Phone, Mail, MessageSquare, ArrowRight } from 'lucide-react';
 
 export default function FinalBookingCTA() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -221,7 +221,7 @@ export default function FinalBookingCTA() {
               href="/booking"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xl tracking-wider uppercase shadow-md border-2 border-antique-gold/80 hover:scale-[1.03] transition-[transform,box-shadow,background-position] duration-200 font-bold"
             >
-              <Ticket className="w-5 h-5 text-bright-gold" />
+              <Gem className="w-5 h-5 text-bright-gold" />
               <span>BOOK CONSULTATION</span>
               <ArrowRight className="w-5 h-5 text-bright-gold" />
             </Link>
@@ -244,7 +244,7 @@ export default function FinalBookingCTA() {
               <span>Call: {eventData.contacts.phones[0]}</span>
             </div>
             <div className="flex items-center justify-center gap-2">
-              <MessageSquare className="w-4 h-4 text-green-400" />
+              <MessageSquare className="w-4 h-4 text-sage" />
               <span>WhatsApp Helpline Available</span>
             </div>
             <div className="flex items-center justify-center gap-2">

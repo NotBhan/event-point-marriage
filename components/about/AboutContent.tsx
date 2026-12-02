@@ -9,7 +9,7 @@ import FolkBorder from '@/components/decorations/FolkBorder';
 import DandiyaSticks from '@/components/decorations/DandiyaSticks';
 import { eventData } from '@/data/eventData';
 import {
-  Ticket,
+  Gem,
   ArrowRight,
   Heart,
   Music,
@@ -710,7 +710,7 @@ export default function AboutContent() {
                   href="/booking"
                   className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase border border-antique-gold/70 shadow-sm transition-colors font-bold"
                 >
-                  <Ticket className="w-4 h-4 text-[#E5C98B]" />
+                  <Gem className="w-4 h-4 text-[#E5C98B]" />
                   <span>BOOK CONSULTATION</span>
                   <ArrowRight className="w-4 h-4 text-[#E5C98B]" />
                 </Link>
@@ -1140,7 +1140,7 @@ export default function AboutContent() {
               href="/booking"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/70 shadow-sm transition-colors font-bold"
             >
-              <Ticket className="w-4 h-4 text-[#E5C98B]" />
+              <Gem className="w-4 h-4 text-[#E5C98B]" />
               <span>BOOK CONSULTATION</span>
               <ArrowRight className="w-4 h-4 text-[#E5C98B]" />
             </Link>

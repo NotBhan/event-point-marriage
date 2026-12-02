@@ -596,7 +596,7 @@ export default function BookingLookupDesk({
             {/* Booking Details Preview */}
             <div className="p-4 rounded-xl bg-deep-plum/80 border border-antique-gold/25 space-y-2 text-xs font-body">
               <div className="flex justify-between">
-                <span className="text-warm-cream/60">Pass Category:</span>
+                <span className="text-warm-cream/60">Package:</span>
                 <span className="font-bold text-warm-cream uppercase">{cancellingBooking.passType}</span>
               </div>
               <div className="flex justify-between">

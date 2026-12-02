@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { eventData } from '@/data/eventData';
-import { Ticket, ArrowRight } from 'lucide-react';
+import { Gem, ArrowRight } from 'lucide-react';
 
 interface HeroCTAProps {
   className?: string;
@@ -28,7 +28,7 @@ export default function HeroCTA({ className = '' }: HeroCTAProps) {
         className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3 sm:py-3.5 min-h-[46px] sm:min-h-[48px] whitespace-nowrap shrink-0 rounded-lg bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base sm:text-lg tracking-wider uppercase shadow-md border border-[#C6A76D]/75 transition-colors duration-200 hover:border-[#E5C98B] focus:outline-none focus:ring-2 focus:ring-[#E5C98B] focus:ring-offset-2 focus:ring-offset-[#240B14] cursor-pointer"
         aria-label="Book a marriage planning consultation"
       >
-        <Ticket className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5C98B] transition-transform duration-300 group-hover:rotate-6 shrink-0" />
+        <Gem className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5C98B] transition-transform duration-300 group-hover:rotate-6 shrink-0" />
         <span className="whitespace-nowrap font-semibold">{eventData.ctas.primary}</span>
         <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
       </Link>

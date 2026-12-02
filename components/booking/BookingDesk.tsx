@@ -9,10 +9,9 @@ import { getLenisInstance } from '@/lib/lenis-instance';
 import {
   submitBookingRequest,
   generateBookingRequestId,
-  BookingSubmissionResponse,
 } from './bookingSubmission';
 import {
-  Ticket,
+  Gem,
   User,
   Phone,
   Mail,
@@ -20,14 +19,12 @@ import {
   ArrowRight,
   ArrowLeft,
   MessageCircle,
-  PhoneCall,
   ShieldCheck,
   AlertCircle,
   Loader2,
   RefreshCw,
   Clock,
   Lock,
-  CreditCard,
   Copy,
   Check,
   AlertTriangle,
@@ -43,7 +40,7 @@ const BookingReceipt = dynamic(() => import('./BookingReceipt'), {
   loading: () => (
     <div className="p-8 text-center text-bright-gold font-body">
       <div className="w-8 h-8 mx-auto mb-3 border-2 border-antique-gold border-t-bright-gold rounded-full animate-spin" />
-      <span>Loading Admission Pass Receipt...</span>
+      <span>Loading Booking Receipt...</span>
     </div>
   ),
   ssr: false,
@@ -57,7 +54,6 @@ import BookingDancerAtmosphere, {
   getBookingVisualStage,
 } from './BookingDancerAtmosphere';
 import PassOwnershipDisclaimer from './PassOwnershipDisclaimer';
-import { launchRazorpayCheckout } from '@/lib/payments/razorpayClient';
 import { launchPhonePeCheckout } from '@/lib/payments/phonepeClient';
 
 export type { SubmittedBookingRecord };
@@ -119,7 +115,6 @@ export default function BookingDesk({
   const [copiedBookingId, setCopiedBookingId] = useState<boolean>(false);
 
   // Bounded Polling State for Return & Confirmation (Max 10 attempts @ 1.5s)
-  const [isPollingConfirmation, setIsPollingConfirmation] = useState<boolean>(false);
   const [pollingAttempts, setPollingAttempts] = useState<number>(0);
   const [pollingTimedOut, setPollingTimedOut] = useState<boolean>(false);
 
@@ -166,7 +161,6 @@ export default function BookingDesk({
   // Bounded Polling for Authoritative Booking Confirmation (Max 10 retries at 1.5s intervals)
   const pollBookingConfirmation = useCallback(async (targetId: string, maxAttempts = 10) => {
     setDeskStage('CONFIRMING');
-    setIsPollingConfirmation(true);
     setPollingTimedOut(false);
     setPollingAttempts(0);
 
@@ -202,7 +196,6 @@ export default function BookingDesk({
 
             if (b.status === 'CONFIRMED' && b.paymentStatus === 'PAID') {
               setDeskStage('SUCCESS');
-              setIsPollingConfirmation(false);
               setPollingTimedOut(false);
               if (typeof window !== 'undefined') {
                 window.history.replaceState(null, '', `?bookingId=${encodeURIComponent(record.bookingId)}`);
@@ -212,7 +205,6 @@ export default function BookingDesk({
 
             if (b.status === 'EXPIRED' || b.status === 'CANCELLED') {
               setDeskStage('SUCCESS');
-              setIsPollingConfirmation(false);
               setPollingTimedOut(false);
               if (typeof window !== 'undefined') {
                 window.history.replaceState(null, '', `?bookingId=${encodeURIComponent(record.bookingId)}`);
@@ -231,7 +223,6 @@ export default function BookingDesk({
     }
 
     // Polling window elapsed without confirmation -> Show non-error pending state
-    setIsPollingConfirmation(false);
     setPollingTimedOut(true);
   }, []);
 
@@ -596,115 +587,6 @@ export default function BookingDesk({
     }
   };
 
-  // Trigger Online Payment (Razorpay Standard Checkout or Stripe)
-  const handlePayNow = async () => {
-    if (!submittedRecord || isInitiatingPayment) return;
-
-    setIsInitiatingPayment(true);
-    setInitiatingGateway('razorpay');
-    setPaymentError('');
-
-    try {
-      const res = await fetch('/api/payments/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bookingId: submittedRecord.bookingId }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Unable to initialize checkout session. Please try again.');
-      }
-
-      if (data.provider === 'razorpay') {
-        await launchRazorpayCheckout({
-          keyId: data.keyId,
-          orderId: data.orderId,
-          amountPaise: data.amount,
-          currency: data.currency || 'INR',
-          eventName: 'RAAS UTSAV 2026',
-          description: `${submittedRecord.passType} (1 Pass)`,
-          prefill: {
-            name: submittedRecord.fullName,
-            email: submittedRecord.email,
-            contact: submittedRecord.phone,
-          },
-          onSuccess: async (response) => {
-            // Intermediate state: "Confirming your payment..."
-            setDeskStage('CONFIRMING');
-
-            try {
-              const verifyRes = await fetch('/api/payments/verify', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  bookingId: submittedRecord.bookingId,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_signature: response.razorpay_signature,
-                }),
-              });
-
-              const verifyData = await verifyRes.json();
-
-              if (verifyRes.ok && verifyData.success) {
-                const confirmedRecord: SubmittedBookingRecord = {
-                  ...submittedRecord,
-                  status: 'CONFIRMED',
-                  paymentStatus: 'PAID',
-                  bookingId: verifyData.booking.bookingId,
-                  unitPrice: verifyData.booking.unitPrice,
-                  total: verifyData.booking.total,
-                  confirmedAt: verifyData.booking.confirmedAt,
-                  entryToken: verifyData.booking.entryToken,
-                };
-                setSubmittedRecord(confirmedRecord);
-                setDeskStage('SUCCESS');
-              } else {
-                setPaymentError(
-                  verifyData.error ||
-                    'Payment verification is taking longer than expected. Please check your reservation status.'
-                );
-                setDeskStage('PAYMENT_PENDING');
-              }
-            } catch {
-              setPaymentError(
-                'Network interrupted while verifying payment. Your transaction was processed — please check reservation.'
-              );
-              setDeskStage('PAYMENT_PENDING');
-            }
-          },
-          onFailure: (failureResponse) => {
-            const description =
-              failureResponse.error?.description ||
-              failureResponse.error?.reason ||
-              'Payment was not completed.';
-            setPaymentError(description);
-            setDeskStage('PAYMENT_FAILED');
-          },
-          onDismiss: () => {
-            setDeskStage('PAYMENT_PENDING');
-          },
-        });
-        setIsInitiatingPayment(false);
-        setInitiatingGateway(null);
-      } else if (data.checkoutUrl) {
-        // Stripe redirect flow
-        window.location.href = data.checkoutUrl;
-      } else {
-        throw new Error('No checkout URL or order parameters received from payment server.');
-      }
-    } catch (err: unknown) {
-      setIsInitiatingPayment(false);
-      setInitiatingGateway(null);
-      setPaymentError(
-        err instanceof Error ? err.message : 'Unable to initialize checkout. Please try again.'
-      );
-      setDeskStage('PAYMENT_FAILED');
-    }
-  };
-
   // Trigger Online Payment via PhonePe Standard Checkout
   const handlePayPhonePe = async () => {
     if (!submittedRecord || isInitiatingPayment) return;
@@ -942,7 +824,7 @@ export default function BookingDesk({
                               <div className="flex items-center gap-1.5">
                                 <span className="text-xs text-warm-cream/50 uppercase font-body">Price</span>
                                 {pass.discountBadge && (
-                                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-sage/15 text-sage border border-sage/40">
                                     {pass.discountBadge}
                                   </span>
                                 )}
@@ -971,9 +853,9 @@ export default function BookingDesk({
                       {/* Review Card Header */}
                       <div className="px-5 py-3.5 bg-deep-plum/90 border-b border-antique-gold/30 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Ticket className="w-4 h-4 text-bright-gold" />
+                          <Gem className="w-4 h-4 text-bright-gold" />
                           <span className="text-[11px] font-bold tracking-widest text-bright-gold uppercase font-body">
-                            PASS REVIEW &amp; SUMMARY
+                            PACKAGE REVIEW &amp; SUMMARY
                           </span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full bg-royal-maroon border border-bright-gold/40 text-[10px] font-mono text-bright-gold font-bold">
@@ -1041,10 +923,10 @@ export default function BookingDesk({
                             </div>
                           )}
                           {selectedPass.originalPrice && (
-                            <div className="flex items-center justify-between py-1 text-emerald-400">
+                            <div className="flex items-center justify-between py-1 text-sage">
                               <span className="flex items-center gap-1.5">
                                 <Sparkles className="w-3.5 h-3.5 text-bright-gold" />
-                                <span>Festive Discount (15% OFF):</span>
+                                <span>Standard Rate Discount (15% OFF):</span>
                               </span>
                               <span className="font-semibold font-mono">
                                 -₹{(selectedPass.originalPrice * 0.15).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -1056,7 +938,7 @@ export default function BookingDesk({
                               <ShieldCheck className="w-3.5 h-3.5 text-amber-glow" />
                               <span>Taxes &amp; GST:</span>
                             </span>
-                            <span className="font-semibold text-emerald-300">Included in Price</span>
+                            <span className="font-semibold text-sage">Included in Price</span>
                           </div>
                         </div>
 
@@ -1238,9 +1120,9 @@ export default function BookingDesk({
                       {/* Review Card Header with Change Tier Action */}
                       <div className="px-5 py-3.5 bg-deep-plum/90 border-b border-antique-gold/30 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Ticket className="w-4 h-4 text-bright-gold" />
+                          <Gem className="w-4 h-4 text-bright-gold" />
                           <span className="text-[11px] font-bold tracking-widest text-bright-gold uppercase font-body">
-                            PASS REVIEW &amp; SUMMARY
+                            PACKAGE REVIEW &amp; SUMMARY
                           </span>
                         </div>
                         <button
@@ -1312,10 +1194,10 @@ export default function BookingDesk({
                             </div>
                           )}
                           {selectedPass.originalPrice && (
-                            <div className="flex items-center justify-between py-1 text-emerald-400">
+                            <div className="flex items-center justify-between py-1 text-sage">
                               <span className="flex items-center gap-1.5">
                                 <Sparkles className="w-3.5 h-3.5 text-bright-gold" />
-                                <span>Festive Discount (15% OFF):</span>
+                                <span>Standard Rate Discount (15% OFF):</span>
                               </span>
                               <span className="font-semibold font-mono">
                                 -₹{(selectedPass.originalPrice * 0.15).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -1327,7 +1209,7 @@ export default function BookingDesk({
                               <ShieldCheck className="w-3.5 h-3.5 text-amber-glow" />
                               <span>Taxes &amp; GST:</span>
                             </span>
-                            <span className="font-semibold text-emerald-300">Included in Price</span>
+                            <span className="font-semibold text-sage">Included in Price</span>
                           </div>
                         </div>
 
@@ -1356,7 +1238,7 @@ export default function BookingDesk({
                     <div className="p-4 rounded-xl bg-deep-plum/90 border border-antique-gold/30 text-xs space-y-1">
                       <div className="flex items-center gap-1.5 text-bright-gold font-bold">
                         <ShieldCheck className="w-4 h-4" />
-                        <span>24-Hour Pass Hold</span>
+                        <span>24-Hour Enquiry Hold</span>
                       </div>
                       <p className="text-warm-cream/70 text-[11px] leading-relaxed">
                         Your booking hold begins immediately once reserved. Complete payment at checkout or within 24 hours.
@@ -1380,7 +1262,7 @@ export default function BookingDesk({
                         className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-deep-plum/80 border border-antique-gold/25 text-warm-cream/80 hover:text-bright-gold text-xs font-body font-medium transition-colors cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
-                        <span>Back to Pass Selection</span>
+                        <span>Back to Package Selection</span>
                       </button>
                     </div>
                   </div>
@@ -1616,7 +1498,7 @@ export default function BookingDesk({
                               className="hover:text-[#3B121D] cursor-pointer ml-1"
                               title="Copy Booking ID"
                             >
-                              {copiedBookingId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                              {copiedBookingId ? <Check className="w-3.5 h-3.5 text-sage" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
                           </div>
                         </div>
@@ -1688,7 +1570,7 @@ export default function BookingDesk({
                       {/* Pass & Attendee Breakdown */}
                       <div className="space-y-2 text-xs font-body">
                         <div className="flex justify-between items-center py-1">
-                          <span className="text-warm-cream/60 uppercase">PASS TIER:</span>
+                          <span className="text-warm-cream/60 uppercase">PACKAGE:</span>
                           <span className="font-bold text-warm-cream uppercase">{submittedRecord.passType}</span>
                         </div>
                         <div className="flex justify-between items-center py-1">
@@ -1930,7 +1812,7 @@ export default function BookingDesk({
                         </div>
                         {submittedRecord?.passType && (
                           <div className="flex justify-between">
-                            <span className="text-warm-cream/60 font-body">PASS:</span>
+                            <span className="text-warm-cream/60 font-body">PACKAGE:</span>
                             <span>{submittedRecord.passType} ({submittedRecord.quantity})</span>
                           </div>
                         )}

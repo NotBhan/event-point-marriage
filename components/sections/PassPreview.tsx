@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { loadGsap } from '@/lib/gsap-loader';
 import { eventData } from '@/data/eventData';
-import { Ticket, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Gem, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function PassPreview() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -123,7 +123,7 @@ export default function PassPreview() {
       ref={sectionRef}
       id="passes-preview"
       className="relative z-20 w-full bg-deep-plum text-warm-cream py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-12 border-t border-antique-gold/25"
-      aria-label="Festival Passes Preview"
+      aria-label="Catering Packages Preview"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
@@ -262,7 +262,7 @@ export default function PassPreview() {
             href="/booking"
             className="shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-sm tracking-wider uppercase shadow-sm hover:shadow-[0_6px_28px_rgba(243,198,76,0.5)] hover:scale-[1.03] transition-[transform,box-shadow] duration-200 font-black"
           >
-            <Ticket className="w-4 h-4 text-deep-plum" />
+            <Gem className="w-4 h-4 text-deep-plum" />
             <span>BOOK CONSULTATION</span>
             <ArrowRight className="w-4 h-4 text-deep-plum stroke-[2.5]" />
           </Link>

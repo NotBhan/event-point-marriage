@@ -219,13 +219,13 @@ export default function EditorialStatement() {
       ref={sectionRef}
       id="statement"
       className="relative z-30 -mt-[55vh] md:-mt-[65vh] bg-deep-plum border-t border-antique-gold/30 shadow-[0_-24px_60px_rgba(0,0,0,0.85)]"
-      aria-label="Festival Editorial Statement"
+      aria-label="Editorial Statement"
     >
       {/* 1. Golden Connecting Festival Continuous Marquee Ribbon */}
       <div
         ref={ribbonRef}
         className="w-full bg-gradient-to-r from-royal-maroon via-deep-plum to-royal-maroon border-y border-antique-gold/40 py-3 overflow-hidden select-none pointer-events-none relative z-30"
-        aria-label="Festival Announcements Marquee"
+        aria-label="Announcements Marquee"
       >
         <div className="animate-marquee flex items-center whitespace-nowrap">
           {/* Track 1 */}

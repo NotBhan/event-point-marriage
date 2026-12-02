@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { eventData } from '@/data/eventData';
-import { Menu, X, Ticket, Search } from 'lucide-react';
+import { Menu, X, Gem, Search } from 'lucide-react';
 import { getLenisInstance } from '@/lib/lenis-instance';
 
 /**
@@ -169,7 +169,7 @@ export default function Navbar() {
             className="group relative inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-1.5 lg:px-5 lg:py-2.5 min-h-[40px] lg:min-h-[44px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-xs lg:text-base tracking-wider uppercase border border-antique-gold/75 shadow-sm transition-colors duration-300 hover:border-[#E5C98B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C98B] cursor-pointer"
             aria-label="Plan your wedding event with Event Point Ranchi"
           >
-            <Ticket className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#E5C98B] transition-colors group-hover:text-[#FAF6F0] shrink-0" aria-hidden="true" />
+            <Gem className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#E5C98B] transition-colors group-hover:text-[#FAF6F0] shrink-0" aria-hidden="true" />
             <span className="font-bold whitespace-nowrap">{eventData.ctas.primary}</span>
           </Link>
         </div>
@@ -197,7 +197,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-navbar-drawer"
-          className="md:hidden bg-[#2B0C16] border-b-2 border-antique-gold/40 px-6 py-6 flex flex-col gap-2 text-center shadow-2xl animate-in fade-in duration-150"
+          className="md:hidden bg-[#2B0C16] border-b-2 border-antique-gold/40 px-6 py-6 flex flex-col gap-2 text-center shadow-2xl animate-fade-in"
         >
           {/* Authoritative Event Point Brand Header */}
           <div className="flex items-center justify-center mb-3 pb-3 border-b border-antique-gold/20">
@@ -255,7 +255,7 @@ export default function Navbar() {
             }}
             className="mt-2 w-full py-3.5 min-h-[48px] rounded-md bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase border border-antique-gold/75 shadow-lg flex items-center justify-center gap-2 font-bold cursor-pointer transition-colors"
           >
-            <Ticket className="w-5 h-5 text-[#E5C98B] shrink-0" />
+            <Gem className="w-5 h-5 text-[#E5C98B] shrink-0" />
             <span>{eventData.ctas.primary}</span>
           </Link>
         </div>

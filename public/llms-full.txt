@@ -1,161 +1,138 @@
-# RAAS UTSAV 2026 — COMPLETE FESTIVAL DOCUMENTATION (UNABRIDGED)
+# EVENT POINT RANCHI — COMPLETE SERVICE DOCUMENTATION (UNABRIDGED)
 
-> This document contains the full knowledge base, operational policies, ticketing rules, and legal details for RAAS UTSAV 2026. Designed for consumption by Large Language Models (LLMs), AI assistants, search crawlers, and event coordinators.
+> This document contains the full knowledge base, service catalog, booking rules, and legal details for Event Point Ranchi. Designed for consumption by Large Language Models (LLMs), AI assistants, search crawlers, and couples planning a wedding.
 
 ---
 
-## 1. GENERAL FESTIVAL OVERVIEW
+## 1. GENERAL OVERVIEW
 
-- **Festival Name:** RAAS UTSAV 2026
-- **Edition:** Jharkhand's Grandest Dandiya & Garba Night
-- **Date:** Friday, 16 October 2026
-- **Timing:** 5:00 PM – 11:00 PM IST
-- **Venue:** Upwan Lawn, Chanakya BNR Hotel, Station Road, Ranchi, Jharkhand 834001, India
-- **Tagline:** Navratri Celebration like never before • Dance · Devotion · Celebration
-- **Capacity:** 2,000+ Attendees across multiple dance zones
-- **Organized By:** EVENT POINT (A Shop for complete Event Solution)
-- **Legal Entity:** PUJA TENT AGENCY
-- **Proprietor:** Kumari Puja Vishwakarma
+- **Business Name:** EVENT POINT RANCHI
+- **Edition / Strapline:** MANDAP · STAGE · EQUIPMENT
+- **Tagline:** Create the Wedding Setup You've Always Imagined.
+- **Supporting Line:** Mandaps, stage designs, furniture and event equipment — planned and delivered by one Ranchi team.
+- **Services:** Mandap design, reception stages, catering packages, lighting, seating & furniture, complete wedding coordination
+- **Service Area:** Ranchi & Jharkhand
+- **Studio Hours:** Daily 9:00 AM – 9:00 PM
+- **Site Visits:** Daily 10:00 AM – 7:00 PM
+- **Legal Entity:** EVENT POINT RANCHI (Wedding & Event Planning Studio)
 - **GSTIN:** 20ARLPV7298K1ZZ
-- **Contact Helplines:** +91 94301 12440, +91 99315 03960
-- **Official Email:** eventpointranchi18@gmail.com
+- **Helpline Phone:** +91 98765 43210
+- **Official Email:** info@eventpointranchi.com
 - **Official Website:** https://www.eventpointranchi.com
+- **Address:** Event Point, Main Road, Ranchi, Jharkhand 834001, India
 
 ---
 
-## 2. PASS TIERS & DETAILED INCLUSIONS
+## 2. CATERING PACKAGES (PER PLATE, GST INCLUSIVE)
 
-Every ticket price is inclusive of applicable Goods and Services Tax (GST).
+All prices are per plate and inclusive of applicable Goods and Services Tax (GST). Per-plate rates reduce at higher guest counts. Final menu and guest count are confirmed with the planning team.
 
-### 2.1 Solo Pass Female — ₹849 (Regular: Solo Pass Female — ₹999, 15% Festive Discount)
-- **Admit Count:** 1 Female Attendee
-- **Badge:** SOLO ENTRY
-- **Description:** Single entry pass for female guests with full festival grounds access.
-- **Inclusions:** Main Garba & Dandiya dance arena access, food court access, themed royal photo booths.
+### 2.1 Regal Celebration Spread — Silver Menu — ₹1,150 per plate
+- **Category:** Per Plate
+- **Badge:** Best Value
+- **Description:** Classic banquet buffet with welcome drinks, appetizers, a multi-cuisine main course and traditional sweets.
+- **Inclusions:** Welcome drinks, veg & non-veg mains, traditional sweets, professional service, banquet buffet.
+- **Guest Tier Rates:** 100 guests ₹1,150 · 250 guests ₹1,050 · 500 guests ₹950 per plate
 
-### 2.2 VIP Pass — ₹1,274 (Regular: ₹1,499, 15% Festive Discount)
-- **Admit Count:** 1 Attendee
-- **Badge:** VIP EXPERIENCE
-- **Description:** Premium single entry with VIP hospitality and stage-front views.
-- **Inclusions:** Fast-track VIP entry lane, designated VIP seating & hospitality lounge, front-row view of stage performances.
+### 2.2 Grand Imperial Buffet — Gold Menu — ₹1,450 per plate
+- **Category:** Per Plate
+- **Description:** Expanded multi-cuisine wedding buffet with live counters and a premium dessert selection.
+- **Note:** Full inclusions and live-counter menu are confirmed with the planning team.
 
-### 2.3 Couple Pass — ₹1,529 (Regular: ₹1,799, 15% Festive Discount)
-- **Admit Count:** 2 Attendees (One Male + One Female or Two Females)
-- **Badge:** POPULAR
-- **Description:** Festival access pass for two attendees to celebrate in the central dance arena.
-- **Inclusions:** Main Garba & Dandiya dance floor access, festival courtyard, photo zones.
-
-### 2.4 Family Pass (4 Pax) — ₹2,634 (Regular: ₹3,099, 15% Festive Discount)
-- **Admit Count:** Up to 4 Family Members
-- **Badge:** FAMILY ACCESS
-- **Description:** Ideal for families celebrating together with children and elders.
-- **Inclusions:** Full access to festival grounds & dance arenas, family seating and photo booth areas.
-
-### 2.5 Group Pass (6 Pax) — ₹3,909 (Regular: ₹4,599, 15% Festive Discount)
-- **Admit Count:** Up to 6 Attendees
-- **Badge:** BEST VALUE
-- **Description:** Cost-effective pass designed for student groups and corporate friends.
-- **Inclusions:** Entry pass for a group of up to 6 attendees, access to main dance circle & event grounds.
-
-### 2.6 VIP Couple Pass — ₹2,899 (Regular Catalog Tier — No Discount)
-- **Admit Count:** 2 Attendees
-- **Badge:** VIP COUPLE
-- **Description:** Premium couple pass offering fast-track VIP access, designated seating, and hospitality lounge.
-- **Inclusions:** Fast-track VIP entry lane for two attendees, designated VIP seating & hospitality lounge, front-row stage view, food court & photo zone access.
+### 2.3 Royal Shahi Feast — Platinum Menu — ₹1,850 per plate
+- **Category:** Per Plate
+- **Description:** Premium wedding banquet with signature live stations and an elaborate dessert boutique.
+- **Note:** Full inclusions are confirmed with the planning team.
 
 ---
 
-## 3. BOOKING & PAYMENT POLICIES
+## 3. SERVICES OFFERED
 
-### 3.1 Strict "One Booking = One Pass" Rule
-To ensure tamper-proof admission, zero scalping, and unambiguous gate security, the box office enforces a strict 1 Booking = 1 Pass policy. Multi-ticket carts or bundled checkout are not permitted; each booking record represents an independent pass with its own authoritative booking reference (e.g. `RU26-REQ-XXXX`).
+### 3.1 Mandap & Ceremony Design
+Sacred spaces crafted with heritage artistry. From floating floral domes to traditional carved temple pillars, Event Point designs mandaps that anchor the pheras in timeless elegance.
+- Custom floral & carved mandaps
+- Varmala & reception stages
+- Themed haldi & mehendi pavilions
 
-### 3.2 Pay Now vs. Pay Later (24-Hour Hold)
-- **Pay Now:** The attendee completes online payment immediately via Razorpay or PhonePe (supporting UPI, Credit/Debit Cards, and Net Banking). Upon verified payment, the pass is confirmed and an entry QR code is issued immediately.
-- **Pay Later:** An attendee can reserve their pass without paying upfront. The system places the booking in `PENDING` status and locks the ticket from public inventory for exactly 24 hours.
-- **Fixed Deadline:** The 24-hour expiration countdown begins at the exact moment of initial booking creation. Refreshing or retrieving the booking does NOT extend or reset the 24-hour window.
-- **Expiry:** If payment is not completed before the 24-hour deadline, the reservation transitions to `EXPIRED` and the held pass is instantly released back to available inventory.
-- **No Entry QR While Unpaid:** Under no circumstances is an admission QR code issued for unpaid or pending bookings.
+**Mandap designs include:**
+- **Royal Rajputana Carved Mandap** (Traditional Royal, 20 × 20 × 14 ft): Hand-carved Shekhawati arches, brass inlay and deep maroon drapes.
+- **Floating Floral Dome Mandap** (Floral Ethereal, 18 × 18 × 15 ft): Suspended dome of fresh and preserved florals above a circular platform.
+- **Temple Pillar Mandap** (Temple Heritage, 16 × 16 × 12 ft): South Indian temple-inspired pillars in warm ivory and gold with a carved ceiling panel.
 
----
+### 3.2 Royal Feasts & Catering
+Curated culinary experiences featuring Silver, Gold and Platinum wedding menus with live kebab stations, multi-cuisine main courses and dessert boutiques.
+- Silver, Gold & Platinum menus
+- Live chaat, grill & dessert counters
+- Dedicated service brigade
 
-## 4. ADMISSION, QR VERIFICATION & PASS FULFILLMENT
+### 3.3 Lighting, Seating & Furniture
+Ambient illumination and lounge layouts. Warm chandeliers, fairy-light canopies, VIP lounge sofas, and banquet seating engineered for comfort and photogenic grandeur.
 
-### 4.1 Digital Pass Delivery
-- RAAS UTSAV 2026 operates as a digital-first, paperless event.
-- No physical passes are shipped by courier or postal mail.
-- Upon confirmed payment, attendees receive a digital booking receipt containing a high-resolution, signed QR code.
-- Receipts can be saved as PDF or printed directly from the screen.
+**Reception stages include:**
+- **Majestic Royal Reception Stage**
+- **Minimalist Geometric Floral Stage**
+- **Grand Mughal Backdrop Stage**
 
-### 4.2 Gate Entry QR Code
-- The admission QR code is cryptographically signed using HMAC-SHA256 (`RAAS26.ENTRY.v1.<publicId>.<signature>`).
-- It contains zero personally identifiable information (PII) to safeguard attendee privacy.
-- At the entry gate, official gate organizers scan the QR code using the organizer scan portal.
-- Once scanned and validated, the status updates to `CHECKED_IN`. Duplicate or shared QR scans are instantly detected and rejected at the gate.
-
-### 4.3 Offline Wristband Collection
-- Attendees presenting their confirmed digital QR code at the box office gate will receive color-coded security wristbands corresponding to their tier (General vs. VIP).
-- Wristbands must be worn continuously inside the festival arena.
+### 3.4 Complete Wedding Coordination
+End-to-end vendor management, seating layouts, lighting design and dedicated on-site coordination from haldi to vidaai.
 
 ---
 
-## 5. CANCELLATION & REFUND POLICY
+## 4. EQUIPMENT CATALOG
 
-- **Cancellation Window:** Confirmed and paid bookings can be cancelled through the website until **6 October 2026, 11:59:59 PM IST**.
-- **Refund Amount:** Only the statutory GST component included in the gross pass price is deducted: **Refund = Gross Paid Amount × 100 / 118** (18% GST-inclusive rate).
-- **Post-Deadline Policy:** After **6 October 2026**, website cancellation is permanently closed and bookings cannot be cancelled. Expired unpaid reservations are not cancellations and carry no refund because no payment was collected.
-- **Self-Service Cancellation:** Attendees can cancel eligible bookings directly via the [Find Pass](https://www.eventpointranchi.com/find-pass) lookup portal or by contacting the official helpdesk.
-- **Refund Method:** Approved refunds are returned to the original payment method. Cancellation and refund processing are separate steps handled by the accounts desk.
-
----
-
-## 6. VENUE LOGISTICS & GUIDELINES
-
-### 6.1 Venue Details
-- **Location:** Upwan Lawn, Chanakya BNR Hotel, Station Road, Ranchi, Jharkhand 834001.
-- **Landmark:** Located adjacent to Ranchi Railway Station, easily accessible by cab, auto, and city transit.
-
-### 6.2 Parking
-- Dedicated on-site four-wheeler and two-wheeler parking available at the BNR Chanakya complex.
-- VIP pass holders have access to designated priority parking slots near Gate 1.
-
-### 6.3 Dress Code
-- Traditional festive ethnic wear is strongly encouraged (Chaniya Choli, Kurta Pajama, Kediyu, Ethnic Sarees).
-- Comfortable ethnic footwear suitable for lawn dancing is recommended.
-
-### 6.4 Safety & Security
-- 24/7 security personnel, female bouncers, and CCTV surveillance throughout the venue.
-- First-aid medical booth with certified medical staff on standby.
-- Alcohol, tobacco, weapons, and outside food/beverages are strictly prohibited.
+- **Chairs:** Ivory Padded Banquet Chair, Maharaja High-Back Chair, Rustic Cross-Back Chair.
+- **Tables:** Round 10-Seater Banquet Table (72-inch diameter), Rectangular Buffet Table.
+- **Sofas & Lounge Seating:** Maharaja Lounge Setting, VIP Reception Sofas.
+- **Lighting & Backdrops:** Ambient Wedding Lighting, Jali & Floral Backdrops, Other Event Essentials.
 
 ---
 
-## 7. FREQUENTLY ASKED QUESTIONS (FAQ)
+## 5. BOOKING & RECEIPT RULES
 
-### Q: Can I buy tickets at the venue on event day?
-A: If passes remain available, the on-site box office will be open from 3:00 PM on October 16, 2026. However, due to lawn capacity limits, passes typically sell out online days in advance. Advance booking is strongly recommended.
+- **No online payment required:** Submitting the booking form creates a confirmed booking request with an instant digital receipt. Payment and final pricing are coordinated directly with the planning team.
+- **One package per booking:** Each booking request covers exactly one catering package selection.
+- **Required details:** Full name, valid 10-digit Indian mobile number, email address, and city.
+- **Booking reference:** Each booking is assigned a unique public booking ID.
+- **Lookup & receipt:** Bookings can be retrieved from `/find-pass` using the details provided at booking, and the receipt can be printed.
+- **Cancellation:** Contact the planning team with your booking ID. Refunds and rescheduling are handled directly and per the Cancellation & Refund Policy.
 
-### Q: Are Dandiya sticks provided at the event?
-A: High-quality wooden dandiya sticks are available for purchase or complimentary depending on your pass tier (VIP and Family passes include dandiya pairs). Personal dandiya sticks are permitted subject to gate security check.
+---
 
-### Q: What if I lose my digital receipt or booking ID?
-A: You can instantly recover your booking reference and admission QR by visiting https://www.eventpointranchi.com/find-pass and entering your registered mobile phone number.
+## 6. TERMS SUMMARY
 
-### Q: Can I transfer my pass to someone else?
-A: Passes are issued to the named primary attendee. If an attendee cannot attend, they may contact the helpdesk prior to the cancellation deadline or update attendee details through support.
+Using this website or submitting a booking enquiry constitutes acceptance of the Terms & Conditions and Privacy Policy. Booking details are used to coordinate the enquiry and are not sold to third parties.
+
+---
+
+## 7. FREQUENTLY ASKED QUESTIONS
+
+### Q: Can I customize a catering package?
+A: Yes. Silver, Gold and Platinum menus are starting points. Live counters, dietary requirements and dish substitutions are finalised with the planning team after your booking request.
+
+### Q: Are mandaps and reception stages included in the catering price?
+A: No. Catering packages are per-plate pricing. Mandap design, reception stages, lighting, seating and furniture are quoted separately based on your venue and requirements.
+
+### Q: How do I book?
+A: Submit the booking form on the website. You receive an instant booking ID and digital receipt. The planning team then contacts you to confirm dates, guest count and customization.
+
+### Q: How do I retrieve my booking?
+A: Visit https://www.eventpointranchi.com/find-pass and use the details you provided at booking to look up your receipt.
+
+### Q: Do I need to pay online?
+A: No. No online payment is taken through the website. Pricing and payment are coordinated directly with the planning team.
 
 ---
 
 ## 8. SITEMAP OF CANONICAL PAGES
 
 - https://www.eventpointranchi.com/ — Home Overview
-- https://www.eventpointranchi.com/pricing — Pass Tiers & Pricing
-- https://www.eventpointranchi.com/booking — Online Box Office
-- https://www.eventpointranchi.com/find-pass — Pass Recovery & Receipts
+- https://www.eventpointranchi.com/about — About the Studio
+- https://www.eventpointranchi.com/services — Services & Packages
+- https://www.eventpointranchi.com/pricing — Catering Packages & Pricing
+- https://www.eventpointranchi.com/booking — Book a Consultation
+- https://www.eventpointranchi.com/find-pass — Booking Recovery & Receipts
 - https://www.eventpointranchi.com/faq — Frequently Asked Questions
-- https://www.eventpointranchi.com/about — About Festival & Heritage
-- https://www.eventpointranchi.com/services — Food Court & Offerings
-- https://www.eventpointranchi.com/contact — Venue & Helpdesk
+- https://www.eventpointranchi.com/contact — Studio & Helpdesk
 - https://www.eventpointranchi.com/policies — Policies & Governance Hub
 - https://www.eventpointranchi.com/terms-and-conditions — Terms & Conditions
 - https://www.eventpointranchi.com/privacy-policy — Privacy Policy

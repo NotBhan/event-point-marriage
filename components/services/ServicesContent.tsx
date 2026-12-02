@@ -9,15 +9,12 @@ import { eventData } from '@/data/eventData';
 import { isReducedMotion } from '@/components/animations/interiorAnimations';
 import {
   Sparkles,
-  Ticket,
+  Gem,
   Music,
   Disc,
   Utensils,
   Landmark,
   Users,
-  Calendar,
-  Clock,
-  MapPin,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -54,7 +51,6 @@ export default function ServicesContent() {
     if (typeof window === 'undefined') return;
     if (isReducedMotion()) return;
 
-    const isMobile = window.innerWidth < 768;
 
     const ctx = gsap.context(() => {
       // 1. Hero Entrance
@@ -298,7 +294,7 @@ export default function ServicesContent() {
                   href="#passes"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-royal-maroon/90 hover:bg-royal-maroon border border-antique-gold/50 text-warm-cream hover:text-bright-gold font-display text-lg tracking-wider uppercase transition-colors"
                 >
-                  <Ticket className="w-4 h-4 text-bright-gold" />
+                  <Gem className="w-4 h-4 text-bright-gold" />
                   <span>VIEW CATERING PACKAGES</span>
                 </a>
               </div>
@@ -669,7 +665,7 @@ export default function ServicesContent() {
           {/* Passes Header */}
           <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-maroon border border-antique-gold/50 text-bright-gold font-body text-xs uppercase tracking-widest mb-4 shadow-md">
-              <Ticket className="w-3.5 h-3.5 text-vermilion" />
+              <Gem className="w-3.5 h-3.5 text-vermilion" />
               <span>CATERING PACKAGES</span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#3B121D] font-bold tracking-wide uppercase leading-tight">

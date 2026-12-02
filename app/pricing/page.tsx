@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { eventData, passesByPrice } from '@/data/eventData';
-import { Ticket, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Gem, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: `Catering Packages & Pricing | ${eventData.eventName}`,
@@ -182,7 +182,7 @@ export default function PricingPage() {
             href="/booking"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#6B1D2F] hover:bg-[#521322] text-[#FAF6F0] font-display text-base tracking-wider uppercase font-bold border border-antique-gold/70 shadow-sm transition-colors"
           >
-            <Ticket className="w-5 h-5 text-[#E5C98B]" />
+            <Gem className="w-5 h-5 text-[#E5C98B]" />
             <span>PROCEED TO BOOKING</span>
             <ArrowRight className="w-4 h-4" />
           </Link>

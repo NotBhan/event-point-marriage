@@ -2,16 +2,15 @@ import React from 'react';
 import { eventData } from '@/data/eventData';
 
 /**
- * HeroTitle - Official Raas Utsav 2026 Client Campaign Title Lockup
+ * HeroTitle - Event Point Ranchi marriage-planning title lockup
  *
  * Implements the authoritative visual hierarchy:
  * 1. Semantic <h1> for SEO & screen reader accessibility
- * 2. Eyebrow: "EVENT POINT PRESENTS" (small, restrained)
- * 3. Primary Title: "RAAS UTSAV 2026" (dominant focal point, foreground)
- *    backed by a subtle static deep-plum atmospheric safe zone
- * 4. Subtitle: "JHARKHAND'S GRANDEST DANDIYA NIGHT" (secondary)
- * 5. Campaign Motto: "DANCE • DEVOTION • CELEBRATION" (tertiary)
- * 6. Metadata Ribbon: Date, Time, Venue (opaque surface, high contrast)
+ * 2. Eyebrow: organiser name
+ * 3. Primary Title: wedding promise headline (dominant focal point, foreground)
+ * 4. Subtitle: supporting service line
+ * 5. Service Pillars: MANDAP • STAGE • EQUIPMENT
+ * 6. Metadata Ribbon: Studio hours, site visits, service area
  */
 export default function HeroTitle() {
   return (

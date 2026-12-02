@@ -337,7 +337,7 @@ export default function OrganiserScanner() {
               <dt className="text-warm-cream/60">Contacted</dt>
               <dd
                 className={`font-bold text-right ${
-                  booking.contacted ? 'text-emerald-300' : 'text-amber-300'
+                  booking.contacted ? 'text-sage' : 'text-amber-glow'
                 }`}
               >
                 {booking.contacted ? 'Yes' : 'No'}

@@ -15,7 +15,7 @@
   --color-festival-red: #521322;
   --color-amber-glow: #852840;
   --color-festival-pink: #6D7F6B;
-  --color-sage: #6D7F6B;
+  --color-sage: #4F6149;
   --color-sage-soft: #E9EFE7;
 
   /* Typography & High-Contrast Readability on Ivory */
@@ -167,53 +167,21 @@ html.lenis, html.lenis body {
   isolation: isolate;
 }
 
-/* Diya Ambient Sway Keyframe Animation (Independent of Scroll) */
-@keyframes diyaSwayLeft {
-  0%, 100% {
-    transform: rotate(2deg);
+/* Shared entrance animation used by booking panels and lookup modals */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: rotate(-2.5deg);
-  }
-}
-
-@keyframes diyaSwayRight {
-  0%, 100% {
-    transform: rotate(-2deg);
-  }
-  50% {
-    transform: rotate(2.5deg);
-  }
-}
-
-.animate-diya-left {
-  animation: diyaSwayLeft 5s ease-in-out infinite;
-  transform-origin: top center;
-}
-
-.animate-diya-right {
-  animation: diyaSwayRight 5.5s ease-in-out infinite;
-  transform-origin: top center;
-}
-
-@keyframes flamePulse {
-  0%, 100% {
-    opacity: 0.9;
-    filter: drop-shadow(0 0 8px rgba(255, 148, 41, 0.8));
-    transform: scale(1);
-  }
-  50% {
+  to {
     opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(255, 190, 64, 1));
-    transform: scale(1.08);
   }
 }
 
-.animate-flame {
-  animation: flamePulse 2.2s ease-in-out infinite;
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
 }
 
-/* Chakri Ambient Rotational Animations (Mechanical Temple Halo) */
+/* Ambient Rotational Animations (Decorative Mandala Halos) */
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -258,6 +226,11 @@ html.lenis, html.lenis body {
   transform-origin: center center;
 }
 
+.animate-spin-slower {
+  animation: spinSlow 60s linear infinite;
+  transform-origin: center center;
+}
+
 .animate-aura-pulse {
   animation: auraPulse 4.5s ease-in-out infinite;
   transform-origin: center center;
@@ -280,13 +253,12 @@ html.lenis, html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
   .animate-spin-slow,
   .animate-spin-slow-reverse,
   .animate-spin-subtle,
+  .animate-spin-slower,
   .animate-aura-pulse,
-  .animate-diya-left,
-  .animate-diya-right,
-  .animate-flame,
   .animate-marquee {
     animation: none !important;
   }

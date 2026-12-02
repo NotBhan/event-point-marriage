@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { eventData } from '@/data/eventData';
 import FolkBorder from './decorations/FolkBorder';
 import {
-  Ticket,
+  Gem,
   MapPin,
   Calendar,
   Clock,
@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Search,
   Sparkles,
-  Building2,
   ExternalLink,
 } from 'lucide-react';
 
@@ -54,7 +53,7 @@ export default function Footer() {
               href="/booking"
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#521322] font-display text-sm font-bold tracking-wider uppercase border border-antique-gold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <Ticket className="w-4 h-4 text-[#6B1D2F]" />
+              <Gem className="w-4 h-4 text-[#6B1D2F]" />
               <span>{eventData.ctas.primary}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
@@ -302,12 +301,12 @@ export default function Footer() {
             <div className="mt-4 p-2.5 rounded-lg bg-royal-maroon/30 border border-antique-gold/20 flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-[10px] font-body text-warm-cream/70 leading-tight">
-                Instant digital booking receipt &amp; QR code issued on submission.
+                Instant booking receipt &amp; confirmation on submission.
               </span>
             </div>
           </div>
 
-          {/* Column 4: Festival Logistics & Direct Contact (3 cols on lg) */}
+          {/* Column 4: Studio Logistics & Direct Contact (3 cols on lg) */}
           <div className="lg:col-span-3 flex flex-col">
             <h3 className="font-display text-base text-bright-gold tracking-widest uppercase mb-4 pb-1.5 border-b border-antique-gold/20 flex items-center justify-between">
               <span>VENUE &amp; HELPDESK</span>

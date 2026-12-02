@@ -1,46 +1,46 @@
-# RAAS UTSAV 2026 — Jharkhand's Grandest Dandiya Night
+# EVENT POINT RANCHI — Wedding Mandap, Stage & Equipment Planning
 
-> Official festival guide, pass catalog, venue logistics, and policy documentation for AI agents, search engines, and event attendees.
+> Official service guide, catering packages, booking process, and policy documentation for AI agents, search engines, and couples planning a wedding in Ranchi.
 
-RAAS UTSAV 2026 is an immersive Navratri Dandiya & Garba celebration organized by EVENT POINT (Puja Tent Agency) at Upwan Lawn, Chanakya BNR Hotel, Station Road, Ranchi, Jharkhand on Friday, 16 October 2026 from 5:00 PM to 11:00 PM IST.
+Event Point Ranchi is a marriage planning studio offering mandap design, reception stage builds, catering, lighting, furniture, and end-to-end wedding coordination across Ranchi and Jharkhand.
 
-## Key Festival Facts
-- **Event Date:** 16 October 2026 (Friday)
-- **Timing:** 5:00 PM – 11:00 PM IST (Entry gates open at dusk)
-- **Venue:** Upwan Lawn, Chanakya BNR Hotel, Station Road, Ranchi, Jharkhand 834001
-- **Organizer:** EVENT POINT (Trade Name: PUJA TENT AGENCY)
-- **Legal Entity:** Kumari Puja Vishwakarma (Proprietor), GSTIN: `20ARLPV7298K1ZZ`
-- **Helpline Phone:** +91 94301 12440 / +91 99315 03960
-- **Official Email:** eventpointranchi18@gmail.com
+## Key Facts
+- **Business:** Event Point Ranchi — Mandap · Stage · Equipment
+- **Services:** Mandaps, reception stages, catering packages, lighting, seating & furniture, full wedding coordination
+- **Service Area:** Ranchi & Jharkhand
+- **Studio Hours:** Daily 9:00 AM – 9:00 PM
+- **Site Visits:** Daily 10:00 AM – 7:00 PM
+- **Legal Entity:** EVENT POINT RANCHI (Wedding & Event Planning Studio)
+- **GSTIN:** `20ARLPV7298K1ZZ`
+- **Helpline Phone:** +91 98765 43210
+- **Official Email:** info@eventpointranchi.com
 - **Official Website:** https://www.eventpointranchi.com
 
-## Ticketing & Booking Rules
-- **One Booking = One Pass:** Every pass reservation is an independent booking with its own unique booking reference (e.g., `RU26-REQ-XXXX`) and admission pass.
-- **Pay Now vs. Pay Later:** Attendees can pay immediately via Razorpay / PhonePe, or choose "Pay Later" to hold their reservation for 24 hours.
-- **24-Hour Hold Lifecycle:** If payment is not completed within 24 hours of booking, the reserved pass is automatically released back to public inventory.
-- **Digital Admission QR:** Upon confirmed payment, an unforgeable, cryptographically signed admission QR token is generated on the official receipt for gate scanning. Unpaid or pending bookings have no admission QR.
-- **Cancellation Policy:** Confirmed and paid bookings can be cancelled through the website until October 6, 2026, 11:59:59 PM IST. Only the 18% GST component included in the gross pass price is deducted (refund = Gross Paid Amount × 100 / 118). After the deadline, cancellation is closed.
+## Catering Packages (Per Plate, GST Inclusive)
+- [Regal Celebration Spread (Silver Menu) — ₹1,150 per plate](https://www.eventpointranchi.com/pricing): Classic banquet buffet with welcome drinks, appetizers, multi-cuisine mains and traditional sweets.
+- [Grand Imperial Buffet (Gold Menu) — ₹1,450 per plate](https://www.eventpointranchi.com/pricing): Expanded multi-cuisine buffet with live counters and premium dessert selection.
+- [Royal Shahi Feast (Platinum Menu) — ₹1,850 per plate](https://www.eventpointranchi.com/pricing): Premium wedding banquet with signature live stations and an elaborate dessert boutique.
 
-## Pass Tiers & Pricing (GST Inclusive)
-- [Solo Pass Female (₹849 / Regular ₹999 — 15% OFF)](https://www.eventpointranchi.com/pricing): Single entry pass for one female attendee with main dance arena, food court and photo zone access.
-- [VIP Pass (₹1,274 / Regular ₹1,499 — 15% OFF)](https://www.eventpointranchi.com/pricing): Fast-track VIP entry for one attendee with VIP lounge access and front-row stage views.
-- [Couple Pass (₹1,529 / Regular ₹1,799 — 15% OFF)](https://www.eventpointranchi.com/pricing): Entry pass for two attendees with main Garba & Dandiya dance floor and festival courtyard access.
-- [VIP Couple Pass (₹2,899)](https://www.eventpointranchi.com/pricing): Premium fast-track VIP access pass for two attendees with exclusive VIP lounge access, stage-front views, and refreshment amenities.
-- [Family Pass - 4 Pax (₹2,634 / Regular ₹3,099 — 15% OFF)](https://www.eventpointranchi.com/pricing): Entry pass for up to 4 family members with family seating and photo booth access.
-- [Group Pass - 6 Pax (₹3,909 / Regular ₹4,599 — 15% OFF)](https://www.eventpointranchi.com/pricing): Best-value entry pass for up to 6 attendees (friends/students) with main dance circle access.
+Per-plate rates reduce at higher guest counts (e.g. 100 / 250 / 500 guests). Final menu and guest count are confirmed with the planning team.
 
-## Essential URLs & Navigation
-- [Home Overview](https://www.eventpointranchi.com/): Festival highlights, live dhol masters, and event schedule.
-- [Book Passes Online](https://www.eventpointranchi.com/booking): Official 3-step festival box office desk.
-- [Pass Tiers & Pricing](https://www.eventpointranchi.com/pricing): Complete transparent ticket catalog with GST inclusions.
-- [Find & Recover Pass](https://www.eventpointranchi.com/find-pass): Self-service portal to look up existing bookings by phone or booking ID and print receipts.
-- [Frequently Asked Questions (FAQ)](https://www.eventpointranchi.com/faq): Detailed answers regarding Pay Now, Pay Later, refunds, dress code, parking, and gate admission.
-- [About the Festival](https://www.eventpointranchi.com/about): Heritage background of Chanakya BNR Hotel and festival cultural pillars.
-- [Offerings & Food Stalls](https://www.eventpointranchi.com/services): Food courtyard, royal photo booths, and master dhol entertainment.
-- [Helpdesk & Venue](https://www.eventpointranchi.com/contact): Physical office coordinates, map directions, and coordinator helpline.
-- [Terms & Conditions](https://www.eventpointranchi.com/terms-and-conditions): Legal terms of attendance, gate entry rules, and conduct.
-- [Privacy Policy](https://www.eventpointranchi.com/privacy-policy): Customer data protection and SSL encryption standards.
-- [Cancellation & Refund Policy](https://www.eventpointranchi.com/refund-and-cancellation): Step-by-step refund timeline, GST treatment, and eligibility.
-- [Pass Delivery & Fulfillment](https://www.eventpointranchi.com/shipping-policy): Instant digital pass fulfillment and physical wristband collection instructions.
-- [All Policies & Legal Hub](https://www.eventpointranchi.com/policies): Master directory of all governance documents.
-- [Full Documentation (llms-full.txt)](https://www.eventpointranchi.com/llms-full.txt): Comprehensive unabridged event knowledge base.
+## Booking Rules
+- **No online payment required:** Submitting the booking form creates a confirmed booking request and an instant digital receipt. Payment and final pricing are coordinated directly with the planning team.
+- **One package per booking:** Each booking request covers exactly one catering package selection.
+- **Required details:** Full name, 10-digit Indian mobile number, email address, and city.
+- **Lookup & receipt:** Bookings can be retrieved from `/find-pass` using the details provided at booking, and the receipt can be printed.
+
+## Essential URLs
+- [Home](https://www.eventpointranchi.com/): Mandap, stage and equipment planning overview.
+- [About](https://www.eventpointranchi.com/about): Studio background and planning approach.
+- [Services & Packages](https://www.eventpointranchi.com/services): Mandap, stage, catering, lighting and coordination offerings.
+- [Catering Packages & Pricing](https://www.eventpointranchi.com/pricing): Transparent per-plate package rates and inclusions.
+- [Book a Consultation](https://www.eventpointranchi.com/booking): Submit a marriage planning booking request.
+- [Find Your Booking](https://www.eventpointranchi.com/find-pass): Recover a booking by the details used at booking, and print the receipt.
+- [FAQ](https://www.eventpointranchi.com/faq): Answers on packages, guest counts, customization and scheduling.
+- [Contact](https://www.eventpointranchi.com/contact): Studio address, map directions and helpline.
+- [Terms & Conditions](https://www.eventpointranchi.com/terms-and-conditions): Terms for enquiries and bookings.
+- [Privacy Policy](https://www.eventpointranchi.com/privacy-policy): Customer data protection and SSL standards.
+- [Cancellation & Refund Policy](https://www.eventpointranchi.com/refund-and-cancellation): Notice periods and rescheduling terms.
+- [Fulfillment Policy](https://www.eventpointranchi.com/shipping-policy): How booking confirmations and receipts are delivered.
+- [All Policies & Legal](https://www.eventpointranchi.com/policies): Master directory of governance documents.
+- [Full Documentation (llms-full.txt)](https://www.eventpointranchi.com/llms-full.txt): Comprehensive unabridged service knowledge base.

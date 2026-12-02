@@ -5,11 +5,9 @@ import Navbar from '@/components/Navbar';
 import PageHero from '@/components/pages/PageHero';
 import Footer from '@/components/Footer';
 import BookingDesk from '@/components/booking/BookingDesk';
-import PassOwnershipDisclaimer from '@/components/booking/PassOwnershipDisclaimer';
-import DandiyaSticks from '@/components/decorations/DandiyaSticks';
 import InteriorReveal from '@/components/animations/InteriorReveal';
 import { eventData } from '@/data/eventData';
-import { ShieldCheck, Phone, CheckCircle2, Ticket } from 'lucide-react';
+import { ShieldCheck, Phone, CheckCircle2, Receipt } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -139,7 +137,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               <div className="rounded-2xl bg-card-surface border border-antique-gold/30 p-6 sm:p-8 flex flex-col justify-between h-full">
                 <div>
                   <div className="w-10 h-10 rounded-full bg-amber-glow/20 border border-amber-glow/60 flex items-center justify-center text-amber-glow mb-4">
-                    <Ticket className="w-5 h-5 text-bright-gold" />
+                    <Receipt className="w-5 h-5 text-bright-gold" />
                   </div>
                   <h3 className="font-display text-2xl text-warm-cream uppercase tracking-wide mb-2">
                     Instant Receipt &amp; QR Code

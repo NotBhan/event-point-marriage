@@ -2,14 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Mandala from '@/components/decorations/Mandala';
 import { eventData } from '@/data/eventData';
 import {
   Home,
-  Ticket,
+  Gem,
   Search,
   ArrowLeft,
   HelpCircle,
@@ -41,7 +40,7 @@ const popularDestinations = [
     title: 'Catering Packages & Pricing',
     description: 'Regal Celebration Spread, Grand Imperial Buffet & Royal Shahi Feast per-plate packages.',
     href: '/pricing',
-    icon: Ticket,
+    icon: Gem,
     badge: 'CATERING',
   },
   {
@@ -136,7 +135,7 @@ export default function NotFound() {
               href="/booking"
               className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-royal-maroon/90 border-2 border-bright-gold/70 text-bright-gold font-display text-base sm:text-lg tracking-wider uppercase transition-[transform,background-color,border-color] duration-200 hover:bg-royal-maroon hover:border-bright-gold hover:text-[#3B121D] active:scale-[0.98] font-bold shadow-lg"
             >
-              <Ticket className="w-5 h-5 text-bright-gold" />
+              <Gem className="w-5 h-5 text-bright-gold" />
               <span>PLAN YOUR EVENT</span>
             </Link>
 

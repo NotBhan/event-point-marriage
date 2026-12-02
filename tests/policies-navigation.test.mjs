@@ -222,11 +222,10 @@ async function main() {
     // ---- 10. Ownership/sharing disclaimer and terms acceptance --------------
     console.log('\n--- 10. Disclaimer & terms acceptance ---');
     const disclaimerText = [
-      /Pass ownership & sharing/i,
-      /registered to the name provided at booking/i,
-      /one entry/i,
-      /anyone you share them with can open your receipt and take entry with your pass/i,
-      /cannot take responsibility for entry taken using details you shared/i,
+      /Booking details & privacy/i,
+      /registered to the name and contact details you submit/i,
+      /Keep your\s+Booking ID, email address and mobile number private/i,
+      /cannot act on a\s+request made using details you shared/i,
     ];
     for (const route of ['/booking', '/find-pass']) {
       const html = pages[route].html;
