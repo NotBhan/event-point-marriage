@@ -19,14 +19,17 @@ import { getLenisInstance } from '@/lib/lenis-instance';
  *   own links while open (no hover-only affordances anywhere).
  */
 
+import { CATERING_ENABLED } from '@/lib/features';
+
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'Mandaps', href: '/mandaps' },
+  { label: 'Stages', href: '/stages' },
   { label: 'Services', href: '/services' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Policies', href: '/policies' },
+  ...(CATERING_ENABLED ? [{ label: 'Catering', href: '/pricing' }] : []),
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
-] as const;
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);

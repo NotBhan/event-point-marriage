@@ -6,6 +6,7 @@ import PassPreview from '@/components/sections/PassPreview';
 import VenueFeature from '@/components/sections/VenueFeature';
 import FinalBookingCTA from '@/components/sections/FinalBookingCTA';
 import Footer from '@/components/Footer';
+import { CATERING_ENABLED } from '@/lib/features';
 
 export default function Home() {
   return (
@@ -14,7 +15,7 @@ export default function Home() {
       <Hero />
       <EditorialStatement />
       <ExperienceMosaic />
-      <PassPreview />
+      {CATERING_ENABLED && <PassPreview />}
       <VenueFeature />
       <FinalBookingCTA />
       <Footer />

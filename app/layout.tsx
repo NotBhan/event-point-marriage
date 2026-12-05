@@ -6,7 +6,6 @@ import JsonLd from "@/components/seo/JsonLd";
 import { eventData } from "@/data/eventData";
 
 const cormorantGaramond = Cormorant_Garamond({
-  weight: ["500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-cormorant",
   display: "swap",

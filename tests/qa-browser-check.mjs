@@ -61,6 +61,8 @@ async function run() {
 
     const publicRoutes = [
       '/',
+      '/mandaps',
+      '/stages',
       '/about',
       '/contact',
       '/booking',

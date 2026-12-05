@@ -125,6 +125,11 @@ model Booking {
   contactedAt       DateTime?        @map("contacted_at")
   contactedBy       String?          @map("contacted_by")
 
+  mandapId          String?          @map("mandap_id")
+  mandapName        String?          @map("mandap_name")
+  stageId           String?          @map("stage_id")
+  stageName         String?          @map("stage_name")
+
   pass            Pass           @relation(fields: [passId], references: [id])
   paymentAttempts PaymentAttempt[]
 

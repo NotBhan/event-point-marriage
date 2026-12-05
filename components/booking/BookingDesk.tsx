@@ -2,8 +2,16 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
-import { eventData, PassTier } from '@/data/eventData';
+import {
+  eventData,
+  getMandapOptionById,
+  getStageOptionById,
+  PassTier,
+} from '@/data/eventData';
+import DesignDropdownGrid from './DesignDropdownGrid';
+import { CATERING_ENABLED } from '@/lib/features';
 import { isReducedMotion } from '@/components/animations/interiorAnimations';
 import { getLenisInstance } from '@/lib/lenis-instance';
 import { getTodayIsoDateIst } from '@/lib/time';
@@ -61,6 +69,8 @@ export type { SubmittedBookingRecord };
 
 interface BookingDeskProps {
   initialPassId?: string;
+  initialMandapId?: string;
+  initialStageId?: string;
   initialBookingId?: string;
   initialStatus?: string;
   initialSessionId?: string;
@@ -84,6 +94,8 @@ const FIELD_CLASS_WITH_ICON = `${FIELD_CLASS} pl-10`;
 
 export default function BookingDesk({
   initialPassId,
+  initialMandapId,
+  initialStageId,
   initialBookingId,
   initialStatus,
   initialSessionId,
@@ -139,6 +151,12 @@ export default function BookingDesk({
     : eventData.passes[0].id;
 
   const [selectedPassId, setSelectedPassId] = useState<string>(validInitialId);
+  const [selectedMandapId, setSelectedMandapId] = useState<string>(
+    getMandapOptionById(initialMandapId)?.option.id || eventData.mandaps[0].options[0].id
+  );
+  const [selectedStageId, setSelectedStageId] = useState<string>(
+    getStageOptionById(initialStageId)?.option.id || eventData.stages[0].options[0].id
+  );
   const [fullName, setFullName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -161,6 +179,26 @@ export default function BookingDesk({
 
   const selectedPass: PassTier =
     eventData.passes.find((p) => p.id === selectedPassId) || eventData.passes[0];
+  const selectedMandapMatch =
+    getMandapOptionById(selectedMandapId) || {
+      parent: eventData.mandaps[0],
+      option: eventData.mandaps[0].options[0],
+    };
+  const selectedStageMatch =
+    getStageOptionById(selectedStageId) || {
+      parent: eventData.stages[0],
+      option: eventData.stages[0].options[0],
+    };
+  const selectedMandap = {
+    id: selectedMandapMatch.option.id,
+    name: `${selectedMandapMatch.parent.name} — ${selectedMandapMatch.option.name}`,
+    category: selectedMandapMatch.parent.name,
+  };
+  const selectedStage = {
+    id: selectedStageMatch.option.id,
+    name: `${selectedStageMatch.parent.name} — ${selectedStageMatch.option.name}`,
+    category: selectedStageMatch.parent.name,
+  };
 
   // City is derived from the venue field's first comma-separated segment so we do
   // not ask for the same information twice. Falls back to the studio city.
@@ -572,6 +610,10 @@ export default function BookingDesk({
     const payload = {
       passId: selectedPass.id,
       passType: selectedPass.name,
+      mandapId: selectedMandap.id,
+      mandapName: selectedMandap.name,
+      stageId: selectedStage.id,
+      stageName: selectedStage.name,
       unitPrice: selectedPass.price,
       total: totalAmount,
       fullName: fullName.trim(),
@@ -594,6 +636,10 @@ export default function BookingDesk({
         const verifiedRecord: SubmittedBookingRecord = {
           ...record,
           bookingId: response.bookingId || bookingId,
+          mandapId: response.mandapId ?? selectedMandap.id,
+          mandapName: response.mandapName ?? selectedMandap.name,
+          stageId: response.stageId ?? selectedStage.id,
+          stageName: response.stageName ?? selectedStage.name,
           unitPrice: response.unitPrice ?? record.unitPrice,
           total: response.total ?? record.total,
           status: response.status || 'CONFIRMED',
@@ -849,9 +895,49 @@ export default function BookingDesk({
             {deskStage === 'RESERVE' && currentStep === 1 && (
               <div ref={stage1Ref} className="relative z-10 space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  {/* Left Column: Pass Selection Cards */}
-                  <div className="lg:col-span-7 xl:col-span-8 space-y-3.5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Left Column: Mandap & Stage Selection (plus Catering when enabled) */}
+                  <div className="lg:col-span-7 xl:col-span-8 space-y-6">
+                    {/* 1. Mandap Selection */}
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display text-2xl text-[#3B121D] font-bold uppercase tracking-wide">
+                          1. Select Mandap Design
+                        </h3>
+                        <Link href="/mandaps" className="text-xs font-body font-bold text-[#6B1D2F] underline">
+                          Explore All Mandaps
+                        </Link>
+                      </div>
+                      <DesignDropdownGrid
+                        items={eventData.mandaps}
+                        kind="mandap"
+                        mode="select"
+                        selectedOptionId={selectedMandapId}
+                        onSelectOption={(_, optId) => setSelectedMandapId(optId)}
+                      />
+                    </div>
+
+                    {/* 2. Stage Selection */}
+                    <div className="space-y-3 pt-4 border-t border-antique-gold/25">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display text-2xl text-[#3B121D] font-bold uppercase tracking-wide">
+                          2. Select Stage Design
+                        </h3>
+                        <Link href="/stages" className="text-xs font-body font-bold text-[#6B1D2F] underline">
+                          Explore All Stages
+                        </Link>
+                      </div>
+                      <DesignDropdownGrid
+                        items={eventData.stages}
+                        kind="stage"
+                        mode="select"
+                        selectedOptionId={selectedStageId}
+                        onSelectOption={(_, optId) => setSelectedStageId(optId)}
+                      />
+                    </div>
+
+                    {/* 3. Catering Packages (Temporarily Disabled via CATERING_ENABLED) */}
+                    {CATERING_ENABLED && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t border-antique-gold/25">
                       {eventData.passes.map((pass) => {
                         const isSelected = selectedPassId === pass.id;
                         return (
@@ -906,6 +992,7 @@ export default function BookingDesk({
                         );
                       })}
                     </div>
+                    )}
                   </div>
 
                   {/* Right Column: Selected Pass Summary & Continue Button */}
@@ -925,8 +1012,26 @@ export default function BookingDesk({
                         </span>
                       </div>
 
-                      {/* Pass Identification Block */}
+                      {/* Mandap & Stage Identification Block */}
                       <div className="p-5 space-y-4">
+                        <div className="border-b border-antique-gold/20 pb-3.5 space-y-2.5">
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-bright-gold block">
+                              Selected Mandap ({selectedMandap.category})
+                            </span>
+                            <div className="font-display text-lg font-bold text-[#3B121D]">
+                              {selectedMandap.name}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-bright-gold block">
+                              Selected Stage ({selectedStage.category})
+                            </span>
+                            <div className="font-display text-lg font-bold text-[#3B121D]">
+                              {selectedStage.name}
+                            </div>
+                          </div>
+                        </div>
                         <div className="border-b border-antique-gold/20 pb-3.5">
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <span className="text-[10px] font-bold tracking-widest text-bright-gold uppercase">
@@ -1024,16 +1129,6 @@ export default function BookingDesk({
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    {/* Single-Pass Booking Model Note */}
-                    <div className="p-4 rounded-xl bg-deep-plum/90 border border-antique-gold/30 space-y-1">
-                      <span className="font-display text-sm text-warm-cream uppercase tracking-wide block">
-                        ONE PASS PER BOOKING
-                      </span>
-                      <span className="font-body text-[11px] text-warm-cream/60 leading-relaxed block">
-                        Each booking reserves exactly one pass tier. The selected pass tier alone determines admission capacity.
-                      </span>
                     </div>
 
                     {/* Next Step Action Button */}
@@ -1309,8 +1404,26 @@ export default function BookingDesk({
                         </button>
                       </div>
 
-                      {/* Pass Identification Block */}
+                      {/* Mandap & Stage Identification Block */}
                       <div className="p-5 space-y-4">
+                        <div className="border-b border-antique-gold/20 pb-3.5 space-y-2.5">
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-bright-gold block">
+                              Selected Mandap ({selectedMandap.category})
+                            </span>
+                            <div className="font-display text-lg font-bold text-[#3B121D]">
+                              {selectedMandap.name}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-bright-gold block">
+                              Selected Stage ({selectedStage.category})
+                            </span>
+                            <div className="font-display text-lg font-bold text-[#3B121D]">
+                              {selectedStage.name}
+                            </div>
+                          </div>
+                        </div>
                         <div className="border-b border-antique-gold/20 pb-3.5">
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <span className="text-[10px] font-bold tracking-widest text-bright-gold uppercase">

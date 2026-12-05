@@ -57,12 +57,31 @@ export interface MandapItem {
   image: string;
 }
 
+export interface DesignOption {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+}
+
+export interface MandapItem {
+  id: string;
+  category: string;
+  name: string;
+  description: string;
+  dimensions: string;
+  image: string;
+  options: DesignOption[];
+}
+
 export interface StageItem {
   id: string;
   category: string;
   name: string;
   description: string;
   dimensions: string;
+  image?: string;
+  options: DesignOption[];
 }
 
 export interface EquipmentCategory {
@@ -508,6 +527,26 @@ export const eventData: EventConfig = {
       description: "Hand-carved Shekhawati arches, brass inlay and deep maroon drapes create a stately backdrop for traditional pheras and family portraits.",
       dimensions: "20 × 20 × 14 ft",
       image: "/images/mandap/mandap-1.webp",
+      options: [
+        {
+          id: "royal-rajputana-classic",
+          name: "Royal Rajputana – Classic",
+          description: "Traditional carved Shekhawati arches with deep maroon velvet drapes.",
+          image: "/images/mandap/mandap-1.webp",
+        },
+        {
+          id: "royal-rajputana-floral",
+          name: "Royal Rajputana – Floral Accent",
+          description: "Carved arches layered with fresh marigold and rose garlands.",
+          image: "/images/mandap/mandap-2.webp",
+        },
+        {
+          id: "royal-rajputana-grand-gold",
+          name: "Royal Rajputana – Grand Gold",
+          description: "Brass-inlay pillars with warm champagne gold canopy detailing.",
+          image: "/images/mandap/mandap-3.webp",
+        },
+      ],
     },
     {
       id: "floating-floral-dome-mandap",
@@ -516,6 +555,26 @@ export const eventData: EventConfig = {
       description: "A suspended dome of fresh and preserved florals above a circular platform, designed to feel airy from every guest sightline.",
       dimensions: "18 × 18 × 15 ft",
       image: "/images/mandap/mandap-2.webp",
+      options: [
+        {
+          id: "floating-floral-ivory",
+          name: "Floating Floral Dome – Ivory & Blush",
+          description: "Suspended ivory and blush floral canopy over a circular platform.",
+          image: "/images/mandap/mandap-2.webp",
+        },
+        {
+          id: "floating-floral-crimson",
+          name: "Floating Floral Dome – Crimson Cascade",
+          description: "Layered red and champagne floral trails with warm ambient uplighting.",
+          image: "/images/mandap/mandap-1.webp",
+        },
+        {
+          id: "floating-floral-minimal",
+          name: "Floating Floral Dome – Garden Minimal",
+          description: "Open-air botanical ring with understated foliage and glass accents.",
+          image: "/images/mandap/mandap-3.webp",
+        },
+      ],
     },
     {
       id: "temple-pillar-mandap",
@@ -524,6 +583,26 @@ export const eventData: EventConfig = {
       description: "South Indian temple-inspired pillars in warm ivory and gold, with a carved ceiling panel and a low, intimate seating plan.",
       dimensions: "16 × 16 × 12 ft",
       image: "/images/mandap/mandap-3.webp",
+      options: [
+        {
+          id: "temple-pillar-ivory-gold",
+          name: "Temple Pillar – Ivory & Gold",
+          description: "Carved ivory pillars with traditional brass bell and ceiling detailing.",
+          image: "/images/mandap/mandap-3.webp",
+        },
+        {
+          id: "temple-pillar-jasmine",
+          name: "Temple Pillar – Jasmine Garland",
+          description: "Heritage pillars dressed with fresh jasmine and mango-leaf torans.",
+          image: "/images/mandap/mandap-2.webp",
+        },
+        {
+          id: "temple-pillar-royal",
+          name: "Temple Pillar – Royal Heritage",
+          description: "Extended carved mandapam canopy with ceremonial brass lamps.",
+          image: "/images/mandap/mandap-1.webp",
+        },
+      ],
     },
   ],
 
@@ -534,6 +613,27 @@ export const eventData: EventConfig = {
       name: "Majestic Royal Reception Stage",
       description: "Tiered royal staging with carved panels, velvet drapes and a central throne setting for receptions and grand entrances.",
       dimensions: "28 × 18 × 15 ft",
+      image: "/images/mandap/gallery-1.webp",
+      options: [
+        {
+          id: "majestic-royal-burgundy",
+          name: "Majestic Royal – Burgundy & Gold",
+          description: "Carved royal backdrop with deep burgundy velvet drapes and throne seating.",
+          image: "/images/mandap/gallery-1.webp",
+        },
+        {
+          id: "majestic-royal-champagne",
+          name: "Majestic Royal – Champagne Arch",
+          description: "Triple-arched champagne backdrop with warm chandelier lighting.",
+          image: "/images/mandap/gallery-2.webp",
+        },
+        {
+          id: "majestic-royal-grand",
+          name: "Majestic Royal – Grand Tiered",
+          description: "Elevated two-tier reception stage with symmetrical floral urns.",
+          image: "/images/mandap/gallery-3.webp",
+        },
+      ],
     },
     {
       id: "minimalist-geometric-floral-stage",
@@ -541,6 +641,27 @@ export const eventData: EventConfig = {
       name: "Minimalist Geometric Floral Stage",
       description: "Architectural white panels softened with single-variety florals — a calm, contemporary stage that photographs beautifully.",
       dimensions: "24 × 16 × 14 ft",
+      image: "/images/mandap/gallery-2.webp",
+      options: [
+        {
+          id: "minimalist-ivory-panel",
+          name: "Minimalist Geometric – Ivory Panels",
+          description: "Clean architectural ivory panels with asymmetrical white floral clusters.",
+          image: "/images/mandap/gallery-2.webp",
+        },
+        {
+          id: "minimalist-sage-botanical",
+          name: "Minimalist Geometric – Sage & Gold",
+          description: "Brushed gold geometric frames accented with muted sage foliage.",
+          image: "/images/mandap/gallery-3.webp",
+        },
+        {
+          id: "minimalist-pastel-arch",
+          name: "Minimalist Geometric – Pastel Arch",
+          description: "Contemporary layered arches with soft pastel florals and warm wash.",
+          image: "/images/mandap/gallery-1.webp",
+        },
+      ],
     },
     {
       id: "grand-mughal-backdrop-stage",
@@ -548,6 +669,27 @@ export const eventData: EventConfig = {
       name: "Grand Mughal Backdrop Stage",
       description: "Jali screens, scalloped arches and jewel-toned drapes for a reception that feels rooted in Mughal courtly design.",
       dimensions: "30 × 20 × 16 ft",
+      image: "/images/mandap/gallery-3.webp",
+      options: [
+        {
+          id: "mughal-jali-classic",
+          name: "Grand Mughal – Jali Screen",
+          description: "Intricate carved jali screens with scalloped central arch and warm backlighting.",
+          image: "/images/mandap/gallery-3.webp",
+        },
+        {
+          id: "mughal-jewel-drape",
+          name: "Grand Mughal – Jewel Drape",
+          description: "Rich wine and antique gold drapes framing a royal couple sofa.",
+          image: "/images/mandap/gallery-1.webp",
+        },
+        {
+          id: "mughal-courtyard",
+          name: "Grand Mughal – Courtyard Arch",
+          description: "Multi-arch courtyard facade with hanging brass lanterns and floral borders.",
+          image: "/images/mandap/gallery-2.webp",
+        },
+      ],
     },
   ],
 
@@ -646,3 +788,46 @@ export const eventData: EventConfig = {
 export const passesByPrice: PassTier[] = [...eventData.passes].sort(
   (a, b) => a.price - b.price
 );
+
+function groupByCategory<T extends { category: string }>(items: T[]) {
+  const map = new Map<string, T[]>();
+  for (const item of items) {
+    const list = map.get(item.category) ?? [];
+    list.push(item);
+    map.set(item.category, list);
+  }
+  return Array.from(map.entries()).map(([category, options]) => ({ category, options }));
+}
+
+export const mandapCategories = groupByCategory(eventData.mandaps);
+export const stageCategories = groupByCategory(eventData.stages);
+
+export function getMandapById(id: string | null | undefined) {
+  if (!id) return null;
+  return eventData.mandaps.find((m) => m.id === id) ?? null;
+}
+
+export function getStageById(id: string | null | undefined) {
+  if (!id) return null;
+  return eventData.stages.find((s) => s.id === id) ?? null;
+}
+
+export function getMandapOptionById(id: string | null | undefined) {
+  if (!id) return null;
+  for (const parent of eventData.mandaps) {
+    const opt = parent.options.find((o) => o.id === id);
+    if (opt) return { parent, option: opt };
+    if (parent.id === id && parent.options[0]) return { parent, option: parent.options[0] };
+  }
+  return null;
+}
+
+export function getStageOptionById(id: string | null | undefined) {
+  if (!id) return null;
+  for (const parent of eventData.stages) {
+    const opt = parent.options.find((o) => o.id === id);
+    if (opt) return { parent, option: opt };
+    if (parent.id === id && parent.options[0]) return { parent, option: parent.options[0] };
+  }
+  return null;
+}

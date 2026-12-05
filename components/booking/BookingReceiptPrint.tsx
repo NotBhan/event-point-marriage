@@ -15,6 +15,10 @@ export interface SubmittedBookingRecord {
   bookingId: string;
   passId: string;
   passType: string;
+  mandapId?: string | null;
+  mandapName?: string | null;
+  stageId?: string | null;
+  stageName?: string | null;
   quantity: number;
   unitPrice: number;
   total: number;

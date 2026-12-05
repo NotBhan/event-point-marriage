@@ -25,6 +25,10 @@ export interface AdminBookingItem {
   venue: string | null;
   notes: string | null;
   packageName: string;
+  mandapId?: string | null;
+  mandapName?: string | null;
+  stageId?: string | null;
+  stageName?: string | null;
   unitPrice: number;
   totalAmount: number;
   status: string;
@@ -649,8 +653,16 @@ export default function CustomerManagementSection({
                 <dd className="font-semibold text-warm-cream">{selectedBooking.venue || '—'}</dd>
               </div>
               <div>
+                <dt className="text-muted-cream uppercase text-[10px]">Selected Mandap</dt>
+                <dd className="font-bold text-[#6B1D2F]">{selectedBooking.mandapName || '—'}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-cream uppercase text-[10px]">Selected Stage</dt>
+                <dd className="font-bold text-[#6B1D2F]">{selectedBooking.stageName || '—'}</dd>
+              </div>
+              <div>
                 <dt className="text-muted-cream uppercase text-[10px]">Package</dt>
-                <dd className="font-bold text-[#6B1D2F]">{selectedBooking.packageName}</dd>
+                <dd className="font-bold text-warm-cream">{selectedBooking.packageName}</dd>
               </div>
               <div>
                 <dt className="text-muted-cream uppercase text-[10px]">Rate (Per Plate)</dt>

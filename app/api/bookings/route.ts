@@ -1,6 +1,8 @@
 import 'server-only';
 import { prisma } from '@/lib/db';
 import { resolvePass } from '@/lib/passes';
+import { CATERING_ENABLED } from '@/lib/features';
+import { getMandapOptionById, getStageOptionById } from '@/data/eventData';
 import { setLookupSessionCookie, getAuthorizedBookingIdsFromCookie } from '@/lib/session';
 import { createEntryTokenForBooking } from '@/lib/entry-token';
 import { syncBookingToSheets } from '@/lib/sheets';
@@ -171,11 +173,31 @@ export async function POST(req: Request) {
   const notes =
     typeof body.notes === 'string' ? body.notes.trim().substring(0, 1000) || null : null;
 
-  // 4. Pass Tier Selection (single pass per booking — client quantity/price/total are ignored)
-  const passIdentifier = typeof body.passId === 'string' ? body.passId.trim() : '';
+  // 4. Mandap & Stage Selection (validated server-side against source catalog)
+  const rawMandapId = typeof body.mandapId === 'string' ? body.mandapId.trim() : '';
+  const selectedMandap = getMandapOptionById(rawMandapId);
+  if (!selectedMandap) {
+    return Response.json(
+      { success: false, code: 'INVALID_MANDAP', error: 'Please select a valid mandap design.' },
+      { status: 400 }
+    );
+  }
+
+  const rawStageId = typeof body.stageId === 'string' ? body.stageId.trim() : '';
+  const selectedStage = getStageOptionById(rawStageId);
+  if (!selectedStage) {
+    return Response.json(
+      { success: false, code: 'INVALID_STAGE', error: 'Please select a valid stage design.' },
+      { status: 400 }
+    );
+  }
+
+  // 5. Pass Tier Selection (when catering is disabled, default to base catalog record)
+  const rawPassId = typeof body.passId === 'string' ? body.passId.trim() : '';
+  const passIdentifier = CATERING_ENABLED ? rawPassId : (rawPassId || 'regal-silver-spread');
   if (!passIdentifier) {
     return Response.json(
-      { success: false, error: 'Pass tier selection is required.' },
+      { success: false, error: 'Package selection is required.' },
       { status: 400 }
     );
   }
@@ -217,6 +239,10 @@ export async function POST(req: Request) {
             guestCount,
             venue,
             notes,
+            mandapId: selectedMandap.option.id,
+            mandapName: `${selectedMandap.parent.name} — ${selectedMandap.option.name}`,
+            stageId: selectedStage.option.id,
+            stageName: `${selectedStage.parent.name} — ${selectedStage.option.name}`,
             status: 'CONFIRMED',
             confirmedAt: now,
             paymentStatus: 'NOT_STARTED',
@@ -273,6 +299,10 @@ export async function POST(req: Request) {
         eventDate: result.booking.eventDate ? result.booking.eventDate.toISOString() : null,
         eventType: result.booking.eventType,
         guestCount: result.booking.guestCount,
+        mandapId: result.booking.mandapId,
+        mandapName: result.booking.mandapName,
+        stageId: result.booking.stageId,
+        stageName: result.booking.stageName,
         venue: result.booking.venue,
         notes: result.booking.notes,
         status: result.booking.status,

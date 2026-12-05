@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 interface BookingPageProps {
   searchParams: Promise<{
     pass?: string;
+    mandap?: string;
+    stage?: string;
     bookingId?: string;
     booking_id?: string;
     status?: string;
@@ -30,6 +32,8 @@ async function BookingDeskWrapper({
 }: {
   searchParams: Promise<{
     pass?: string;
+    mandap?: string;
+    stage?: string;
     bookingId?: string;
     booking_id?: string;
     status?: string;
@@ -41,6 +45,8 @@ async function BookingDeskWrapper({
   return (
     <BookingDesk
       initialPassId={resolvedParams.pass}
+      initialMandapId={resolvedParams.mandap}
+      initialStageId={resolvedParams.stage}
       initialBookingId={effectiveBookingId}
       initialStatus={resolvedParams.status}
       initialSessionId={resolvedParams.session_id}

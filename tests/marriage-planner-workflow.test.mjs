@@ -91,6 +91,8 @@ async function run() {
         email: 'aarav.test@example.com',
         city: 'Ranchi',
         passId: 'grand-imperial-gold',
+        mandapId: 'royal-rajputana-carved-mandap',
+        stageId: 'majestic-royal-reception-stage',
       }),
     });
     const bookData = await bookRes.json();

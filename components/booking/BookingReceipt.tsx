@@ -31,6 +31,10 @@ import {
 export interface BookingReceiptProps {
   bookingId: string;
   passType: string;
+  mandapId?: string | null;
+  mandapName?: string | null;
+  stageId?: string | null;
+  stageName?: string | null;
   quantity: number;
   unitPrice: number;
   total: number;
@@ -57,6 +61,8 @@ export interface BookingReceiptProps {
 export default function BookingReceipt({
   bookingId,
   passType,
+  mandapName,
+  stageName,
   quantity,
   unitPrice,
   total,
@@ -401,12 +407,37 @@ export default function BookingReceipt({
 
               <div>
                 <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
-                  CATERING PACKAGE
+                  SELECTED PACKAGE
                 </span>
                 <span className="font-display text-xl sm:text-2xl text-warm-cream uppercase tracking-wide">
                   {passType}
                 </span>
               </div>
+
+              {(mandapName || stageName) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-antique-gold/20">
+                  {mandapName && (
+                    <div>
+                      <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
+                        SELECTED MANDAP
+                      </span>
+                      <span className="font-display text-base text-[#3B121D] font-bold">
+                        {mandapName}
+                      </span>
+                    </div>
+                  )}
+                  {stageName && (
+                    <div>
+                      <span className="text-warm-cream/60 text-[10px] uppercase tracking-wider block">
+                        SELECTED STAGE
+                      </span>
+                      <span className="font-display text-base text-[#3B121D] font-bold">
+                        {stageName}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-4 mt-3">
                 <div>

@@ -7,6 +7,10 @@
 export interface BookingSubmissionPayload {
   passId: string;
   passType: string;
+  mandapId?: string;
+  mandapName?: string;
+  stageId?: string;
+  stageName?: string;
   unitPrice: number;
   total: number;
   fullName: string;
@@ -28,6 +32,10 @@ export interface BookingSubmissionResponse {
   success: boolean;
   bookingId: string;
   passType: string;
+  mandapId?: string | null;
+  mandapName?: string | null;
+  stageId?: string | null;
+  stageName?: string | null;
   unitPrice: number;
   total: number;
   status?: 'PENDING' | 'CONFIRMED' | 'EXPIRED' | 'CANCELLED';
@@ -85,6 +93,8 @@ export async function submitBookingRequest(
       },
       body: JSON.stringify({
         passId: payload.passId,
+        mandapId: payload.mandapId,
+        stageId: payload.stageId,
         fullName: payload.fullName,
         phone: payload.phone,
         email: payload.email,
