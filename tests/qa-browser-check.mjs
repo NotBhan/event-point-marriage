@@ -63,6 +63,7 @@ async function run() {
       '/',
       '/mandaps',
       '/stages',
+      '/equipment',
       '/about',
       '/contact',
       '/booking',

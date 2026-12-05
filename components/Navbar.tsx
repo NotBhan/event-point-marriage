@@ -25,6 +25,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Mandaps', href: '/mandaps' },
   { label: 'Stages', href: '/stages' },
+  { label: 'Equipment', href: '/equipment' },
   { label: 'Services', href: '/services' },
   ...(CATERING_ENABLED ? [{ label: 'Catering', href: '/pricing' }] : []),
   { label: 'About', href: '/about' },

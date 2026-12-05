@@ -100,8 +100,26 @@ async function run() {
     assert.equal(bookData.success, true);
     assert.equal(bookData.status, 'CONFIRMED');
     assert.equal(bookData.unitPrice, 1450);
+    assert.equal(bookData.mandapId, 'royal-rajputana-classic');
+    assert.match(bookData.mandapName, /Royal Rajputana Carved Mandap/);
+    assert.equal(bookData.stageId, 'majestic-royal-burgundy');
+    assert.match(bookData.stageName, /Majestic Royal Reception Stage/);
     assert.ok(bookData.entryToken, 'Receipt QR entryToken must be returned');
     createdBookingId = bookData.bookingId;
+
+    // Verify invalid mandapId is rejected with 400
+    const badMandapRes = await fetch(`${BASE_URL}/api/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Invalid Mandap Test',
+        phone: '9876543210',
+        email: 'invalid@example.com',
+        mandapId: 'nonexistent-mandap-id',
+        stageId: 'majestic-royal-reception-stage',
+      }),
+    });
+    assert.equal(badMandapRes.status, 400);
 
     // 4. Sign in as ADMIN
     const loginRes = await fetch(`${BASE_URL}/api/organiser/login`, {
